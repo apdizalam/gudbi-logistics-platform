@@ -13,7 +13,12 @@ import { createSecretBox } from './modules/integrations/crypto.js';
 import { createIntegrationsService } from './modules/integrations/integrations.service.js';
 import { createOnboardingService } from './modules/onboarding/onboarding.service.js';
 import { createTrackingService } from './modules/tracking/tracking.service.js';
-import { createRoutingService } from './modules/routing/routing.service.js';
+import { createRoutingProvider } from './modules/routing/provider.js';
+import { createNominatimGeocoder } from './modules/geocoding/nominatim.js';
+import {
+  createGeocodingService,
+  createPgGeocodeCache,
+} from './modules/geocoding/geocoding.service.js';
 import { createDeliveryRouteService } from './modules/routing/delivery-route.js';
 import { createRealtime } from './sockets/realtime.js';
 import { createTokenService } from './modules/auth/tokens.js';
@@ -63,7 +68,25 @@ const tokens = createTokenService({
 
 const deliveries = pool ? createDeliveriesService(pool) : undefined;
 const tracking = pool ? createTrackingService(pool) : undefined;
-const routes = pool ? createDeliveryRouteService(createRoutingService(pool)) : undefined;
+// Task 135: the routing and geocoding providers are chosen by configuration.
+const routing = createRoutingProvider(config.ROUTING_PROVIDER, {
+  pool,
+  osrmUrl: config.ROUTING_OSRM_URL,
+});
+logger.info({ routing: config.ROUTING_PROVIDER, geocoder: config.GEOCODER }, 'Map services');
+const routes = pool ? createDeliveryRouteService(routing) : undefined;
+const geocoding = pool
+  ? createGeocodingService({
+      geocoder:
+        config.GEOCODER === 'nominatim' && config.GEOCODER_USER_AGENT
+          ? createNominatimGeocoder({
+              userAgent: config.GEOCODER_USER_AGENT,
+              baseUrl: config.GEOCODER_URL,
+            })
+          : null,
+      cache: createPgGeocodeCache(pool),
+    })
+  : undefined;
 // A finished, cancelled or reassigned delivery has no route to keep.
 if (deliveries && routes)
   deliveries.onChange((change) => {
@@ -103,6 +126,7 @@ const app = createApp({
   integrations,
   tracking,
   routes,
+  geocoding,
   onboarding: pool ? createOnboardingService(pool) : undefined,
   adminPool: pool,
 });

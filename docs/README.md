@@ -23,4 +23,4 @@ Project documentation. **Notion is the source of truth**; these Markdown files a
 
 Diagrams are written in Mermaid and render on GitHub.
 
-Setup guide (repository only): [Database setup on Windows](database-setup-windows.md).
+Repository-only guides: [Database setup on Windows](database-setup-windows.md) · [Map services and Borama coverage](map-services-borama.md).

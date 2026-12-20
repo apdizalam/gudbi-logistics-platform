@@ -8,6 +8,7 @@ export const GENEROUS_LIMITS: RateLimits = {
   registerPerIp: 1000,
   authPerIp: 1000,
   apiPerIp: 10_000,
+  geocodePerUser: 1000,
 };
 
 /**

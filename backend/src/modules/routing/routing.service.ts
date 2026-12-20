@@ -15,8 +15,14 @@ export interface RoadRoute {
   path: LatLng[];
 }
 
-export type RoutingStatus = { ready: true } | { ready: false; reason: 'NO_PGROUTING' | 'NO_ROADS' };
+export type RoutingStatus =
+  | { ready: true }
+  | {
+      ready: false;
+      reason: 'NO_PGROUTING' | 'NO_ROADS' | 'DISABLED' | 'PROVIDER_UNREACHABLE';
+    };
 
+/** One road-routing backend. Swapped by configuration (ROUTING_PROVIDER), never by code. */
 export interface RoutingService {
   status(): Promise<RoutingStatus>;
   /** Null when either end is off the covered road network or no drivable route exists. */
