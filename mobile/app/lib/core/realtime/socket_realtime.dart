@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 import 'realtime.dart';
@@ -8,17 +9,7 @@ import 'realtime.dart';
 /// the socket when the access token expires, and a refreshed token opens a new one.
 class SocketRealtime implements Realtime {
   SocketRealtime(String baseUrl, String accessToken)
-    : _socket = io.io(
-        baseUrl,
-        io.OptionBuilder()
-            .setTransports(['websocket'])
-            .setAuth({'token': accessToken})
-            .disableAutoConnect()
-            .enableReconnection()
-            .setReconnectionDelay(1000)
-            .setReconnectionDelayMax(10000)
-            .build(),
-      ) {
+    : _socket = openSocket(baseUrl, accessToken) {
     _socket
       ..onConnect((_) {
         final again = _wasConnected;
@@ -120,3 +111,20 @@ class SocketRealtime implements Realtime {
     _connection.close();
   }
 }
+
+/// A socket for [accessToken], not yet connected. Always a new connection: socket_io_client
+/// otherwise hands back its cached socket for the same server, still holding the token it
+/// was first opened with, so after a token refresh the server would refuse every retry.
+@visibleForTesting
+io.Socket openSocket(String baseUrl, String accessToken) => io.io(
+  baseUrl,
+  io.OptionBuilder()
+      .setTransports(['websocket'])
+      .setAuth({'token': accessToken})
+      .disableAutoConnect()
+      .enableForceNew()
+      .enableReconnection()
+      .setReconnectionDelay(1000)
+      .setReconnectionDelayMax(10000)
+      .build(),
+);
