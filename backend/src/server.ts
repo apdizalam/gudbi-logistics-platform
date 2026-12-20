@@ -157,17 +157,17 @@ const realtime =
     ? createRealtime(server, { auth, deliveries, tracking, corsOrigins: [...config.CORS_ORIGINS] })
     : undefined;
 
-// PRV-03: location history older than LOCATION_RETENTION_HOURS is removed, every 15 minutes.
-const retention = tracking
-  ? setInterval(() => {
-      tracking
-        .purge()
-        .then((n) => {
-          if (n) logger.info({ removed: n }, 'Old location points removed');
-        })
-        .catch((err: Error) => logger.error({ err: err.message }, 'Location retention failed'));
-    }, 15 * 60_000)
-  : undefined;
+// PRV-03: location history older than LOCATION_RETENTION_HOURS is removed at startup and then
+// every 15 minutes.
+const purgeLocations = () =>
+  tracking
+    ?.purge()
+    .then((n) => {
+      if (n) logger.info({ removed: n }, 'Old location points removed');
+    })
+    .catch((err: Error) => logger.error({ err: err.message }, 'Location retention failed'));
+void purgeLocations();
+const retention = tracking ? setInterval(() => void purgeLocations(), 15 * 60_000) : undefined;
 retention?.unref();
 
 // BR-05: assignments not accepted in time go back to the queue. Checked every 30 seconds.
