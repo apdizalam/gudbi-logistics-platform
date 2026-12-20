@@ -68,15 +68,28 @@ class AppUser {
 
 /// A token pair from login, register, refresh or change-password.
 class AuthTokens {
-  const AuthTokens({required this.accessToken, required this.refreshToken});
+  const AuthTokens({
+    required this.accessToken,
+    required this.refreshToken,
+    this.accessTokenLifetime,
+  });
 
   final String accessToken;
   final String refreshToken;
 
-  factory AuthTokens.fromJson(Map<String, dynamic> json) => AuthTokens(
-    accessToken: json['accessToken'] as String,
-    refreshToken: json['refreshToken'] as String,
-  );
+  /// How long [accessToken] is accepted (FR-AUTH-02: 15 minutes), when the server says.
+  final Duration? accessTokenLifetime;
+
+  factory AuthTokens.fromJson(Map<String, dynamic> json) {
+    final seconds = json['accessTokenExpiresIn'];
+    return AuthTokens(
+      accessToken: json['accessToken'] as String,
+      refreshToken: json['refreshToken'] as String,
+      accessTokenLifetime: seconds is num && seconds > 0
+          ? Duration(seconds: seconds.round())
+          : null,
+    );
+  }
 }
 
 /// An error from the backend ({ error: { code, message } }) or the network.
