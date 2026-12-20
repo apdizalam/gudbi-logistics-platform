@@ -65,18 +65,19 @@ Labels: **M** = measured on the local PostgreSQL 16 (`pg_database_size`, `pg_tot
 
 ### Measured sizes
 
-| Item                                                                                              |        Size | Source                                                     |
-| ------------------------------------------------------------------------------------------------- | ----------: | ---------------------------------------------------------- |
-| Current dev database (`gudbi_dev`, schema + demo data + Borama roads)                             |     20.7 MB | M                                                          |
-| Empty GUDBI schema with PostGIS (`gudbi_test`, no roads)                                          |     19.4 MB | M                                                          |
-| of which PostGIS `spatial_ref_sys`                                                                |      7.0 MB | M                                                          |
-| Borama road network: 7,779 edges, 783 km, full bounding box                                       | **2.60 MB** | M                                                          |
-| — table data 1.47 MB, TOAST 0.09 MB (geometry values 0.72 MB)                                     |             | M                                                          |
-| — spatial index (gist) 0.33 MB, routing indexes source/target 0.25 + 0.25 MB, primary key 0.19 MB |             | M                                                          |
-| Optional vertices table (4,838 nodes + gist index); GUDBI does not store one                      |     0.71 MB | M                                                          |
-| pgRouting extension itself (functions only, no tables)                                            |      < 2 MB | E: not measured, the local superuser step is still pending |
+| Item                                                                                              |        Size | Source |
+| ------------------------------------------------------------------------------------------------- | ----------: | ------ |
+| Current dev database (`gudbi_dev`, schema + demo data + Borama roads)                             |     20.7 MB | M      |
+| Empty GUDBI schema with PostGIS (`gudbi_test`, no roads)                                          |     19.4 MB | M      |
+| of which PostGIS `spatial_ref_sys`                                                                |      7.0 MB | M      |
+| Borama road network: 7,779 edges, 783 km, full bounding box                                       | **2.60 MB** | M      |
+| — table data 1.47 MB, TOAST 0.09 MB (geometry values 0.72 MB)                                     |             | M      |
+| — spatial index (gist) 0.33 MB, routing indexes source/target 0.25 + 0.25 MB, primary key 0.19 MB |             | M      |
+| Optional vertices table (4,838 nodes + gist index); GUDBI does not store one                      |     0.71 MB | M      |
+| PostGIS extension (empty database 7.78 MB → 15.55 MB)                                             |     7.77 MB | M      |
+| pgRouting 4.0.1 extension (functions only)                                                        |     0.48 MB | M      |
 
-Import measured in `gudbi_test` (road_edges emptied again afterwards). Database size grew by 2.55 MB.
+Measured twice: in `gudbi_test` (road_edges emptied again afterwards; +2.55 MB) and in the isolated `gudbi_roads_lab` database (PostgreSQL 16.16, PostGIS 3.6.2, pgRouting 4.0.1; +2.61 MB).
 
 Connectivity (M): 6 road components. The largest holds 4,828 of 4,838 nodes (99.8%) and 780.9 of 783.3 km; the other 5 are single 2-node fragments. One-way edges: 11.
 
@@ -88,23 +89,24 @@ Routing data is 2.6 MB, far below the 50 MB threshold, so the whole Borama box i
 
 Per-row sizes are measured in `gudbi_dev`; the volumes are assumptions for a portfolio demo.
 
-| Data                                        | Basis                                           |                   Projected |
-| ------------------------------------------- | ----------------------------------------------- | --------------------------: |
-| Schema, PostGIS, roads, pgRouting           | measured + < 2 MB                               |                       24 MB |
-| Deliveries with ~5 events each              | 5,000 deliveries × ~4.5 KB                      |                       23 MB |
-| Driver locations (30-day retention, PRV-03) | 2 drivers × 1 h/day, one fix per 5 s, 324 B/row |                       14 MB |
-| Audit logs                                  | 20,000 × ~1.1 KB                                |                       22 MB |
-| Messages (task 145)                         | 10,000 × ~0.5 KB                                |                        5 MB |
-| Geocode cache (pruned on expiry)            | up to 5,000 answers × ~2 KB                     |                       10 MB |
-| Tokens, members, saved places, other        |                                                 |                        5 MB |
-| **Total (E)**                               |                                                 | **~103 MB (21% of 500 MB)** |
-| Remaining                                   |                                                 |               ~397 MB (79%) |
+| Data                                                         | Basis                                                      |                  Projected |
+| ------------------------------------------------------------ | ---------------------------------------------------------- | -------------------------: |
+| Schema, PostGIS, roads, pgRouting                            | measured in the lab: 20.0 MB                               |                      20 MB |
+| Deliveries with ~5 events each                               | 5,000 deliveries × ~4.5 KB                                 |                      23 MB |
+| Driver location history (one point a minute, 24 h retention) | 10 drivers × 8 h × 60 points × 324 B, at most one day kept |                     1.5 MB |
+| Latest location (one record per driver, on `drivers`)        | updated in place                                           |                      ~0 MB |
+| Audit logs                                                   | 20,000 × ~1.1 KB                                           |                      22 MB |
+| Messages (task 145)                                          | 10,000 × ~0.5 KB                                           |                       5 MB |
+| Geocode cache (pruned on expiry)                             | up to 5,000 answers × ~2 KB                                |                      10 MB |
+| Tokens, members, saved places, other                         |                                                            |                       5 MB |
+| **Total (E)**                                                |                                                            | **~87 MB (17% of 500 MB)** |
+| Remaining                                                    |                                                            |              ~413 MB (83%) |
 
 Proof-of-delivery photos go to file storage (1 GB on Supabase Free), not the database.
 
 Within target: under 200 MB and over 300 MB in reserve.
 
-**Main risk:** driver locations. With 10 drivers sharing positions 8 hours a day, 30-day retention reaches about 18.7 MB a day (E) and would pass 200 MB in about 11 days. Before the hosted demo (task 138), choose a demo-specific retention period or downsampling; that is an owner decision.
+**Driver locations (owner decision 2026-12-20, implemented):** the 5-second positions still go out live over Socket.IO and update one latest record per driver. The history keeps one point a minute (`LOCATION_HISTORY_INTERVAL_S=60`) and is deleted after 24 hours (`LOCATION_RETENTION_HOURS=24`, checked every 15 minutes). That is 12 times fewer rows than storing every fix, and the history never holds more than one day: about 1.5 MB at 10 drivers × 8 hours (E). The same load used to reach about 18.7 MB a day, kept for 30 days. Production can raise the retention to at most 720 hours (30 days, PRV-03). Deliveries, their events, proof of delivery and audit logs are never purged.
 
 ## Local test timeouts (2026-12-20)
 
@@ -113,3 +115,29 @@ Within target: under 200 MB and over 300 MB in reserve.
 - `db.integration` "applies all migrations, rolls them back, and re-applies them": 7.7 s under load, 3.3–4.0 s idle. Every migration runs up, down and up again, so it now has its own 30 s timeout.
 - One earlier local run reported "Another migration is already running" (the migration advisory lock). The suite runs one test file at a time (`fileParallelism: false`), and it did not happen again in later runs.
 - GitHub CI on PR #56: 3 of 3 checks pass.
+
+## Real pgRouting tests on Borama roads (2026-12-20)
+
+Database: isolated `gudbi_roads_lab`, created by the owner as superuser and owned by `gudbi_owner`, with all GUDBI migrations and the full Borama import. Routes were requested through the same `RoutingService` the API uses, as the runtime role `gudbi_app`. Landmark coordinates come from OpenStreetMap.
+
+**Measured** means computed by pgRouting on the imported roads: distance, path, reroute decision, query time. **ETA is an estimate**: route length divided by typical speeds per road class (`road-graph.ts`). It is not observed travel time.
+
+| From → to                                        | Road distance | ETA (estimate) | Straight line | Detour factor | Path points | Max distance off road |
+| ------------------------------------------------ | ------------: | -------------: | ------------: | ------------: | ----------: | --------------------: |
+| Borama Municipal Government → Amoud University   |       5.24 km |        9.9 min |       4.94 km |          1.06 |         114 |                0.00 m |
+| Borama Regional Hospital → Hajji Dahir Stadium   |       1.41 km |        2.8 min |       1.17 km |          1.21 |          42 |                0.00 m |
+| Adal Hospital → Allaale Hospital                 |       3.30 km |        6.6 min |       2.35 km |          1.40 |          82 |                0.00 m |
+| Al-Hayatt Hospital → Borama Municipal Government |       3.56 km |        7.2 min |       3.12 km |          1.14 |          85 |                0.00 m |
+| Amoud University → Adal Hospital                 |       5.22 km |        9.8 min |       4.22 km |          1.24 |         111 |                0.00 m |
+
+- **Road-following (M):** every path point lies on an imported road (0.00 m), and every road distance is longer than the straight line.
+- **Query time (M):** 42–63 ms once warm; 241–289 ms for the first route after a connection opens. Two runs gave identical distances.
+- **One-way roads (M):** on two tagged one-way segments, driving with the direction took 79 m and 73 m. Against it, the route went around the block: 414 m and 420 m. The wrong-way shortcut was never used.
+- **Disconnected roads (M):** 6 road components; 99.8% of nodes are in one. A point on an isolated 2-node fragment, and a point 50 km outside the import, both get no route. The API reports this as `NO_ROUTE`; no straight-line estimate is invented.
+- **Remaining distance and rerouting (M):** a delivery from the Regional Hospital to the stadium, using the delivery-route service:
+  - At the start: 1,414 m left, ETA 2.8 min.
+  - Halfway along the route: 698 m left, ETA 1.4 min, progress 0.51, no recomputation.
+  - After a detour to Adal Hospital (more than 60 m off the route): recomputed at once (`rerouted: true`), 3,110 m left, ETA 5.9 min.
+- **Automated suite:** the pgRouting integration tests (`routing.integration.test.ts`) were run against `gudbi_roads_lab`: 10 passed, and 1 skipped because it only runs without pgRouting. CI runs the same tests with pgRouting on every PR.
+
+`gudbi_roads_lab` is a local measurement database. The API doesn't use it, and the owner can drop it at any time.
