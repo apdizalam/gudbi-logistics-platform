@@ -1,6 +1,42 @@
 # 13 · Development Phases
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20: roadmap after the business-model update
+
+Phases 02–06 are complete except task 86. New tasks keep the phase they belong to (mobile → 04, web → 05, delivery rules → 06, maps → 07, AI → 08, hosting → 10) and run in Order after the current work, so completed phases are not reopened. No new task starts until the owner approves task 134.
+
+| Order | Task                                                           | Phase | Depends on   |
+| ----- | -------------------------------------------------------------- | ----- | ------------ |
+| 73    | 93 Company live map (In Review: browser check)                 | 07    | 88, 86       |
+| 76.5  | 133 Motion kit (In Review, PR #54)                             | 07    | —            |
+| 76.58 | 135 Mapping services and routing provider                      | 07    | 133          |
+| 76.6  | 136 Business model migration (backend)                         | 06    | 76, 86       |
+| 76.62 | 139 Mobile migration: remove customer creation, new onboarding | 04    | 136, 133     |
+| 76.64 | 140 Delivery PIN and recipient confirmation                    | 06    | 136          |
+| 76.66 | 16 Proof of delivery                                           | 06    | 140          |
+| 76.68 | 141 Incoming deliveries and track by code                      | 04    | 136, 135     |
+| 68    | 86 Company dashboard operations (create, assign, reassign)     | 06    | 72, 79       |
+| 76.7  | 137 Unified Next.js web app                                    | 05    | 86, 65, 66   |
+| 76.72 | 142 Staff permissions and customer management                  | 05    | 137          |
+| 76.74 | 143 Live monitoring, ETA, delays, confirmation, proof          | 05    | 137, 93, 135 |
+| 76.76 | 144 Reports page with PDF and Excel                            | 05    | 80, 137      |
+| 77    | 83 In-app notifications                                        | 08    | 78           |
+| 77.2  | 145 Messaging and call driver                                  | 04    | 83           |
+| 77.3  | 146 Customer profile and saved addresses                       | 04    | 135          |
+| 77.4  | 147 Driver navigation, online/offline, proof                   | 04    | 135, 140, 16 |
+| 78    | 84 AI service: provider, evaluation, fallback                  | 08    | 137, 86      |
+| 79.5  | 91 AI 01 Smart Address Assistant                               | 08    | 84, 135      |
+| 80    | 90 AI 02 Delivery Creation Agent (text)                        | 08    | 84, 91       |
+| 81.5  | 148 AI 02 voice and images                                     | 08    | 90           |
+| 82    | 94 AI safety suite                                             | 08    | 90, 91, 148  |
+| 83–89 | Phase 09 testing and stabilization                             | 09    | —            |
+| 90    | 105 Landing and download page (in the unified app)             | 10    | 104, 137     |
+| 91.6  | 138 Supabase database                                          | 10    | 104          |
+| 92    | 107 Render backend and Vercel web                              | 10    | 138, 105     |
+| 92.5  | 149 APK, Firebase App Distribution, demo accounts              | 10    | 107          |
+
+Phase 08 exit criteria change: "AI answers only from tools" becomes "both AI features require human confirmation, never invent coordinates or values, and every flow works with AI off"; "push received on device" becomes "in-app notifications received on device" (FCM stays Backlog).
 
 > Phases run in order. A phase starts only when the previous phase's exit criteria are met. Within a phase, tasks run one at a time in the **Order** shown in GAARSI Tasks, respecting **Dependencies**.
 

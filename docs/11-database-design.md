@@ -1,6 +1,10 @@
 # 11 · Database Design
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Planned schema changes (reversible migrations, designed in each task): delivery PIN hash, attempt counter and lockout, recipient confirmation event (task 140); proof-of-delivery file records (task 16); per-delivery messages with retention (task 145); company customers and customer saved addresses with consent flag (tasks 142, 146); staff permission flags (task 142); geocoding cache (task 135); AI usage counters per company and user (task 84). Customer-created delivery rows are kept readable; the customer create path is removed (task 136). All new company-scoped tables get company_id and RLS; the audit log stays append-only for the runtime role.
 
 > PostgreSQL 16 + PostGIS 3. UUID primary keys, `timestamptz` everywhere, `created_at`/`updated_at` on every table. Geography columns use SRID 4326.
 

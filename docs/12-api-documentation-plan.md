@@ -1,6 +1,10 @@
 # 12 · API Documentation Plan
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Planned API changes: customer delivery creation removed (403 for customers); new endpoints for incoming deliveries, track by code, delivery PIN and confirmation, proof of delivery, messages, saved addresses, staff permissions, company customers, reports with PDF/Excel export, address search proxy, AI address assistant and AI delivery extraction. Each is documented in its task before release.
 
 ## Approach
 

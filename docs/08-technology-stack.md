@@ -1,6 +1,16 @@
 # 08 · Technology Stack
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Stack additions (planned, not installed):
+
+- **Maps:** OpenStreetMap data and tiles, flutter_map, Nominatim (via a backend proxy with cache and rate limits), Geolocator, PostgreSQL + PostGIS, Socket.IO. Routing behind a provider interface: pgRouting (self-hosted, owner decision 2026-12-19, already built) with OSRM or GraphHopper evaluated in task 135. Docker/WSL stay excluded, so OSRM/GraphHopper count only if they run natively for free. Borama OSM coverage is audited before relying on it.
+- **AI:** provider interface with Gemini (free tier) and Ollama + Qwen (local) evaluated on Somali/English accuracy (task 84). No paid AI.
+- **Reports:** PDF and .xlsx export with free open-source libraries (chosen in task 144).
+- **Web:** one Next.js app (task 137).
+- **Hosting:** Vercel Hobby (web), Render free (API + Socket.IO), Supabase Free (PostgreSQL + PostGIS), Firebase App Distribution (APK). Local development stays on native Windows PostgreSQL. See [18 Cost Planning](18-cost-planning.md).
 
 > Free-first. No paid service is used without approval. Service limits below were checked on 2026-12-14 and must be rechecked before each service is adopted, because providers change them.
 

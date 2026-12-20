@@ -1,6 +1,10 @@
 # 03 · Problem Statement
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+The problem GUDBI solves is the business side of delivery: shops and companies in Borama already receive orders (in person, by phone, WhatsApp or their own website) but have no reliable way to dispatch drivers, see where parcels are, give recipients a live ETA, confirm hand-over, or report on performance. Informal addresses (landmarks, gate colours, directions from the main road) make the last mile slow. GUDBI does not sell products or take orders for businesses.
 
 > ℹ️ These are the problems GAARSI is designed to address. They are stated as design assumptions for a portfolio project, not as measured findings: no statistics are claimed, and no specific company is said to have these problems. Validating them with real local businesses is listed as a future step.
 

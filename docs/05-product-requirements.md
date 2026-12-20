@@ -1,6 +1,18 @@
 # 05 · Product Requirements Document
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+These changes override the requirements below where they conflict.
+
+- **Retired:** FR-CUS-01 (customer creates a delivery request) and customer company selection. Creation is FR-CMP-03 only (Company Admin, authorized Staff, partner API). Migration: tasks 136, 139.
+- **Customer, new:** incoming deliveries; track by code with a second factor; ETA and remaining road distance from real routing only; driver info; call driver; per-delivery messaging; delivery PIN and receipt confirmation; saved addresses with city/district/neighbourhood/landmark; profile photo (tasks 141, 145, 146, 140).
+- **Driver, new:** decline; pickup confirmation; navigation to pickup and destination; PIN verification; proof of delivery; customer contact (tasks 147, 140, 16, 145).
+- **Company, new:** staff permissions; customer management; reassign; delayed deliveries; ETA per delivery; confirmation and proof view; Reports with daily/weekly/monthly/yearly/custom ranges and PDF/Excel export computed in PostgreSQL (tasks 86, 142, 143, 144).
+- **Web:** one Next.js app with role-based areas; backend-enforced permissions (task 137).
+- **AI (FR-AI rewritten):** FR-AI-01 Smart Address Assistant; FR-AI-02 AI Delivery Creation Agent (text, then voice and images); staff confirmation required; never invents coordinates, statuses or values; works with AI off (tasks 84, 91, 90, 148, 94). The customer chat assistant is no longer in scope.
+- **Maps:** OpenStreetMap, flutter_map, Nominatim through a backend proxy, Geolocator, PostGIS, Socket.IO, replaceable routing provider (pgRouting now; OSRM/GraphHopper evaluated) (task 135).
 
 > Version 1.0 · 2026-12-14 · Status: Draft for review. Requirement IDs (FR-, NFR-, BR-, SEC-, PRV-) are referenced from tasks and tests.
 

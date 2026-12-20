@@ -1,6 +1,10 @@
 # 04 · Proposed Solution
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Companies create and assign deliveries in one web dashboard; drivers deliver with live GPS and road-based ETA; recipients track, chat or call, and confirm with a PIN; companies get confirmation, proof of delivery and reports. Two AI helpers reduce typing and address confusion (Smart Address Assistant, AI Delivery Creation Agent), always with human confirmation and a manual fallback. The customer app no longer requests deliveries.
 
 ## Summary
 

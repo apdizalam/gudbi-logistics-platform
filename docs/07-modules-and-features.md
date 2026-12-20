@@ -1,6 +1,10 @@
 # 07 · Modules & Features
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Removed from the customer module: delivery request form and company selection. Added modules: Delivery verification (PIN, recipient confirmation, proof of delivery), Messaging (per-delivery chat, call via dialer), Customer management and Staff permissions (company), Reports and exports (company), Mapping services (geocoding proxy, routing provider interface, Borama coverage), AI 01 Smart Address Assistant, AI 02 Delivery Creation Agent. The two web dashboards merge into one Next.js app with Public, Auth, Company, Super Admin and Download areas.
 
 ## Backend modules (`backend/src/modules/`)
 
