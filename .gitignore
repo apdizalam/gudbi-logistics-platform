@@ -48,3 +48,6 @@ Thumbs.db
 # Next.js generated
 next-env.d.ts
 AGENTS.md
+
+# Downloaded OpenStreetMap extracts (pnpm routing:import)
+database/osm/

@@ -13,6 +13,8 @@ import { createSecretBox } from './modules/integrations/crypto.js';
 import { createIntegrationsService } from './modules/integrations/integrations.service.js';
 import { createOnboardingService } from './modules/onboarding/onboarding.service.js';
 import { createTrackingService } from './modules/tracking/tracking.service.js';
+import { createRoutingService } from './modules/routing/routing.service.js';
+import { createDeliveryRouteService } from './modules/routing/delivery-route.js';
 import { createRealtime } from './sockets/realtime.js';
 import { createTokenService } from './modules/auth/tokens.js';
 import { createPool } from './db/pool.js';
@@ -61,6 +63,13 @@ const tokens = createTokenService({
 
 const deliveries = pool ? createDeliveriesService(pool) : undefined;
 const tracking = pool ? createTrackingService(pool) : undefined;
+const routes = pool ? createDeliveryRouteService(createRoutingService(pool)) : undefined;
+// A finished, cancelled or reassigned delivery has no route to keep.
+if (deliveries && routes)
+  deliveries.onChange((change) => {
+    if (!['ACCEPTED', 'PICKED_UP', 'IN_TRANSIT'].includes(change.status))
+      routes.forget(change.deliveryId);
+  });
 const auth = pool ? createAuthService(pool, tokens) : undefined;
 if (!config.WEBHOOK_ENCRYPTION_KEY)
   logger.warn('WEBHOOK_ENCRYPTION_KEY is not set: companies cannot set up webhooks');
@@ -93,6 +102,7 @@ const app = createApp({
   reports: pool ? createReportsService(pool) : undefined,
   integrations,
   tracking,
+  routes,
   onboarding: pool ? createOnboardingService(pool) : undefined,
   adminPool: pool,
 });

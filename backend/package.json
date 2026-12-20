@@ -18,7 +18,8 @@
     "db:seed": "tsx src/db/seed.ts",
     "demo:drive": "tsx src/tools/demo-drive.ts",
     "db:demo": "tsx src/db/demo-seed.ts",
-    "mock:partner": "tsx src/tools/mock-partner.ts"
+    "mock:partner": "tsx src/tools/mock-partner.ts",
+    "routing:import": "tsx src/tools/import-roads.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",

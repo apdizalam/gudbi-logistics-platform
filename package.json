@@ -18,6 +18,7 @@
     "db:rollback": "pnpm --filter backend db:rollback",
     "db:seed": "pnpm --filter backend db:seed",
     "demo:drive": "pnpm --filter backend demo:drive",
+    "routing:import": "pnpm --filter backend routing:import",
     "db:demo": "pnpm --filter backend db:demo"
   },
   "devDependencies": {

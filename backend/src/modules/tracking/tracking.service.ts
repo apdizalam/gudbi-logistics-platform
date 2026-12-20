@@ -111,6 +111,15 @@ export function createTrackingService(pool: pg.Pool, clock: () => number = Date.
           );
         const last = lastAccepted.get(row.driver_id);
         if (last !== undefined && now - last < MIN_INTERVAL_MS) throw tooFrequent();
+        // A fix older than one already stored for this delivery arrived late: it would move the
+        // driver backwards, so it is refused.
+        const newest = await db.query<{ at: Date | null }>(
+          `SELECT max(recorded_at) AS at FROM location_points WHERE delivery_id = $1 AND driver_id = $2`,
+          [input.deliveryId, row.driver_id],
+        );
+        const newestAt = newest.rows[0]?.at;
+        if (newestAt && recorded <= newestAt.getTime())
+          throw new AppError(409, 'LOCATION_OUT_OF_ORDER', 'A newer position is already stored');
         lastAccepted.set(row.driver_id, now);
         const at = new Date(recorded).toISOString();
         await db.query(

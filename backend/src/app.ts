@@ -32,6 +32,7 @@ import {
 import type { IntegrationsService } from './modules/integrations/integrations.service.js';
 import { createTrackingRouter } from './modules/tracking/tracking.routes.js';
 import type { TrackingService } from './modules/tracking/tracking.service.js';
+import type { DeliveryRouteService } from './modules/routing/delivery-route.js';
 import { createHealthRouter } from './modules/health/health.routes.js';
 import { createMeRouter } from './modules/me/me.routes.js';
 import { createOnboardingRouter } from './modules/onboarding/onboarding.routes.js';
@@ -53,6 +54,8 @@ export interface AppDeps {
   integrations?: IntegrationsService;
   /** Live tracking (Phase 07). */
   tracking?: TrackingService;
+  /** Road routes and arrival estimates for active deliveries (pgRouting). */
+  routes?: DeliveryRouteService;
   /** Public company applications. */
   onboarding?: OnboardingService;
   /** Database pool for the Super Admin API (read-only platform queries). */
@@ -132,7 +135,10 @@ export function createApp(deps: AppDeps = {}): Express {
       app.use('/api/v1/company', createCompanyRouter(deps.auth, deps.company, deps.drivers));
     }
     if (deps.tracking && deps.deliveries)
-      app.use('/api/v1', createTrackingRouter(deps.auth, deps.tracking, deps.deliveries));
+      app.use(
+        '/api/v1',
+        createTrackingRouter(deps.auth, deps.tracking, deps.deliveries, deps.routes),
+      );
   }
 
   app.use(notFound);

@@ -6,7 +6,8 @@
 // - Renames an existing GAARSI setup in place (roles gaarsi_owner/gaarsi_app, databases
 //   gaarsi_dev/gaarsi_test become gudbi_*; data, ownership and grants are kept).
 // - Creates or updates the role gudbi_owner with a newly generated random password.
-// - Creates the databases gudbi_dev and gudbi_test (owned by gudbi_owner) and enables PostGIS.
+// - Creates the databases gudbi_dev and gudbi_test (owned by gudbi_owner) and enables PostGIS
+//   and pgRouting (road routing for delivery ETAs).
 // - Writes DATABASE_URL and TEST_DATABASE_URL into the repo-root .env (gitignored).
 // No password is printed or passed on a command line. Safe to run again: it rotates the
 // gudbi_owner password and rewrites the two .env lines.
@@ -145,12 +146,14 @@ SELECT 'CREATE DATABASE gudbi_test OWNER gudbi_owner'
   WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'gudbi_test')\\gexec
 \\c gudbi_dev
 CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgrouting;
 \\c gudbi_test
 CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgrouting;
 `;
   runPsql(superPassword, sql, [ownerPassword, appPassword]);
   console.log(
-    'Roles gudbi_owner and gudbi_app ready; databases gudbi_dev and gudbi_test ready with PostGIS.',
+    'Roles gudbi_owner and gudbi_app ready; databases gudbi_dev and gudbi_test ready with PostGIS and pgRouting.',
   );
 
   if (!existsSync(envPath)) {
