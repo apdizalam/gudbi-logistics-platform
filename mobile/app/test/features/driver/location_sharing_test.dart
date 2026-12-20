@@ -188,6 +188,70 @@ void main() {
     expect(key('sharing-on'), findsNothing);
   });
 
+  testWidgets(
+    'status changes keep one GPS subscription running; the end of the delivery stops it',
+    (tester) async {
+      final f = await launch(tester, [job('1', 'ACCEPTED')]);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GudbiApp)),
+      );
+      expect(f.gps.listeners, 1);
+
+      // Picked up, then in transit, in quick succession (two reloads of the jobs).
+      f.repo.nextJobs = [job('1', 'PICKED_UP')];
+      container.invalidate(driverJobsProvider);
+      await tester.pump();
+      f.repo.nextJobs = [job('1', 'IN_TRANSIT')];
+      container.invalidate(driverJobsProvider);
+      await tester.pumpAndSettle();
+      expect(key('sharing-on'), findsOneWidget);
+      expect(f.gps.listeners, 1, reason: 'the GPS was never restarted');
+      expect(f.gps.listening, isTrue);
+
+      f.gps.emit(market);
+      await tester.pumpAndSettle();
+      expect(f.realtime.sent.single, containsPair('deliveryId', '1'));
+
+      f.repo.nextJobs = [job('1', 'DELIVERED')];
+      container.invalidate(driverJobsProvider);
+      await tester.pumpAndSettle();
+      expect(key('sharing-on'), findsNothing);
+      expect(f.gps.listening, isFalse);
+    },
+  );
+
+  testWidgets(
+    'sharing starts and keeps going while a job screen covers the home tab',
+    (tester) async {
+      final f = await launch(tester, [job('1', 'ASSIGNED')]);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GudbiApp)),
+      );
+      expect(f.gps.listening, isFalse);
+
+      // The driver opens the job; the home tab (and its shell) are now hidden.
+      await tester.tap(find.text('GA-1'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('driver-shell')), findsNothing);
+
+      // Accepted from the job screen: sharing starts there and then.
+      f.repo.nextJobs = [job('1', 'ACCEPTED')];
+      container.invalidate(driverJobsProvider);
+      await tester.pumpAndSettle();
+      expect(f.gps.listening, isTrue);
+      f.gps.emit(market);
+      await tester.pumpAndSettle();
+      expect(f.realtime.sent.single, containsPair('deliveryId', '1'));
+
+      // Status changes on the same screen keep the same GPS subscription running.
+      f.repo.nextJobs = [job('1', 'IN_TRANSIT')];
+      container.invalidate(driverJobsProvider);
+      await tester.pumpAndSettle();
+      expect(f.gps.listening, isTrue);
+      expect(f.gps.listeners, 1);
+    },
+  );
+
   test('sharedDelivery picks the furthest-along job', () {
     expect(sharedDelivery([job('a', 'PENDING')]), isNull);
     expect(
