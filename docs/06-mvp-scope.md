@@ -27,6 +27,7 @@ Not in GUDBI: marketplace, product listings, carts, inventory, product checkout,
 - [ ] Driver information, call driver, in-app messaging
 - [ ] Notifications (in-app)
 - [ ] Delivery history
+- [ ] Request cancellation of a delivery (the company approves or rejects it)
 - [ ] Delivery verification PIN and receipt confirmation
 - [ ] Saved addresses with city, district, neighbourhood and landmark; profile photo and personal info
 - [ ] Somali and English
@@ -49,6 +50,7 @@ Not in GUDBI: marketplace, product listings, carts, inventory, product checkout,
 - [ ] Overview dashboard
 - [ ] Create and manage deliveries (the only place people create deliveries)
 - [ ] Assign and reassign drivers
+- [ ] Approve or reject customer cancellation requests
 - [ ] Driver, staff (permissions) and customer management
 - [ ] Live monitoring: active driver locations, remaining distance and ETA, delayed deliveries
 - [ ] Delivery confirmation and proof of delivery
