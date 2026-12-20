@@ -115,9 +115,10 @@ describe.skipIf(!url)('road routing (integration)', () => {
       const to = { lat: LAT0 + 2 * STEP - 0.00002, lng: LNG0 + 2 * STEP - 0.0005 }; // bottom-right
       const r = (await routing.route(from, to))!;
       expect(r).not.toBeNull();
-      // Along the grid it is about 3 blocks (~330 m); a straight line would be ~280 m.
-      expect(r.distanceM).toBeGreaterThan(300);
-      expect(r.distanceM).toBeLessThan(380);
+      // East along the top street is one-way the other way, so the route goes west to node 1,
+      // down two blocks and east 1.5 blocks: 55 + 221 + 165 = ~440 m. A straight line is ~280 m.
+      expect(r.distanceM).toBeGreaterThan(420);
+      expect(r.distanceM).toBeLessThan(460);
       expect(r.durationS).toBeCloseTo(r.distanceM / (KMH / 3.6), 0);
       expect(r.path[0]!.lat).toBeCloseTo(LAT0, 4);
       expect(r.path.at(-1)!.lng).toBeCloseTo(LNG0 + 1.5 * STEP, 4);
@@ -136,10 +137,12 @@ describe.skipIf(!url)('road routing (integration)', () => {
     it('does not drive the wrong way down a one-way street', async ({ skip }) => {
       if (!hasPgRouting) skip();
       // From just east of node 1 to node 3: the direct way east is forbidden, so the route
-      // goes back to node 1, round the block (1 → 4 → 5 → 2) and on to 3.
+      // goes back to node 1, round the block (1 → 4 → 5 → 2) and on to 3:
+      // 22 + 111 + 110 + 111 + 110 = ~462 m, against ~198 m the direct (forbidden) way.
       const r = (await routing.route({ lat: LAT0, lng: LNG0 + 0.0002 }, at(0, 2)))!;
       expect(r).not.toBeNull();
-      expect(r.distanceM).toBeGreaterThan(500);
+      expect(r.distanceM).toBeGreaterThan(440);
+      expect(r.distanceM).toBeLessThan(480);
       const back = (await routing.route(at(0, 2), { lat: LAT0, lng: LNG0 + 0.0002 }))!;
       // Westbound is allowed and direct.
       expect(back.distanceM).toBeLessThan(220);
