@@ -71,6 +71,17 @@ const schema = z
     GEOCODER_URL: optionalString.pipe(z.url({ protocol: /^https?$/ }).optional()),
     GEOCODER_USER_AGENT: optionalString.pipe(z.string().min(8).max(200).optional()),
     WEBHOOK_ENCRYPTION_KEY: optionalString.pipe(secret.optional()),
+    // GPS storage (task 135). Live positions (every 5 s) always reach Socket.IO and the
+    // driver's latest record; the history keeps at most one point per interval and is removed
+    // after the retention period. Demo defaults: 60 s and 24 hours. PRV-03 caps it at 30 days.
+    LOCATION_HISTORY_INTERVAL_S: z.preprocess(
+      blankAsUnset,
+      z.coerce.number().int().min(5).max(3600).default(60),
+    ),
+    LOCATION_RETENTION_HOURS: z.preprocess(
+      blankAsUnset,
+      z.coerce.number().int().min(1).max(720).default(24),
+    ),
   })
   .superRefine((env, ctx) => {
     if (env.ROUTING_PROVIDER === 'osrm' && !env.ROUTING_OSRM_URL)

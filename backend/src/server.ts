@@ -67,13 +67,26 @@ const tokens = createTokenService({
 });
 
 const deliveries = pool ? createDeliveriesService(pool) : undefined;
-const tracking = pool ? createTrackingService(pool) : undefined;
+const tracking = pool
+  ? createTrackingService(pool, {
+      historyIntervalS: config.LOCATION_HISTORY_INTERVAL_S,
+      retentionHours: config.LOCATION_RETENTION_HOURS,
+    })
+  : undefined;
 // Task 135: the routing and geocoding providers are chosen by configuration.
 const routing = createRoutingProvider(config.ROUTING_PROVIDER, {
   pool,
   osrmUrl: config.ROUTING_OSRM_URL,
 });
-logger.info({ routing: config.ROUTING_PROVIDER, geocoder: config.GEOCODER }, 'Map services');
+logger.info(
+  {
+    routing: config.ROUTING_PROVIDER,
+    geocoder: config.GEOCODER,
+    gpsHistoryEveryS: config.LOCATION_HISTORY_INTERVAL_S,
+    gpsRetentionHours: config.LOCATION_RETENTION_HOURS,
+  },
+  'Map services',
+);
 const routes = pool ? createDeliveryRouteService(routing) : undefined;
 const geocoding = pool
   ? createGeocodingService({
@@ -144,7 +157,7 @@ const realtime =
     ? createRealtime(server, { auth, deliveries, tracking, corsOrigins: [...config.CORS_ORIGINS] })
     : undefined;
 
-// PRV-03: raw location points older than 30 days are removed, hourly.
+// PRV-03: location history older than LOCATION_RETENTION_HOURS is removed, every 15 minutes.
 const retention = tracking
   ? setInterval(() => {
       tracking
@@ -153,7 +166,7 @@ const retention = tracking
           if (n) logger.info({ removed: n }, 'Old location points removed');
         })
         .catch((err: Error) => logger.error({ err: err.message }, 'Location retention failed'));
-    }, 3_600_000)
+    }, 15 * 60_000)
   : undefined;
 retention?.unref();
 
