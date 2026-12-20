@@ -121,18 +121,62 @@ void main() {
       expect(find.text(en.statusPending), findsOneWidget);
       expect(find.textContaining('Jigjiga Yar', findRichText: true), findsOne);
       expect(find.textContaining('Masalaha', findRichText: true), findsOne);
+      // The card reads as one button: code, status, route, then what happens next.
       expect(
         find.bySemanticsLabel(
-          en.deliveryCardLabel(
-            'GA-7Q2K',
-            en.statusInTransit,
-            'Jigjiga Yar',
-            'Masalaha',
+          RegExp(
+            '^${RegExp.escape(en.deliveryCardLabel('GA-7Q2K', en.statusInTransit, 'Jigjiga Yar', 'Masalaha'))}'
+            ', ${RegExp.escape(en.nextInTransit)}.*${RegExp.escape(en.trackParcel)}\$',
           ),
         ),
         findsOneWidget,
       );
+      expect(find.text(en.nextInTransit), findsOneWidget);
+      expect(find.text(en.trackParcel), findsOneWidget);
     });
+
+    testWidgets('cards swipe horizontally and open the delivery', (
+      tester,
+    ) async {
+      await launch(
+        tester,
+        FakeDeliveriesRepository([
+          delivery('first', 'ACCEPTED', code: 'GA-ONE'),
+          delivery('second', 'PENDING', code: 'GA-TWO'),
+        ]),
+      );
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(en.pageOf(1, 2)), findsOneWidget);
+      await tester.drag(
+        find.byKey(const Key('active-cards')),
+        const Offset(-300, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(en.pageOf(2, 2)), findsOneWidget);
+      expect(find.text(en.noDriverYet), findsOneWidget);
+      await tester.tap(find.text('GA-TWO'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('delivery-detail')), findsOneWidget);
+    });
+
+    testWidgets(
+      'Home has the scene header with one language control; View all opens Deliveries',
+      (tester) async {
+        await launch(tester, FakeDeliveriesRepository());
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('language-menu')), findsOneWidget);
+        expect(find.byKey(const Key('scene-still-home')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('all-deliveries')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('customer-home')), findsNothing);
+        expect(find.byKey(const Key('language-menu')), findsOneWidget);
+        // Profile has its own language switch, so no menu there.
+        await tester.tap(find.byKey(const Key('nav-profile')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('language-switch')), findsOneWidget);
+        expect(find.byKey(const Key('language-menu')), findsNothing);
+      },
+    );
 
     testWidgets('error state with Try again that recovers', (tester) async {
       final repo = FakeDeliveriesRepository(const ApiException.network());

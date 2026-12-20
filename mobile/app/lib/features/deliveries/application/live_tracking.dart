@@ -35,7 +35,10 @@ class LiveTracking extends Notifier<DriverPosition?> {
     Future<void> load() async {
       try {
         final position = await repo.location(token, id);
-        if (ref.mounted) state = position;
+        if (!ref.mounted) return;
+        // The REST answer may be older than a position pushed meanwhile. A null answer
+        // means the delivery is no longer shared (PRV-02): the position goes.
+        if (position == null || position.isNewerThan(state)) state = position;
       } catch (_) {
         // Keep the last position; the next poll or push tries again.
       }
@@ -46,7 +49,7 @@ class LiveTracking extends Notifier<DriverPosition?> {
       final sub = realtime.events.listen((event) {
         switch (event) {
           case DeliveryLocationChanged(:final deliveryId, :final position)
-              when deliveryId == id:
+              when deliveryId == id && position.isNewerThan(state):
             state = position;
           case RealtimeReconnected():
             unawaited(load());

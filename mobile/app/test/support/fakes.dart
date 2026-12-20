@@ -12,6 +12,7 @@ import 'package:gudbi/features/auth/data/token_store.dart';
 import 'package:gudbi/features/auth/domain/auth_models.dart';
 import 'package:gudbi/features/deliveries/data/deliveries_repository.dart';
 import 'package:gudbi/features/deliveries/domain/delivery.dart';
+import 'package:gudbi/features/deliveries/domain/delivery_route.dart';
 import 'package:gudbi/features/driver/data/driver_repository.dart';
 import 'package:gudbi/features/driver/domain/driver_profile.dart';
 import 'package:gudbi/core/design/widgets/status_pill.dart';
@@ -139,8 +140,12 @@ class FakeAuthRepository implements AuthRepository {
     return _tokensFor(user);
   }
 
+  /// How many times a token pair was renewed.
+  int refreshCalls = 0;
+
   @override
   Future<AuthTokens> refresh(String refreshToken) async {
+    refreshCalls++;
     if (revoked.contains(refreshToken)) {
       throw const ApiException(
         statusCode: 401,
@@ -285,6 +290,26 @@ class FakeDeliveriesRepository implements DeliveriesRepository {
   Future<DriverPosition?> location(String accessToken, String id) async {
     locationCalls++;
     return positions[id];
+  }
+
+  /// What GET /deliveries/{id}/route answers, by delivery id: a [DeliveryRoute], an
+  /// [ApiException] or a [Completer]. Missing means routing is not available.
+  final routes = <String, Object?>{};
+  int routeCalls = 0;
+
+  @override
+  Future<DeliveryRoute?> route(String accessToken, String id) async {
+    routeCalls++;
+    return switch (routes[id]) {
+      final DeliveryRoute r => r,
+      final ApiException e => throw e,
+      final Completer<DeliveryRoute?> c => c.future,
+      _ => NoEstimate(
+        leg: null,
+        position: positions[id],
+        reason: RouteUnavailable.routingUnavailable,
+      ),
+    };
   }
 
   @override
@@ -692,6 +717,9 @@ class FakeLocationSource implements LocationSource {
     requests++;
     return current = onRequest;
   }
+
+  /// Whether anything is subscribed to the GPS right now.
+  bool get listening => _fixes.hasListener;
 
   @override
   Stream<LocationFix> watch() {

@@ -50,22 +50,40 @@ void main() {
     (tester) async {
       final saved = MemoryLocaleStore();
       await start(tester, language: saved);
-      expect(find.text(en.welcomeLogin), findsOneWidget);
+      expect(find.text(en.onboardingSendTitle), findsOneWidget);
+      // Welcome has exactly one language control: the menu in its header.
+      expect(find.byKey(const Key('language-switch')), findsNothing);
 
-      await tester.tap(find.byKey(const Key('language-so')));
+      await tester.tap(find.byKey(const Key('language-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('language-menu-so')));
       await tester.pumpAndSettle();
 
-      expect(find.text(so.welcomeLogin), findsOneWidget);
+      expect(find.text(so.onboardingSendTitle), findsOneWidget);
+      expect(find.text(so.onboardingSendBody), findsOneWidget);
+      expect(
+        find.textContaining(so.welcomeHaveAccount, findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.text(so.continueAction), findsOneWidget);
+      expect(find.text(en.onboardingSendTitle), findsNothing);
+      // Every page and the last page's actions are translated too.
+      await tester.tap(find.byKey(const Key('welcome-skip')));
+      await tester.pumpAndSettle();
+      expect(find.text(so.onboardingArrivalTitle), findsOneWidget);
       expect(find.text(so.welcomeRegister), findsOneWidget);
+      await tester.tap(find.byKey(const Key('welcome-info')));
+      await tester.pumpAndSettle();
       expect(find.text(so.tagline), findsOneWidget);
-      expect(find.text(en.welcomeRegister), findsNothing);
+      expect(find.text(so.welcomeDriverHint), findsOneWidget);
       expect(saved.saved, 'so');
     },
   );
 
   testWidgets('the app opens in the saved language', (tester) async {
     await start(tester, language: MemoryLocaleStore('so'));
-    expect(find.text(so.welcomeDriverHint), findsOneWidget);
+    expect(find.text(so.onboardingSendTitle), findsOneWidget);
+    expect(find.text(so.onboardingSkip), findsOneWidget);
   });
 
   testWidgets(
@@ -118,6 +136,8 @@ void main() {
     tester,
   ) async {
     final repo = await start(tester, language: MemoryLocaleStore('so'));
+    await tester.tap(find.byKey(const Key('welcome-skip')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('welcome-register')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('register-name')), 'Hodan Ali');

@@ -767,12 +767,6 @@ abstract class AppLocalizations {
   /// **'For example: behind the central market, blue gate'**
   String get landmarkHint;
 
-  /// Validation: no pin and no description
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a spot on the map, choose a saved place or describe the place.'**
-  String get placeRequired;
-
   /// Validation: description too short
   ///
   /// In en, this message translates to:
@@ -970,12 +964,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get reviewNotes;
-
-  /// Note on the review screen while sending is not built
-  ///
-  /// In en, this message translates to:
-  /// **'The fee from the company and sending your request arrive in the next update.'**
-  String get reviewNextUpdate;
 
   /// Button on the review screen
   ///
@@ -1346,7 +1334,7 @@ abstract class AppLocalizations {
   /// Driver: delivered
   ///
   /// In en, this message translates to:
-  /// **'Delivered'**
+  /// **'Mark as delivered'**
   String get markDelivered;
 
   /// Driver: failed
@@ -1475,18 +1463,6 @@ abstract class AppLocalizations {
   /// **'Put a pin on the map or choose a saved place, so the fee can be worked out.'**
   String get placePinRequired;
 
-  /// Tracking code label
-  ///
-  /// In en, this message translates to:
-  /// **'Tracking code'**
-  String get trackingCodeLabel;
-
-  /// Phone label
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get callLabel;
-
   /// Small note that the screen refreshes
   ///
   /// In en, this message translates to:
@@ -1514,13 +1490,13 @@ abstract class AppLocalizations {
   /// Under the map before the first driver position arrives
   ///
   /// In en, this message translates to:
-  /// **'Waiting for the driver\'s position'**
+  /// **'Waiting for the driver’s first position'**
   String get waitingForDriverPosition;
 
   /// Under the map while the socket is down and the app polls
   ///
   /// In en, this message translates to:
-  /// **'Live connection lost. Checking every 10 seconds.'**
+  /// **'Live connection lost. Checking for updates every 10 seconds.'**
   String get liveConnectionLost;
 
   /// Accessibility label of the driver's marker on the map
@@ -1588,6 +1564,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on location'**
   String get turnOnLocation;
+
+  /// Accessible name of the wordmark on onboarding, which opens the about sheet
+  ///
+  /// In en, this message translates to:
+  /// **'About GUDBI'**
+  String get aboutGudbi;
+
+  /// What GUDBI is, in the about sheet on onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'GUDBI is a delivery and logistics platform: customers request deliveries from registered delivery companies, and the companies’ drivers carry them out.'**
+  String get aboutBody;
+
+  /// Skips to the last onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Onboarding page 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Request a delivery'**
+  String get onboardingSendTitle;
+
+  /// Onboarding page 1 text: what requesting involves
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a delivery company, mark the pickup and the destination on the map, and send your request.'**
+  String get onboardingSendBody;
+
+  /// Onboarding page 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Follow it on the map'**
+  String get onboardingTrackTitle;
+
+  /// Onboarding page 2 text: live tracking, only while the driver shares their location
+  ///
+  /// In en, this message translates to:
+  /// **'Once a driver accepts, see where they are whenever their location is shared, with the road distance left and an estimated arrival time.'**
+  String get onboardingTrackBody;
+
+  /// Onboarding page 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Know when it’s delivered'**
+  String get onboardingArrivalTitle;
+
+  /// Onboarding page 3 text: the delivered status is confirmed by the driver (no PIN or signature)
+  ///
+  /// In en, this message translates to:
+  /// **'When the driver confirms the handover in the app, your delivery shows as Delivered straight away.'**
+  String get onboardingArrivalBody;
+
+  /// Before the Log in link on onboarding; drivers log in with the account their company created
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get welcomeHaveAccount;
+
+  /// Screen-reader text for the page dots
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String pageOf(int current, int total);
+
+  /// Customer home greeting when the name is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get greetingNoName;
+
+  /// Main action on the customer home: starts a delivery request
+  ///
+  /// In en, this message translates to:
+  /// **'Send a parcel'**
+  String get sendParcel;
+
+  /// Opens the Deliveries tab from the customer home
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// Action on a home card when the driver position can be followed
+  ///
+  /// In en, this message translates to:
+  /// **'Track parcel'**
+  String get trackParcel;
+
+  /// Action on a home card before tracking starts
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get viewDetails;
+
+  /// What happens next, status Assigned
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to a driver. Waiting for them to accept.'**
+  String get nextAssigned;
+
+  /// What happens next, status Accepted
+  ///
+  /// In en, this message translates to:
+  /// **'The driver accepted and is heading to the pickup.'**
+  String get nextAccepted;
+
+  /// What happens next, status Picked up
+  ///
+  /// In en, this message translates to:
+  /// **'The driver has collected your parcel.'**
+  String get nextPickedUp;
+
+  /// What happens next, status In transit
+  ///
+  /// In en, this message translates to:
+  /// **'Your parcel is on its way to the recipient.'**
+  String get nextInTransit;
+
+  /// Tracking panel heading before the parcel is collected
+  ///
+  /// In en, this message translates to:
+  /// **'Driver heading to the pickup'**
+  String get legToPickup;
+
+  /// Tracking panel heading after the parcel is collected
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel on its way to the recipient'**
+  String get legToRecipient;
+
+  /// Estimated time left, less than one minute
+  ///
+  /// In en, this message translates to:
+  /// **'Under a minute'**
+  String get etaUnderMinute;
+
+  /// Estimated time left in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String etaMinutes(int minutes);
+
+  /// Estimated time left over an hour
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String etaHoursMinutes(int hours, int minutes);
+
+  /// Road distance left, kilometres with one decimal
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km left by road'**
+  String remainingKm(String km);
+
+  /// Road distance left under 1 km
+  ///
+  /// In en, this message translates to:
+  /// **'{metres} m left by road'**
+  String remainingM(int metres);
+
+  /// Clock time the driver should reach the stop
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated arrival {time}'**
+  String arrivesAround(String time);
+
+  /// Explains that the arrival time is an estimate
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from the road distance and typical speeds. Traffic and stops can change it.'**
+  String get estimateNote;
+
+  /// Screen-reader text for the progress bar of the current leg
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of this leg driven'**
+  String legProgress(int percent);
+
+  /// Freshness of the driver position, under 10 seconds
+  ///
+  /// In en, this message translates to:
+  /// **'Driver position updated just now'**
+  String get updatedJustNow;
+
+  /// Freshness of the driver position, in seconds
+  ///
+  /// In en, this message translates to:
+  /// **'Driver position updated {seconds} s ago'**
+  String updatedSecondsAgo(int seconds);
+
+  /// Freshness of the driver position, in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Driver position updated {minutes} min ago'**
+  String updatedMinutesAgo(int minutes);
+
+  /// Shown when the last position is over two minutes old
+  ///
+  /// In en, this message translates to:
+  /// **'No recent update from the driver'**
+  String get staleTitle;
+
+  /// Explains that no estimate is shown from an old position
+  ///
+  /// In en, this message translates to:
+  /// **'Last known position at {time}. The estimate returns when a new position arrives.'**
+  String staleBody(String time);
+
+  /// Road routing is not available on the server
+  ///
+  /// In en, this message translates to:
+  /// **'An arrival estimate is not available right now. The driver’s position is still shown.'**
+  String get routingUnavailable;
+
+  /// The driver or the stop is off the mapped roads
+  ///
+  /// In en, this message translates to:
+  /// **'No road route was found from the driver’s position, so there is no estimate.'**
+  String get noRoadRoute;
+
+  /// The route was recalculated after the driver left it
+  ///
+  /// In en, this message translates to:
+  /// **'The driver took a different road. Route updated.'**
+  String get rerouted;
+
+  /// A refresh of the estimate failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh the estimate. Showing the last one.'**
+  String get estimateRefreshFailed;
+
+  /// Map button: keep the driver in the centre
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the driver'**
+  String get cameraFollow;
+
+  /// Map button: fit the driver, the route and the stop
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole route'**
+  String get cameraOverview;
+
+  /// Title of the delivered receipt
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel delivered'**
+  String get parcelDelivered;
+
+  /// Delivered receipt: the destination
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to {place}'**
+  String deliveredTo(String place);
 }
 
 class _AppLocalizationsDelegate

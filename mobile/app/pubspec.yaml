@@ -48,6 +48,7 @@ dependencies:
   latlong2: ^0.10.1
   geolocator: ^14.2.0
   socket_io_client: ^3.1.6
+  video_player: ^2.9.2
 
 dev_dependencies:
   flutter_test:
@@ -68,6 +69,10 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Brand scenes (onboarding and customer Home): looping muted video with a still fallback.
+  assets:
+    - assets/gudbi/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

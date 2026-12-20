@@ -380,10 +380,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'For example: behind the central market, blue gate';
 
   @override
-  String get placeRequired =>
-      'Pick a spot on the map, choose a saved place or describe the place.';
-
-  @override
   String get landmarkTooShort => 'Describe the place in a few more words.';
 
   @override
@@ -490,10 +486,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewNotes => 'Notes';
-
-  @override
-  String get reviewNextUpdate =>
-      'The fee from the company and sending your request arrive in the next update.';
 
   @override
   String get editRequest => 'Back to edit';
@@ -693,7 +685,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markInTransit => 'Start the trip';
 
   @override
-  String get markDelivered => 'Delivered';
+  String get markDelivered => 'Mark as delivered';
 
   @override
   String get markFailed => 'Could not deliver';
@@ -766,12 +758,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Put a pin on the map or choose a saved place, so the fee can be worked out.';
 
   @override
-  String get trackingCodeLabel => 'Tracking code';
-
-  @override
-  String get callLabel => 'Phone';
-
-  @override
   String get liveUpdating => 'Updates automatically';
 
   @override
@@ -786,11 +772,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get waitingForDriverPosition => 'Waiting for the driver\'s position';
+  String get waitingForDriverPosition =>
+      'Waiting for the driver’s first position';
 
   @override
   String get liveConnectionLost =>
-      'Live connection lost. Checking every 10 seconds.';
+      'Live connection lost. Checking for updates every 10 seconds.';
 
   @override
   String get driverOnMap => 'Driver';
@@ -831,4 +818,165 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get turnOnLocation => 'Turn on location';
+
+  @override
+  String get aboutGudbi => 'About GUDBI';
+
+  @override
+  String get aboutBody =>
+      'GUDBI is a delivery and logistics platform: customers request deliveries from registered delivery companies, and the companies’ drivers carry them out.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSendTitle => 'Request a delivery';
+
+  @override
+  String get onboardingSendBody =>
+      'Choose a delivery company, mark the pickup and the destination on the map, and send your request.';
+
+  @override
+  String get onboardingTrackTitle => 'Follow it on the map';
+
+  @override
+  String get onboardingTrackBody =>
+      'Once a driver accepts, see where they are whenever their location is shared, with the road distance left and an estimated arrival time.';
+
+  @override
+  String get onboardingArrivalTitle => 'Know when it’s delivered';
+
+  @override
+  String get onboardingArrivalBody =>
+      'When the driver confirms the handover in the app, your delivery shows as Delivered straight away.';
+
+  @override
+  String get welcomeHaveAccount => 'Already have an account?';
+
+  @override
+  String pageOf(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get greetingNoName => 'Hello';
+
+  @override
+  String get sendParcel => 'Send a parcel';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get trackParcel => 'Track parcel';
+
+  @override
+  String get viewDetails => 'View details';
+
+  @override
+  String get nextAssigned =>
+      'Assigned to a driver. Waiting for them to accept.';
+
+  @override
+  String get nextAccepted =>
+      'The driver accepted and is heading to the pickup.';
+
+  @override
+  String get nextPickedUp => 'The driver has collected your parcel.';
+
+  @override
+  String get nextInTransit => 'Your parcel is on its way to the recipient.';
+
+  @override
+  String get legToPickup => 'Driver heading to the pickup';
+
+  @override
+  String get legToRecipient => 'Parcel on its way to the recipient';
+
+  @override
+  String get etaUnderMinute => 'Under a minute';
+
+  @override
+  String etaMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String etaHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String remainingKm(String km) {
+    return '$km km left by road';
+  }
+
+  @override
+  String remainingM(int metres) {
+    return '$metres m left by road';
+  }
+
+  @override
+  String arrivesAround(String time) {
+    return 'Estimated arrival $time';
+  }
+
+  @override
+  String get estimateNote =>
+      'Estimated from the road distance and typical speeds. Traffic and stops can change it.';
+
+  @override
+  String legProgress(int percent) {
+    return '$percent% of this leg driven';
+  }
+
+  @override
+  String get updatedJustNow => 'Driver position updated just now';
+
+  @override
+  String updatedSecondsAgo(int seconds) {
+    return 'Driver position updated $seconds s ago';
+  }
+
+  @override
+  String updatedMinutesAgo(int minutes) {
+    return 'Driver position updated $minutes min ago';
+  }
+
+  @override
+  String get staleTitle => 'No recent update from the driver';
+
+  @override
+  String staleBody(String time) {
+    return 'Last known position at $time. The estimate returns when a new position arrives.';
+  }
+
+  @override
+  String get routingUnavailable =>
+      'An arrival estimate is not available right now. The driver’s position is still shown.';
+
+  @override
+  String get noRoadRoute =>
+      'No road route was found from the driver’s position, so there is no estimate.';
+
+  @override
+  String get rerouted => 'The driver took a different road. Route updated.';
+
+  @override
+  String get estimateRefreshFailed =>
+      'Could not refresh the estimate. Showing the last one.';
+
+  @override
+  String get cameraFollow => 'Follow the driver';
+
+  @override
+  String get cameraOverview => 'Show the whole route';
+
+  @override
+  String get parcelDelivered => 'Parcel delivered';
+
+  @override
+  String deliveredTo(String place) {
+    return 'Delivered to $place';
+  }
 }

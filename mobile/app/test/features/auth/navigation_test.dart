@@ -208,6 +208,9 @@ void main() {
     tester,
   ) async {
     await launch(tester, backend(), MemoryTokenStore());
+    // Create account is on the last onboarding page.
+    await tester.tap(find.byKey(const Key('welcome-skip')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('welcome-register')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('register-name')), 'Faisa New');
