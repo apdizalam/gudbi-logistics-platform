@@ -698,6 +698,36 @@ void main() {
       expect(key('tracking-sheet'), findsOneWidget);
     });
 
+    testWidgets('full screen closes by itself on delivery, and only itself', (
+      tester,
+    ) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(9.940, 43.186);
+      final realtime = FakeRealtime();
+      await openDetail(
+        tester,
+        customer(),
+        full('IN_TRANSIT'),
+        deliveries: store,
+        realtime: realtime,
+      );
+      await tester.tap(key('map-full-screen'));
+      await tester.pumpAndSettle();
+      expect(key('full-screen-map'), findsOneWidget);
+      store.byId['d-1'] = full('DELIVERED');
+      store.positions.remove('d-1');
+      realtime.push(const DeliveryStatusChanged('d-1', 'DELIVERED'));
+      // Updates keep arriving while the page animates away.
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+        realtime.push(const DeliveryStatusChanged('d-1', 'DELIVERED'));
+      }
+      await tester.pumpAndSettle();
+      expect(key('full-screen-map'), findsNothing);
+      expect(key('delivery-detail'), findsOneWidget);
+      expect(key('delivered-receipt'), findsOneWidget);
+    });
+
     testWidgets('the timeline ticks over when a status is pushed', (
       tester,
     ) async {

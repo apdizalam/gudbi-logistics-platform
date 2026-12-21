@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/retry.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -146,10 +148,15 @@ class _GudbiTileLayerState extends State<GudbiTileLayer> {
   static const _autoRetry = Duration(seconds: 20);
   static const _failuresBeforeError = 4;
 
-  /// This layer's own tile provider. flutter_map closes a provider's HTTP client when its
-  /// tile layer goes away, so a provider shared between maps (or kept across a retry) would
-  /// leave every other map drawing transparent tiles with no error. Only the disk cache is
-  /// shared.
+  /// One HTTP client for every map, never closed. flutter_map shares a tile's download
+  /// between all maps that show it (images are cached by URL), so a download belongs to
+  /// whichever map asked first. If that map closed its client when it went away, or
+  /// aborted the download when the tile left its view, every other map showing the tile
+  /// would get a transparent image and no error. A client passed in is never closed by
+  /// flutter_map, and downloads are left to finish (they also fill the disk cache).
+  static final http.Client _client = RetryClient(http.Client());
+
+  /// This layer's tile provider: a new one for each retry, on the shared client.
   late NetworkTileProvider _provider;
 
   final _state = ValueNotifier(TileState.loading);
@@ -168,6 +175,8 @@ class _GudbiTileLayerState extends State<GudbiTileLayer> {
 
   void _start() {
     _provider = NetworkTileProvider(
+      httpClient: _client,
+      abortObsoleteRequests: false,
       cachingProvider: BuiltInMapCachingProvider.getOrCreateInstance(
         maxCacheSize: tileCacheBytes,
       ),

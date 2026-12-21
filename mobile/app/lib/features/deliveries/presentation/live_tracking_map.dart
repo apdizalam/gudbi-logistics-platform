@@ -591,8 +591,13 @@ class FullScreenTrackingPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final delivery = ref.watch(deliveryDetailProvider(id)).value;
     if (delivery != null && !delivery.isTracked) {
+      // Every rebuild schedules this, and the page rebuilds while it animates away: pop
+      // only while it is still the top route, or the screen below would close too.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted) Navigator.of(context).maybePop();
+        if (!context.mounted) return;
+        if (ModalRoute.of(context)?.isCurrent ?? false) {
+          Navigator.of(context).pop();
+        }
       });
     }
     final position = ref.watch(liveTrackingProvider(id));
