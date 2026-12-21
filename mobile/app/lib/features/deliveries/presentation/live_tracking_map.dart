@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart' hide Path;
@@ -144,8 +145,26 @@ class _LiveTrackingMapState extends ConsumerState<LiveTrackingMap>
     _motion.reduced = MediaQuery.disableAnimationsOf(context);
   }
 
+  /// Rebuilds when the shown position turns stale, even if nothing else changes.
+  Timer? _staleTimer;
+  DateTime? _staleFor;
+
+  void _watchStale(DriverPosition? position) {
+    final at = position?.recordedAt;
+    if (at == _staleFor) return;
+    _staleFor = at;
+    _staleTimer?.cancel();
+    if (at == null) return;
+    final left = staleAfter - DateTime.now().difference(at);
+    if (left.isNegative) return;
+    _staleTimer = Timer(left + const Duration(seconds: 1), () {
+      if (mounted) setState(() {});
+    });
+  }
+
   @override
   void dispose() {
+    _staleTimer?.cancel();
     _events?.cancel();
     _camera.dispose();
     _routeFade.dispose();
@@ -338,6 +357,7 @@ class _LiveTrackingMapState extends ConsumerState<LiveTrackingMap>
       _roadSource = estimate?.path;
       _road = estimate == null ? null : RoadPath(estimate.path);
     }
+    _watchStale(position);
     final stale =
         position != null &&
         DateTime.now().difference(position.recordedAt) > staleAfter;
@@ -489,7 +509,7 @@ class _LiveTrackingMapState extends ConsumerState<LiveTrackingMap>
               if (stale)
                 _MapChip(
                   key: const Key('map-stale'),
-                  icon: LucideIcons.signalZero,
+                  icon: LucideIcons.history,
                   text: l10n.staleTitle,
                 ),
             ],
@@ -578,39 +598,45 @@ class FullScreenTrackingPage extends ConsumerWidget {
     final position = ref.watch(liveTrackingProvider(id));
     final route = ref.watch(liveRouteProvider(id));
     final connected = ref.watch(realtimeConnectedProvider).value ?? false;
-    return Scaffold(
-      key: const Key('full-screen-map'),
-      body: delivery == null || !delivery.isTracked
-          ? const SizedBox.shrink()
-          : Stack(
-              children: [
-                Positioned.fill(
-                  child: SafeArea(
-                    bottom: false,
-                    child: LiveTrackingMap(
-                      delivery: delivery,
-                      forDriver: forDriver,
-                      fullScreen: true,
+    // Dark status-bar icons: the page has no app bar, and the bar sits on a light surface.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        key: const Key('full-screen-map'),
+        body: delivery == null || !delivery.isTracked
+            ? const SizedBox.shrink()
+            : Stack(
+                children: [
+                  Positioned.fill(
+                    child: SafeArea(
+                      bottom: false,
+                      child: LiveTrackingMap(
+                        delivery: delivery,
+                        forDriver: forDriver,
+                        fullScreen: true,
+                      ),
                     ),
                   ),
-                ),
-                Positioned(
-                  left: GudbiSpacing.md,
-                  right: GudbiSpacing.md,
-                  bottom: GudbiSpacing.md,
-                  child: SafeArea(
-                    top: false,
-                    child: TrackingPanel(
-                      position: position,
-                      state: route,
-                      connected: connected,
-                      leg: legFor(delivery.status),
-                      compact: true,
+                  Positioned(
+                    left: GudbiSpacing.md,
+                    right: GudbiSpacing.md,
+                    bottom: GudbiSpacing.md,
+                    child: SafeArea(
+                      top: false,
+                      child: TrackingPanel(
+                        position: position,
+                        state: route,
+                        connected: connected,
+                        leg: legFor(delivery.status),
+                        compact: true,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
+      ),
     );
   }
 }

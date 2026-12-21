@@ -13,6 +13,8 @@ import 'package:gudbi/features/auth/domain/auth_models.dart';
 import 'package:gudbi/features/deliveries/application/live_route.dart';
 import 'package:gudbi/features/deliveries/domain/delivery.dart';
 import 'package:gudbi/features/deliveries/domain/delivery_route.dart';
+import 'package:gudbi/features/deliveries/presentation/live_tracking_map.dart'
+    show staleAfter;
 import 'package:gudbi/l10n/app_localizations_en.dart';
 import 'package:gudbi/l10n/app_localizations_so.dart';
 
@@ -261,6 +263,39 @@ void main() {
       expect(key('live-badge'), findsOneWidget);
     });
 
+    // Found in the two-phone demo: with the socket down, the customer kept seeing
+    // "In transit" long after the parcel was delivered.
+    testWidgets('while disconnected, the status is polled too, and the end of '
+        'sharing reloads the delivery at once', (tester) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(9.941, 43.187);
+      final realtime = FakeRealtime(connected: false);
+      await openDetail(
+        tester,
+        customer(),
+        full('ACCEPTED'),
+        deliveries: store,
+        realtime: realtime,
+      );
+      expect(key('tracking-sheet'), findsOneWidget);
+      expect(find.text(en.statusAccepted), findsWidgets);
+
+      // A status change with no push: picked up within three polls.
+      store.byId['d-1'] = full('IN_TRANSIT');
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(seconds: 10));
+      }
+      await tester.pumpAndSettle();
+      expect(find.text(en.statusInTransit), findsWidgets);
+
+      // Delivered: the position stops being shared, and the very next poll reloads.
+      store.byId['d-1'] = full('DELIVERED');
+      store.positions['d-1'] = null;
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+      expect(key('tracking-sheet'), findsNothing);
+    });
+
     testWidgets(
       'shows the road route, time and distance left, and the leg (no straight line)',
       (tester) async {
@@ -342,6 +377,34 @@ void main() {
         expect(key('eta-duration'), findsOneWidget);
       },
     );
+
+    // Once positions stop, Live gives way to the stale state with no other event.
+    testWidgets('the map turns stale by itself when positions stop', (
+      tester,
+    ) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(
+          9.940,
+          43.186,
+          recordedAt: DateTime.now().toUtc().subtract(
+            staleAfter - const Duration(seconds: 6),
+          ),
+        );
+      await openDetail(
+        tester,
+        customer(),
+        full('IN_TRANSIT'),
+        deliveries: store,
+        realtime: FakeRealtime(),
+      );
+      expect(key('live-badge'), findsOneWidget);
+      expect(key('map-stale'), findsNothing);
+      // The age is measured on the wall clock, so let real time pass.
+      await tester.runAsync(() => Future.delayed(const Duration(seconds: 7)));
+      await tester.pump(const Duration(seconds: 8));
+      expect(key('map-stale'), findsOneWidget);
+      expect(key('live-badge'), findsNothing);
+    });
 
     testWidgets('an old position shows as last known, without an estimate', (
       tester,

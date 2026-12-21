@@ -146,11 +146,11 @@ class _GudbiTileLayerState extends State<GudbiTileLayer> {
   static const _autoRetry = Duration(seconds: 20);
   static const _failuresBeforeError = 4;
 
-  static final _provider = NetworkTileProvider(
-    cachingProvider: BuiltInMapCachingProvider.getOrCreateInstance(
-      maxCacheSize: tileCacheBytes,
-    ),
-  );
+  /// This layer's own tile provider. flutter_map closes a provider's HTTP client when its
+  /// tile layer goes away, so a provider shared between maps (or kept across a retry) would
+  /// leave every other map drawing transparent tiles with no error. Only the disk cache is
+  /// shared.
+  late NetworkTileProvider _provider;
 
   final _state = ValueNotifier(TileState.loading);
   var _generation = 0;
@@ -167,6 +167,11 @@ class _GudbiTileLayerState extends State<GudbiTileLayer> {
   }
 
   void _start() {
+    _provider = NetworkTileProvider(
+      cachingProvider: BuiltInMapCachingProvider.getOrCreateInstance(
+        maxCacheSize: tileCacheBytes,
+      ),
+    );
     _failures = 0;
     _loaded = 0;
     _loadingVisible = false;

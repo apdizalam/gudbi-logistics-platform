@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/network/api_client.dart';
 import '../data/auth_repository.dart';
 import '../data/token_store.dart';
 import '../domain/auth_models.dart';
@@ -35,11 +37,23 @@ const assumedTokenLifetime = Duration(minutes: 15);
 /// When renewing fails for want of a network, the next try comes this much later.
 const renewRetry = Duration(seconds: 30);
 
+/// Refused requests within this long of a renewal do not start another.
+const renewCooldown = Duration(seconds: 5);
+
 /// The one place that knows who is signed in. The router reads it to pick the user's shell.
 class AuthController extends Notifier<AuthState> {
   @override
   AuthState build() {
-    ref.onDispose(() => _renewal?.cancel());
+    final signal = ref.read(unauthorizedSignalProvider)
+      ..addListener(_onRefused);
+    // Timers pause while the phone sleeps; the token's expiry does not. Check the wall
+    // clock when the app comes back.
+    final lifecycle = AppLifecycleListener(onResume: _renewIfDue);
+    ref.onDispose(() {
+      _renewal?.cancel();
+      signal.removeListener(_onRefused);
+      lifecycle.dispose();
+    });
     Future.microtask(_restore);
     return const AuthRestoring();
   }
@@ -97,6 +111,7 @@ class AuthController extends Notifier<AuthState> {
 
   Future<void> signOut() async {
     _renewal?.cancel();
+    _renewAt = null;
     final saved = await _store.readRefreshToken();
     await _store.clear();
     state = const SignedOut();
@@ -110,14 +125,47 @@ class AuthController extends Notifier<AuthState> {
     state = SignedIn(user: user, accessToken: tokens.accessToken);
     final life = tokens.accessTokenLifetime ?? assumedTokenLifetime;
     final wait = life - renewBeforeExpiry;
+    _renewAt = DateTime.now().add(wait);
     _renewIn(wait > renewRetry ? wait : renewRetry);
   }
 
   Timer? _renewal;
 
+  /// Wall-clock time the token should be renewed by.
+  DateTime? _renewAt;
+
+  /// The renewal in flight, so a burst of refused requests renews once.
+  Future<void>? _renewing;
+
+  void _renewIfDue() {
+    final at = _renewAt;
+    if (at != null && !DateTime.now().isBefore(at)) _renewNow();
+  }
+
+  /// The server refused the current token: renew now rather than when the timer says.
+  /// Requests already in flight with the old token come back refused too, so refusals
+  /// soon after a renewal are ignored.
+  void _onRefused() {
+    final last = _renewedAt;
+    if (last != null && DateTime.now().difference(last) < renewCooldown) return;
+    _renewNow();
+  }
+
+  DateTime? _renewedAt;
+
+  /// Renews unless a renewal is already in flight.
+  void _renewNow() {
+    if (state is! SignedIn || _renewing != null) return;
+    _renewal?.cancel();
+    _renewing = _renew().whenComplete(() {
+      _renewing = null;
+      _renewedAt = DateTime.now();
+    });
+  }
+
   void _renewIn(Duration wait) {
     _renewal?.cancel();
-    _renewal = Timer(wait, _renew);
+    _renewal = Timer(wait, _renewNow);
   }
 
   /// Swaps the access token for a fresh one before it expires, so a driver sharing their
