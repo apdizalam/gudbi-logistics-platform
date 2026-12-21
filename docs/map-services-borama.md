@@ -206,3 +206,43 @@ The backend ran on `gudbi_roads_lab`. The data was fictional and marked as demo:
 - **Boot is the heavy part.** During its first boot, the Play Store image (`gaarsi_pixel`) froze its system UI while the Play Store updated in the background. The fix was to stop the Play Store for that read-only session.
 - **Starting emulators one at a time is needed.** The second emulator only ran well after other applications were closed and about 3 GB was free.
 - **Fallback:** if RAM is short, use a USB-connected phone as the customer.
+
+## Live tracking UI re-verification (2026-12-21)
+
+Branch `feature/live-tracking-ui`. The same two-emulator setup as above. GPS was again simulated by the demo tool, and everything else was real. Deliveries: GS44YHUFQCTM (resumed at 3,430 m after an interruption) and GVEVAXMKZUHS (a full run).
+
+**Defects found on the emulators, and their fixes**
+
+| Seen                                                                                                     | Root cause                                                                                                                                                                                                                                                                              | Fix                                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Full-screen map with blank or blurry areas that never filled. No error logged.                           | flutter_map caches tile images by URL, so all maps showing a tile share one download, owned by the map that asked first. If that map closed (its HTTP client was closed) or let the tile leave its view (the download was aborted), the other maps got a transparent tile and no error. | One app-wide HTTP client, passed to every tile provider so flutter_map never closes it, and downloads are left to finish (`abortObsoleteRequests: false`). |
+| After the laptop slept for about 7 h, `/location`, `/route` and `POST /driver/location` returned 401.    | The 15-minute token renewal used a Dart timer. Timers pause while the device sleeps, but the server's token expiry does not.                                                                                                                                                            | A 401 on an authenticated request renews the token at once (once per burst), and the app checks the wall-clock renewal time on resume.                     |
+| After an outage, the customer still showed "In transit" once the parcel was delivered.                   | While the socket was down, the poll fetched only the position.                                                                                                                                                                                                                          | The status is also polled every 3rd poll, and immediately when location sharing ends.                                                                      |
+| Delivery completed while full screen was open: the app went back to Home instead of the delivery screen. | Each rebuild of the full-screen page during its exit animation scheduled another pop.                                                                                                                                                                                                   | Pop only while the page is still the top route.                                                                                                            |
+
+Each fix has a test that fails without it.
+
+**Verified on the emulators (M)**
+
+- Full screen: every tile loads within about 25 s, including new tiles after zooming out. Status-bar icons are dark, and the whole route is in view.
+- Network cut on the customer for 40 s: "Live connection lost. Checking for updates every 10 seconds" and "Could not refresh the estimate. Showing the last one" are shown. When the network returns: "Live", and the position and ETA update (5.2 → 4.8 km, 10 → 9 min).
+- Pickup marker turns into a green check after pickup. The route shortens as the driver moves, and remaining distance, ETA and the progress bar update.
+- On delivery, full screen closes by itself. The customer stays on the delivery screen ("Parcel delivered", timeline Pending 5:08 → Delivered 5:32 PM). The driver sees the same in Somali.
+- Sharing stops after delivery: the customer location request returns none, and stored history points stayed the same in the 20 s after completion (22 → 22, then 21 → 21).
+- After a backend restart (new development JWT secret), both apps signed out cleanly to the login screen and signed in again normally.
+
+**Not verified**
+
+- Token renewal after a real sleep. The 401 path is covered by unit tests only.
+- The full screen closing by itself once at about 08:00 could not be reproduced (60 s of watching, 12 screenshots).
+
+**Laptop resources (M), every 10 s, 16 GB laptop**
+
+| Phase                                  | CPU (avg, max) | Free RAM (min, avg) | Both emulators |      Node | PostgreSQL |
+| -------------------------------------- | -------------: | ------------------: | -------------: | --------: | ---------: |
+| Boot and login (14 min)                |      78%, 100% |        0.66, 1.7 GB |   up to 6.9 GB | ≤ 0.22 GB |  ≤ 0.21 GB |
+| Drive, including 2 APK builds (22 min) |      88%, 100% |        0.63, 1.5 GB |     1.2–4.3 GB | ≤ 0.24 GB |  ≤ 0.19 GB |
+
+The drive figures include two Gradle builds. Do not build or run the full test suite with both emulators running. The full suite (237 tests) was run with both emulators shut down.
+
+**Build note (Windows):** Gradle needs `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=<short path inside mobile/app/build>`, because the user profile path contains a space.
