@@ -3,16 +3,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/design/design_system.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/map/gudbi_map.dart';
+import '../../../core/map/vehicle_kind.dart';
+import '../../../core/realtime/realtime.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/auth_models.dart';
 import '../../auth/presentation/widgets/auth_form.dart' show messageFor;
 import '../application/delivery_detail.dart';
+import '../application/live_route.dart';
+import '../application/live_tracking.dart';
 import '../domain/delivery.dart';
 import 'delivered_receipt.dart';
+import 'delivery_stepper.dart';
 import 'delivery_list.dart' show ListMessage;
 import 'live_tracking_map.dart';
 
@@ -43,6 +49,11 @@ class DeliveryDetailScreen extends ConsumerWidget {
         title: Text(delivery?.trackingCode ?? l10n.deliveryDetailTitle),
       ),
       body: switch (detail) {
+        AsyncValue(hasValue: true, :final value?)
+            when value.isTracked &&
+                value.pickupPoint != null &&
+                value.dropoffPoint != null =>
+          _TrackingLayout(delivery: value, isDriver: isDriver),
         AsyncValue(hasValue: true, :final value?) => RefreshIndicator(
           onRefresh: () => ref.refresh(deliveryDetailProvider(id).future),
           child: _Body(delivery: value, isDriver: isDriver),
@@ -101,7 +112,6 @@ class _Body extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final d = delivery;
     const gap = SizedBox(height: GudbiSpacing.md);
     return ListView(
@@ -110,10 +120,7 @@ class _Body extends ConsumerWidget {
       children: [
         if (d.isDemo) ...[_DemoBanner(), gap],
         if (d.pickupPoint != null && d.dropoffPoint != null) ...[
-          if (d.isTracked)
-            LiveTrackingMap(key: ValueKey('live-${d.id}'), delivery: d)
-          else
-            _RouteMap(pickup: d.pickupPoint!, dropoff: d.dropoffPoint!),
+          _RouteMap(pickup: d.pickupPoint!, dropoff: d.dropoffPoint!),
           gap,
         ],
         if (d.status == DeliveryStatus.delivered) ...[
@@ -122,92 +129,316 @@ class _Body extends ConsumerWidget {
         ],
         _ProgressCard(delivery: d),
         gap,
-        if (isDriver)
-          _PersonCard(
-            key: const Key('customer-card'),
-            title: l10n.customerTitle,
-            icon: LucideIcons.user,
-            name: d.customerName ?? d.recipientName ?? '',
-            lines: [?d.customerPhone],
-          )
-        else
-          _PersonCard(
-            key: const Key('driver-card'),
-            title: l10n.driverTitle,
-            icon: LucideIcons.bike,
-            name: d.driver?.fullName,
-            lines: [
-              if (d.driver != null)
-                [?d.driver!.vehicleType, ?d.driver!.plateNumber].join(' · '),
-              ?d.driver?.phone,
-            ],
-            empty: d.isActive ? l10n.noDriverYet : null,
-          ),
+        _PersonFor(delivery: d, isDriver: isDriver),
         gap,
-        _Section(
-          title: l10n.routeTitle,
-          children: [
-            _Line(
-              icon: LucideIcons.mapPin,
-              label: l10n.pickup,
-              value: d.pickupText,
-              detail: d.pickupLandmark,
-            ),
-            _Line(
-              icon: LucideIcons.flag,
-              label: l10n.destination,
-              value: d.dropoffText,
-              detail: d.dropoffLandmark,
-            ),
-            if (d.distanceM != null)
-              _Line(
-                icon: LucideIcons.route,
-                label: l10n.routeTitle,
-                value: l10n.distanceKm(
-                  (d.distanceM! / 1000).toStringAsFixed(1),
-                ),
-              ),
-          ],
-        ),
-        gap,
-        _Section(
-          title: l10n.parcelTitle,
-          children: [
-            _Line(
-              icon: LucideIcons.package,
-              label: l10n.reviewParcel,
-              value: d.parcelDescription ?? '',
-            ),
-            _Line(
-              icon: LucideIcons.user,
-              label: l10n.reviewRecipient,
-              value: [?d.recipientName, ?d.recipientPhone].join(' · '),
-            ),
-            if (d.notes != null && d.notes!.isNotEmpty)
-              _Line(
-                icon: LucideIcons.notebookPen,
-                label: l10n.reviewNotes,
-                value: d.notes!,
-              ),
-            if (d.feeAmount != null && d.currency != null)
-              _Line(
-                icon: LucideIcons.banknote,
-                label: l10n.feeLabel,
-                value: formatFee(d.feeAmount!, d.currency!),
-                detail: l10n.cashOnDelivery,
-              ),
-            if (d.companyName != null)
-              _Line(
-                icon: LucideIcons.building2,
-                label: l10n.reviewCompany,
-                value: d.companyName!,
-              ),
-          ],
-        ),
+        ..._details(context, d),
         gap,
         _Timeline(id: d.id),
         const SizedBox(height: GudbiSpacing.xl),
       ],
+    );
+  }
+}
+
+/// Route and parcel cards, shared by both layouts.
+List<Widget> _details(BuildContext context, Delivery d) {
+  final l10n = context.l10n;
+  const gap = SizedBox(height: GudbiSpacing.md);
+  return [
+    _Section(
+      title: l10n.routeTitle,
+      children: [
+        _Line(
+          icon: LucideIcons.mapPin,
+          label: l10n.pickup,
+          value: d.pickupText,
+          detail: d.pickupLandmark,
+        ),
+        _Line(
+          icon: LucideIcons.flag,
+          label: l10n.destination,
+          value: d.dropoffText,
+          detail: d.dropoffLandmark,
+        ),
+        if (d.distanceM != null)
+          _Line(
+            icon: LucideIcons.route,
+            label: l10n.routeTitle,
+            value: l10n.distanceKm((d.distanceM! / 1000).toStringAsFixed(1)),
+          ),
+      ],
+    ),
+    gap,
+    _Section(
+      title: l10n.parcelTitle,
+      children: [
+        _Line(
+          icon: LucideIcons.package,
+          label: l10n.reviewParcel,
+          value: d.parcelDescription ?? '',
+        ),
+        _Line(
+          icon: LucideIcons.user,
+          label: l10n.reviewRecipient,
+          value: [?d.recipientName, ?d.recipientPhone].join(' · '),
+        ),
+        if (d.notes != null && d.notes!.isNotEmpty)
+          _Line(
+            icon: LucideIcons.notebookPen,
+            label: l10n.reviewNotes,
+            value: d.notes!,
+          ),
+        if (d.feeAmount != null && d.currency != null)
+          _Line(
+            icon: LucideIcons.banknote,
+            label: l10n.feeLabel,
+            value: formatFee(d.feeAmount!, d.currency!),
+            detail: l10n.cashOnDelivery,
+          ),
+        if (d.companyName != null)
+          _Line(
+            icon: LucideIcons.building2,
+            label: l10n.reviewCompany,
+            value: d.companyName!,
+          ),
+      ],
+    ),
+  ];
+}
+
+/// The person the viewer deals with: the customer for the driver, the driver (with their
+/// vehicle) for the customer. Call and Message open the phone's own apps.
+class _PersonFor extends StatelessWidget {
+  const _PersonFor({required this.delivery, required this.isDriver});
+
+  final Delivery delivery;
+  final bool isDriver;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final d = delivery;
+    if (isDriver) {
+      return _PersonCard(
+        key: const Key('customer-card'),
+        title: l10n.customerTitle,
+        icon: LucideIcons.user,
+        name: d.customerName ?? d.recipientName ?? '',
+        lines: [?d.customerPhone],
+        phone: d.isActive ? d.customerPhone : null,
+      );
+    }
+    final kind = VehicleKind.fromLabel(d.driver?.vehicleType);
+    return _PersonCard(
+      key: const Key('driver-card'),
+      title: l10n.driverTitle,
+      icon: d.driver == null ? LucideIcons.user : kind.icon,
+      name: d.driver?.fullName,
+      badge: d.driver == null ? null : kind.icon,
+      lines: [
+        if (d.driver != null)
+          [?d.driver!.vehicleType, ?d.driver!.plateNumber].join(' · '),
+      ],
+      phone: d.isActive ? d.driver?.phone : null,
+      empty: d.isActive ? l10n.noDriverYet : null,
+    );
+  }
+}
+
+/// FR-CUS-04 / FR-DRV-06: an active delivery on the road. The live map takes the screen;
+/// a sheet over its lower part carries the estimate, the person, the progress and the
+/// details, and can be dragged up for more.
+class _TrackingLayout extends ConsumerStatefulWidget {
+  const _TrackingLayout({required this.delivery, required this.isDriver});
+
+  final Delivery delivery;
+  final bool isDriver;
+
+  @override
+  ConsumerState<_TrackingLayout> createState() => _TrackingLayoutState();
+}
+
+class _TrackingLayoutState extends ConsumerState<_TrackingLayout> {
+  static const _initial = .38;
+  static const _min = .2;
+  static const _max = .92;
+  ValueNotifier<double>? _inset;
+  double _height = 0;
+
+  @override
+  void dispose() {
+    _inset?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = widget.delivery;
+    return LayoutBuilder(
+      builder: (context, box) {
+        _height = box.maxHeight;
+        final inset = _inset ??= ValueNotifier(_height * _initial);
+        return NotificationListener<DraggableScrollableNotification>(
+          onNotification: (n) {
+            // The part of the map the sheet covers, at most the resting height, so
+            // framing does not jump while the sheet is pulled up to read.
+            inset.value = _height * n.extent.clamp(_min, _initial);
+            return false;
+          },
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: LiveTrackingMap(
+                  key: ValueKey('live-${d.id}'),
+                  delivery: d,
+                  forDriver: widget.isDriver,
+                  bottomInset: inset,
+                ),
+              ),
+              DraggableScrollableSheet(
+                key: const Key('tracking-sheet'),
+                initialChildSize: _initial,
+                minChildSize: _min,
+                maxChildSize: _max,
+                snap: true,
+                snapSizes: const [_initial],
+                builder: (context, scroll) => _Sheet(
+                  scroll: scroll,
+                  delivery: d,
+                  isDriver: widget.isDriver,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _Sheet extends ConsumerWidget {
+  const _Sheet({
+    required this.scroll,
+    required this.delivery,
+    required this.isDriver,
+  });
+
+  final ScrollController scroll;
+  final Delivery delivery;
+  final bool isDriver;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final d = delivery;
+    const gap = SizedBox(height: GudbiSpacing.md);
+    final position = ref.watch(liveTrackingProvider(d.id));
+    final route = ref.watch(liveRouteProvider(d.id));
+    final connected = ref.watch(realtimeConnectedProvider).value ?? false;
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: GudbiColors.slate50,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(GudbiRadius.xl),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: GudbiColors.markerShadow,
+            blurRadius: 16,
+            offset: Offset(0, -2),
+          ),
+        ],
+      ),
+      child: ListView(
+        controller: scroll,
+        padding: const EdgeInsets.fromLTRB(
+          GudbiSpacing.lg,
+          0,
+          GudbiSpacing.lg,
+          GudbiSpacing.xl,
+        ),
+        children: [
+          Semantics(
+            label: l10n.sheetHandle,
+            child: Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: GudbiSpacing.sm),
+                width: 40,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: GudbiColors.slate200,
+                  borderRadius: BorderRadius.circular(GudbiRadius.full),
+                ),
+              ),
+            ),
+          ),
+          GudbiCard(
+            key: const Key('progress-card'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: TrackingPanel(
+                        position: position,
+                        state: route,
+                        connected: connected,
+                        leg: legFor(d.status),
+                        card: false,
+                      ),
+                    ),
+                    const SizedBox(width: GudbiSpacing.sm),
+                    StatusPill(d.status),
+                  ],
+                ),
+                if (isDriver) ...[
+                  const SizedBox(height: GudbiSpacing.xs),
+                  Text(
+                    l10n.noTurnGuidance,
+                    key: const Key('no-turn-guidance'),
+                    style: GudbiTypography.caption.copyWith(
+                      color: GudbiColors.slate600,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          gap,
+          if (d.isDemo) ...[_DemoBanner(), gap],
+          _PersonFor(delivery: d, isDriver: isDriver),
+          gap,
+          _StepperCard(delivery: d),
+          gap,
+          ..._details(context, d),
+          gap,
+          _Timeline(id: d.id),
+        ],
+      ),
+    );
+  }
+}
+
+/// The automatic timeline: the stepper from the delivery's status and recorded events.
+class _StepperCard extends ConsumerWidget {
+  const _StepperCard({required this.delivery});
+
+  final Delivery delivery;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final events = ref.watch(deliveryEventsProvider(delivery.id)).value ?? [];
+    return GudbiCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(context.l10n.progressTitle, style: GudbiTypography.h4),
+          const SizedBox(height: GudbiSpacing.md),
+          DeliveryStepper(steps: stepsFor(delivery, events)),
+        ],
+      ),
     );
   }
 }
@@ -270,14 +501,18 @@ class _RouteMap extends StatelessWidget {
       key: const Key('route-map'),
       height: 240,
       child: GudbiMap(
-        options: MapOptions(
+        options: gudbiMapOptions(
           initialCameraFit: CameraFit.bounds(
             bounds: LatLngBounds.fromPoints([pickup, dropoff]),
             padding: const EdgeInsets.all(GudbiSpacing.xxxl),
             maxZoom: 16,
           ),
           interactionOptions: const InteractionOptions(
-            flags: InteractiveFlag.drag | InteractiveFlag.pinchZoom,
+            flags:
+                InteractiveFlag.drag |
+                InteractiveFlag.pinchZoom |
+                InteractiveFlag.pinchMove |
+                InteractiveFlag.doubleTapZoom,
           ),
         ),
         children: [
@@ -326,18 +561,17 @@ class _ReceiptState extends ConsumerState<_Receipt> {
   );
 }
 
-/// The status pill and a six-step bar (BR-01), or what ended the delivery.
-class _ProgressCard extends StatelessWidget {
+/// The status pill and the automatic timeline (BR-01), and what ended the delivery.
+class _ProgressCard extends ConsumerWidget {
   const _ProgressCard({required this.delivery});
 
   final Delivery delivery;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final d = delivery;
-    const path = DeliveryStatusPhase.path;
-    final step = path.indexOf(d.status);
+    final events = ref.watch(deliveryEventsProvider(d.id)).value ?? [];
     final ended = switch (d.status) {
       DeliveryStatus.cancelled => l10n.deliveryCancelledBody,
       DeliveryStatus.failed => l10n.deliveryFailedBody(d.failureReason ?? ''),
@@ -358,31 +592,9 @@ class _ProgressCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: GudbiSpacing.md),
-          if (step >= 0)
-            Semantics(
-              label: l10n.stepOf(step + 1, path.length),
-              child: Row(
-                children: [
-                  for (var i = 0; i < path.length; i++) ...[
-                    if (i > 0) const SizedBox(width: GudbiSpacing.xs),
-                    Expanded(
-                      child: AnimatedContainer(
-                        duration: GudbiMotion.slow,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: i <= step
-                              ? GudbiColors.orange
-                              : GudbiColors.slate200,
-                          borderRadius: BorderRadius.circular(GudbiRadius.full),
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
+          DeliveryStepper(steps: stepsFor(d, events)),
           if (ended != null) ...[
-            if (step >= 0) const SizedBox(height: GudbiSpacing.md),
+            const SizedBox(height: GudbiSpacing.md),
             Text(
               ended,
               key: const Key('progress-ended'),
@@ -416,6 +628,29 @@ class _ProgressCard extends StatelessWidget {
   }
 }
 
+/// Opens the phone's dialer or messages app for [phone].
+Future<void> _contact(BuildContext context, String scheme, String phone) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final failed = context.l10n.contactFailed;
+  var opened = false;
+  try {
+    opened = await launchUrl(Uri(scheme: scheme, path: phone));
+  } catch (_) {
+    opened = false;
+  }
+  if (!opened) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(failed)));
+  }
+}
+
+/// "Omar Driver" → "OD".
+String initialsOf(String name) {
+  final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+  return words.take(2).map((w) => w.characters.first.toUpperCase()).join();
+}
+
 class _PersonCard extends StatelessWidget {
   const _PersonCard({
     super.key,
@@ -424,6 +659,8 @@ class _PersonCard extends StatelessWidget {
     required this.name,
     this.lines = const [],
     this.empty,
+    this.phone,
+    this.badge,
   });
 
   final String title;
@@ -432,42 +669,113 @@ class _PersonCard extends StatelessWidget {
   final List<String> lines;
   final String? empty;
 
+  /// Shown as Call and Message while the delivery is active.
+  final String? phone;
+
+  /// A small icon on the avatar (the driver's vehicle).
+  final IconData? badge;
+
   @override
   Widget build(BuildContext context) {
     if (name == null && empty == null) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final initials = name == null ? '' : initialsOf(name!);
     return GudbiCard(
-      child: Row(
+      child: Column(
         children: [
-          CircleAvatar(
-            radius: 24,
-            backgroundColor: GudbiColors.navySurface,
-            child: Icon(icon, color: GudbiColors.navy),
+          Row(
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  CircleAvatar(
+                    radius: 24,
+                    backgroundColor: GudbiColors.navySurface,
+                    child: initials.isEmpty
+                        ? Icon(icon, color: GudbiColors.navy)
+                        : Text(
+                            initials,
+                            style: GudbiTypography.h4.copyWith(
+                              color: GudbiColors.navy,
+                            ),
+                          ),
+                  ),
+                  if (badge != null)
+                    Positioned(
+                      right: -4,
+                      bottom: -4,
+                      child: Container(
+                        padding: const EdgeInsets.all(GudbiSpacing.xs),
+                        decoration: BoxDecoration(
+                          color: GudbiColors.orange,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: GudbiColors.white,
+                            width: 2,
+                          ),
+                        ),
+                        child: Icon(
+                          badge,
+                          size: GudbiSizes.iconSmall - 2,
+                          color: GudbiColors.navy,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(width: GudbiSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: GudbiTypography.caption.copyWith(
+                        color: GudbiColors.slate600,
+                      ),
+                    ),
+                    Text(
+                      name ?? empty!,
+                      style: name == null
+                          ? GudbiTypography.bodyMedium.copyWith(
+                              color: GudbiColors.slate600,
+                            )
+                          : GudbiTypography.h4,
+                    ),
+                    for (final line in lines)
+                      if (line.isNotEmpty)
+                        Text(line, style: GudbiTypography.bodySmall),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: GudbiSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          if (phone != null && phone!.isNotEmpty) ...[
+            const SizedBox(height: GudbiSpacing.md),
+            Row(
               children: [
-                Text(
-                  title,
-                  style: GudbiTypography.caption.copyWith(
-                    color: GudbiColors.slate600,
+                Expanded(
+                  child: GudbiButton(
+                    key: const Key('contact-call'),
+                    label: l10n.callAction,
+                    icon: LucideIcons.phone,
+                    variant: GudbiButtonVariant.secondary,
+                    onPressed: () => _contact(context, 'tel', phone!),
                   ),
                 ),
-                Text(
-                  name ?? empty!,
-                  style: name == null
-                      ? GudbiTypography.bodyMedium.copyWith(
-                          color: GudbiColors.slate600,
-                        )
-                      : GudbiTypography.h4,
+                const SizedBox(width: GudbiSpacing.sm),
+                Expanded(
+                  child: GudbiButton(
+                    key: const Key('contact-message'),
+                    label: l10n.messageAction,
+                    icon: LucideIcons.messageCircle,
+                    variant: GudbiButtonVariant.secondary,
+                    onPressed: () => _contact(context, 'sms', phone!),
+                  ),
                 ),
-                for (final line in lines)
-                  if (line.isNotEmpty)
-                    Text(line, style: GudbiTypography.bodySmall),
               ],
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -549,36 +857,51 @@ class _Timeline extends ConsumerWidget {
     final l10n = context.l10n;
     final events = ref.watch(deliveryEventsProvider(id));
     final time = MaterialLocalizations.of(context);
-    return _Section(
-      title: l10n.timelineTitle,
-      children: [
-        switch (events) {
-          AsyncValue(hasValue: true, :final value?) when value.isEmpty => Text(
-            l10n.timelineEmpty,
+    return GudbiCard(
+      padding: EdgeInsets.zero,
+      child: Theme(
+        data: Theme.of(context)
+            .copyWith(dividerColor: GudbiColors.white.withValues(alpha: 0)),
+        child: ExpansionTile(
+          key: const Key('history-toggle'),
+          tilePadding: const EdgeInsets.symmetric(horizontal: GudbiSpacing.lg),
+          childrenPadding: const EdgeInsets.fromLTRB(
+            GudbiSpacing.lg,
+            0,
+            GudbiSpacing.lg,
+            GudbiSpacing.lg,
           ),
-          AsyncValue(hasValue: true, :final value?) => Column(
-            key: const Key('timeline'),
-            children: [
-              for (final (i, e) in value.reversed.indexed)
-                _TimelineRow(
-                  event: e,
-                  first: i == 0,
-                  last: i == value.length - 1,
-                  when:
-                      '${time.formatMediumDate(e.createdAt.toLocal())} · '
-                      '${time.formatTimeOfDay(TimeOfDay.fromDateTime(e.createdAt.toLocal()))}',
+          leading: const Icon(LucideIcons.history, color: GudbiColors.slate600),
+          title: Text(l10n.timelineAllEvents, style: GudbiTypography.h4),
+          children: [
+            switch (events) {
+              AsyncValue(hasValue: true, :final value?) when value.isEmpty =>
+                Text(l10n.timelineEmpty),
+              AsyncValue(hasValue: true, :final value?) => Column(
+                key: const Key('timeline'),
+                children: [
+                  for (final (i, e) in value.reversed.indexed)
+                    _TimelineRow(
+                      event: e,
+                      first: i == 0,
+                      last: i == value.length - 1,
+                      when:
+                          '${time.formatMediumDate(e.createdAt.toLocal())} · '
+                          '${time.formatTimeOfDay(TimeOfDay.fromDateTime(e.createdAt.toLocal()))}',
+                    ),
+                ],
+              ),
+              AsyncError(:final error) => Text(
+                messageFor(l10n, error),
+                style: GudbiTypography.bodySmall.copyWith(
+                  color: GudbiColors.errorText,
                 ),
-            ],
-          ),
-          AsyncError(:final error) => Text(
-            messageFor(l10n, error),
-            style: GudbiTypography.bodySmall.copyWith(
-              color: GudbiColors.errorText,
-            ),
-          ),
-          _ => const LinearProgressIndicator(),
-        },
-      ],
+              ),
+              _ => const LinearProgressIndicator(),
+            },
+          ],
+        ),
+      ),
     );
   }
 }

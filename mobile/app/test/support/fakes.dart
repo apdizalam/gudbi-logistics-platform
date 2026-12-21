@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:gudbi/core/l10n/locale_controller.dart';
 import 'package:gudbi/core/location/location_source.dart';
+import 'package:gudbi/core/design/ambient_motion.dart';
 import 'package:gudbi/core/map/gudbi_map.dart';
 import 'package:gudbi/core/realtime/realtime.dart';
 import 'package:gudbi/features/auth/data/auth_repository.dart';
@@ -630,6 +631,8 @@ List<Override> appOverrides(
       newDelivery ?? FakeNewDeliveryRepository(),
     ),
     tileLayerProvider.overrideWithValue(const SizedBox.expand()),
+    // Looping decorations would keep pumpAndSettle waiting for ever.
+    ambientMotionProvider.overrideWithValue(false),
     realtimeProvider.overrideWithValue(realtime),
     locationSourceProvider.overrideWithValue(location ?? FakeLocationSource()),
     driverRepositoryProvider.overrideWithValue(drivers),

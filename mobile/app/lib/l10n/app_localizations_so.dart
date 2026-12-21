@@ -991,4 +991,72 @@ class AppLocalizationsSo extends AppLocalizations {
   String deliveredTo(String place) {
     return 'Waxaa la gaarsiiyay $place';
   }
+
+  @override
+  String get vehicleMotorcycle => 'Mooto';
+
+  @override
+  String get vehicleBicycle => 'Baaskiil';
+
+  @override
+  String get vehicleCar => 'Baabuur';
+
+  @override
+  String get vehicleVan => 'Gaadhi faan';
+
+  @override
+  String get vehicleTruck => 'Gaadhi xamuul';
+
+  @override
+  String get vehicleOther => 'Gaadhi';
+
+  @override
+  String get mapLoading => 'Khariidadda ayaa soo degaysa…';
+
+  @override
+  String get mapTilesFailed =>
+      'Khariidadda lama soo dejin karin. Hubi xidhiidhka internetka.';
+
+  @override
+  String get mapTilesPartial => 'Qayb khariidadda ka mid ah ma soo degin';
+
+  @override
+  String get mapZoomIn => 'Soo dhawee';
+
+  @override
+  String get mapZoomOut => 'Ka fogee';
+
+  @override
+  String get mapFullScreen => 'Khariidad shaashad buuxda ah';
+
+  @override
+  String get mapCloseFullScreen => 'Xidh khariidadda shaashadda buuxda';
+
+  @override
+  String get cameraFollowMe => 'La soco meesha aan joogo';
+
+  @override
+  String get callAction => 'Wac';
+
+  @override
+  String get messageAction => 'Fariin';
+
+  @override
+  String get contactFailed => 'Taleefankani ma furi karo wicitaan ama fariin.';
+
+  @override
+  String get sheetHandle => 'Kor u jiid si aad u aragto faahfaahinta';
+
+  @override
+  String get stepReassigned => 'Mar kale ayaa darawal loo xilsaaray';
+
+  @override
+  String get stepNotReached => 'Lama gaadhin';
+
+  @override
+  String get noTurnGuidance =>
+      'Raac waddada la calaamadeeyay. Tilmaamaha leexashada weli lama hayo.';
+
+  @override
+  String get timelineAllEvents => 'Taariikhda oo dhan';
 }
