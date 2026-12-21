@@ -141,3 +141,68 @@ Database: isolated `gudbi_roads_lab`, created by the owner as superuser and owne
 - **Automated suite:** the pgRouting integration tests (`routing.integration.test.ts`) were run against `gudbi_roads_lab`: 10 passed, and 1 skipped because it only runs without pgRouting. CI runs the same tests with pgRouting on every PR.
 
 `gudbi_roads_lab` is a local measurement database. The API doesn't use it, and the owner can drop it at any time.
+
+## GPS retention migration on `gudbi_dev` (2026-12-20)
+
+- **Backup first (M):** `pg_dump -Fc` of `gudbi_dev` (870,635 bytes), kept outside the repository. Checked with `pg_restore --list`: 217 entries, including 19 table-data entries. The row counts in the dump match the live tables (except `spatial_ref_sys`, which is extension data).
+- **Migration (M):** `1798502400000_gps-retention` applied. Every table kept its row count, except `pgmigrations` (14 → 15). No driver's latest location changed.
+- **Retention (M):** at the first backend start, the 24-hour policy the owner approved removed 1,397 location history points older than 24 hours. 21 points from that day remained. Deliveries, delivery events, proof of delivery and audit logs were not touched.
+- **After the restart (M):** `/health` returned 200 (PostgreSQL 16.16, PostGIS 3.6.2). A smoke test through the API passed:
+  - company admin and customer logins;
+  - company deliveries (20) and live map (5 drivers, 8 active deliveries);
+  - customer deliveries (16) and the driver location;
+  - route: `available: false`, `STALE_POSITION`. This is correct, because no driver was moving.
+- **Open point:** the owner enabled pgRouting in `gudbi_dev` from their own `psql` session. The backend's connection still lists only `plpgsql` and `postgis`. The reason (for example, a second server, port or database name) is not yet known, so the live demo used `gudbi_roads_lab`.
+
+## Test stability (2026-12-20)
+
+- **Webhook test (fixed):** it waited a fixed 100 ms for the after-commit queueing, which was not always enough. It now waits for the queueing promises themselves. It then passed 16 of 16, three times in a row.
+- **Company applications test (not reproduced):** one run reported a failure in "lists applications first". It then passed in 2 full runs and 3 runs on its own, and no name or phone collisions were found. The error output of the failed run was not captured, so the cause is unknown.
+- **Full suite (M):** 529 passed, 5 skipped, 0 failed (two runs, no emulator running). eslint, tsc, prettier and the build were clean.
+
+## Live dual-emulator demo (2026-12-21)
+
+**The GPS was simulated.** The demo tool `pnpm --filter backend demo:borama` set the driver emulator's location (`adb emu geo fix`) along pgRouting road paths. This is not a test of a physical phone's GPS. Everything else was real:
+
+- the driver app sent its positions to the backend, as it would from a real GPS;
+- the customer app received them through the backend and Socket.IO, and nothing was injected into the customer app.
+
+The backend ran on `gudbi_roads_lab`. The data was fictional and marked as demo: company "Borama Live Couriers (demo)", phones in the reserved +25263900xxxx range, `is_demo = true`.
+
+**Setup**
+
+- Driver: emulator `gaarsi_galaxy_lite` (2 cores, 1,536 MB).
+- Customer: emulator `gaarsi_pixel`, read-only (2 cores, 1,536 MB).
+- One debug APK, installed on both.
+- The company created delivery GQ6YR9JDJRHR (Borama Regional Hospital → Amoud University) through the company API and assigned it to the driver.
+- The delivery was linked to the customer's app account with one SQL update in the lab database. This stands in for tasks 136/141, which are not built yet.
+- Auto mode: Accept, Picked up, On the way and Delivered were sent through the real driver API.
+
+**Results (M), from the tool's log of the backend's `/route` answers and from screenshots of both apps**
+
+| Step                   | Time        | Observed                                                                                                                                         |
+| ---------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Assigned               | 06:40       | Both apps updated without reload ("Assigned to a driver")                                                                                        |
+| Accepted               | 06:41       | Customer map turned Live: moving marker and road route to the pickup; "1 min, 360 m left by road"                                                |
+| Leg 1 (572 m road)     | 06:41–06:43 | Remaining 547 → 53 m, ETA 69 → 5 s                                                                                                               |
+| Picked up, On the way  | 06:43       | Leg 2: 5,337 m left, ETA 603 s                                                                                                                   |
+| Deliberate detour      | 06:48–06:50 | Driver left the planned road. Remaining 3,484 → 3,931 m, ETA 358 → 430 s; customer arrival time 6:54 → 6:56, route redrawn from the new position |
+| Delivered              | 07:03       | Both apps show Delivered; customer timeline: "Received by Amina Demo"                                                                            |
+| Location sharing stops | 07:03       | Customer location request returns none; stored history points 21 → 21 in the 20 s after delivery                                                 |
+
+- **Planned and driven distance:** the planned route was 5,350 m and the detour made the driven leg 6,391 m. The tool reached about 20–25 km/h on average: half speed within 120 m of a stop, and about 1.4 s per one-second tick.
+- **`rerouted` flag:** the backend sets `rerouted: true` only on the one answer that triggers an off-route recalculation. The customer app's own 5-second poll usually receives that answer, so the tool's 10-second samples show `false`. The recalculation shows in the rising remaining distance and in the redrawn route on the customer's screen.
+- **Interruption:** the tool's own API login expired after 15 minutes, 912 m before the destination, and the tool stopped. The apps were not affected. The tool now logs in again on a 401 and can resume a leg (`--resume-leg 2 --resume-m 5500`). The run was resumed at 5,500 m.
+- **One stray position:** during the run, a manual latency check sent one position near the Regional Hospital to the driver emulator. The next tick replaced it within about 1 s.
+- **Map tiles:** some OpenStreetMap tiles loaded slowly with both emulators running, and parts of the map stayed grey for a while.
+
+**Laptop resources (M), sampled every 10 s on a 16 GB laptop (i5-8350U):**
+
+| Phase                   | CPU (avg, max) | Free RAM (min, avg) | Both emulators | Backend (Node) |   PostgreSQL |
+| ----------------------- | -------------: | ------------------: | -------------: | -------------: | -----------: |
+| Boot and login (12 min) |      73%, 100% |        0.86, 2.1 GB |   up to 6.6 GB |       ≤ 0.2 GB |     ≤ 0.2 GB |
+| Live drive (22 min)     |       44%, 98% |         1.6, 2.6 GB |     1.8–4.2 GB |   0.09–0.26 GB | 0.16–0.26 GB |
+
+- **Boot is the heavy part.** During its first boot, the Play Store image (`gaarsi_pixel`) froze its system UI while the Play Store updated in the background. The fix was to stop the Play Store for that read-only session.
+- **Starting emulators one at a time is needed.** The second emulator only ran well after other applications were closed and about 3 GB was free.
+- **Fallback:** if RAM is short, use a USB-connected phone as the customer.
