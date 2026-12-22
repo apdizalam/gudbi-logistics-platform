@@ -979,4 +979,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String deliveredTo(String place) {
     return 'Delivered to $place';
   }
+
+  @override
+  String get vehicleMotorcycle => 'Motorcycle';
+
+  @override
+  String get vehicleBicycle => 'Bicycle';
+
+  @override
+  String get vehicleCar => 'Car';
+
+  @override
+  String get vehicleVan => 'Van';
+
+  @override
+  String get vehicleTruck => 'Truck';
+
+  @override
+  String get vehicleOther => 'Vehicle';
+
+  @override
+  String get mapLoading => 'Loading map…';
+
+  @override
+  String get mapTilesFailed =>
+      'The map could not load. Check the internet connection.';
+
+  @override
+  String get mapTilesPartial => 'Part of the map did not load';
+
+  @override
+  String get mapZoomIn => 'Zoom in';
+
+  @override
+  String get mapZoomOut => 'Zoom out';
+
+  @override
+  String get mapFullScreen => 'Full-screen map';
+
+  @override
+  String get mapCloseFullScreen => 'Close the full-screen map';
+
+  @override
+  String get cameraFollowMe => 'Follow my position';
+
+  @override
+  String get callAction => 'Call';
+
+  @override
+  String get messageAction => 'Message';
+
+  @override
+  String get contactFailed => 'This phone cannot open calls or messages.';
+
+  @override
+  String get sheetHandle => 'Drag up for details';
+
+  @override
+  String get stepReassigned => 'Assigned again to a driver';
+
+  @override
+  String get stepNotReached => 'Not reached';
+
+  @override
+  String get noTurnGuidance =>
+      'Follow the highlighted road. Turn-by-turn directions are not available yet.';
+
+  @override
+  String get timelineAllEvents => 'Full history';
 }

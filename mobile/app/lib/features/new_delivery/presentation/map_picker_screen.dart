@@ -50,11 +50,9 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
               alignment: Alignment.center,
               children: [
                 GudbiMap(
-                  options: MapOptions(
+                  options: gudbiMapOptions(
                     initialCenter: widget.initial ?? defaultMapCenter,
                     initialZoom: widget.initial == null ? 13 : 16,
-                    minZoom: 3,
-                    maxZoom: 19,
                     onTap: (_, point) => _map.move(point, _map.camera.zoom),
                   ),
                   mapController: _map,

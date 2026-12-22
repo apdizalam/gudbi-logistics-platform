@@ -13,6 +13,8 @@ import 'package:gudbi/features/auth/domain/auth_models.dart';
 import 'package:gudbi/features/deliveries/application/live_route.dart';
 import 'package:gudbi/features/deliveries/domain/delivery.dart';
 import 'package:gudbi/features/deliveries/domain/delivery_route.dart';
+import 'package:gudbi/features/deliveries/presentation/live_tracking_map.dart'
+    show staleAfter;
 import 'package:gudbi/l10n/app_localizations_en.dart';
 import 'package:gudbi/l10n/app_localizations_so.dart';
 
@@ -115,6 +117,27 @@ Future<void> openDetail(
   await tester.pumpAndSettle();
   await tester.tap(key('delivery-${d.id}'));
   await tester.pumpAndSettle();
+}
+
+/// Scrolls the delivery's list (or the tracking sheet, pulled up first) until [finder] is
+/// built and shown.
+Future<void> scrollTo(WidgetTester tester, Finder finder) async {
+  final handle = find.byKey(const Key('progress-card')).hitTestable();
+  if (find.byKey(const Key('tracking-sheet')).evaluate().isNotEmpty &&
+      handle.evaluate().isNotEmpty) {
+    await tester.drag(handle, const Offset(0, -700));
+    await tester.pumpAndSettle();
+  }
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: find
+        .descendant(
+          of: key('delivery-detail'),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
 }
 
 Future<void> tapKey(WidgetTester tester, String k) async {
@@ -240,6 +263,39 @@ void main() {
       expect(key('live-badge'), findsOneWidget);
     });
 
+    // Found in the two-phone demo: with the socket down, the customer kept seeing
+    // "In transit" long after the parcel was delivered.
+    testWidgets('while disconnected, the status is polled too, and the end of '
+        'sharing reloads the delivery at once', (tester) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(9.941, 43.187);
+      final realtime = FakeRealtime(connected: false);
+      await openDetail(
+        tester,
+        customer(),
+        full('ACCEPTED'),
+        deliveries: store,
+        realtime: realtime,
+      );
+      expect(key('tracking-sheet'), findsOneWidget);
+      expect(find.text(en.statusAccepted), findsWidgets);
+
+      // A status change with no push: picked up within three polls.
+      store.byId['d-1'] = full('IN_TRANSIT');
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(seconds: 10));
+      }
+      await tester.pumpAndSettle();
+      expect(find.text(en.statusInTransit), findsWidgets);
+
+      // Delivered: the position stops being shared, and the very next poll reloads.
+      store.byId['d-1'] = full('DELIVERED');
+      store.positions['d-1'] = null;
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+      expect(key('tracking-sheet'), findsNothing);
+    });
+
     testWidgets(
       'shows the road route, time and distance left, and the leg (no straight line)',
       (tester) async {
@@ -321,6 +377,34 @@ void main() {
         expect(key('eta-duration'), findsOneWidget);
       },
     );
+
+    // Once positions stop, Live gives way to the stale state with no other event.
+    testWidgets('the map turns stale by itself when positions stop', (
+      tester,
+    ) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(
+          9.940,
+          43.186,
+          recordedAt: DateTime.now().toUtc().subtract(
+            staleAfter - const Duration(seconds: 6),
+          ),
+        );
+      await openDetail(
+        tester,
+        customer(),
+        full('IN_TRANSIT'),
+        deliveries: store,
+        realtime: FakeRealtime(),
+      );
+      expect(key('live-badge'), findsOneWidget);
+      expect(key('map-stale'), findsNothing);
+      // The age is measured on the wall clock, so let real time pass.
+      await tester.runAsync(() => Future.delayed(const Duration(seconds: 7)));
+      await tester.pump(const Duration(seconds: 8));
+      expect(key('map-stale'), findsOneWidget);
+      expect(key('live-badge'), findsNothing);
+    });
 
     testWidgets('an old position shows as last known, without an estimate', (
       tester,
@@ -537,6 +621,176 @@ void main() {
       },
     );
 
+    testWidgets('the marker is the vehicle on the driver profile', (
+      tester,
+    ) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(9.940, 43.186);
+      await openDetail(
+        tester,
+        customer(),
+        full('IN_TRANSIT'),
+        deliveries: store,
+        realtime: FakeRealtime(),
+      );
+      expect(key('vehicle-motorcycle'), findsOneWidget);
+      expect(key('vehicle-van'), findsNothing);
+    });
+
+    testWidgets(
+      'zoom buttons zoom; in overview they leave the camera where the user put it',
+      (tester) async {
+        final store = FakeDeliveriesRepository()
+          ..positions['d-1'] = at(9.940, 43.186);
+        final rt = FakeRealtime();
+        await openDetail(
+          tester,
+          customer(),
+          full('IN_TRANSIT'),
+          deliveries: store,
+          realtime: rt,
+        );
+        bool selected(String k) =>
+            tester
+                .widget<IconButton>(
+                  find.descendant(
+                    of: key(k),
+                    matching: find.byType(IconButton),
+                  ),
+                )
+                .isSelected ??
+            false;
+        expect(selected('camera-overview'), isTrue);
+        await tester.tap(key('map-zoom-in'));
+        await tester.pumpAndSettle();
+        expect(selected('camera-overview'), isFalse);
+        // A new position does not take the camera back.
+        rt.push(DeliveryLocationChanged('d-1', at(9.941, 43.187)));
+        await tester.pumpAndSettle();
+        expect(selected('camera-overview'), isFalse);
+        expect(selected('camera-follow'), isFalse);
+        // Following again, the zoom buttons keep following.
+        await tester.tap(key('camera-follow'));
+        await tester.pumpAndSettle();
+        await tester.tap(key('map-zoom-out'));
+        await tester.pumpAndSettle();
+        expect(selected('camera-follow'), isTrue);
+      },
+    );
+
+    testWidgets('the map opens full screen and closes again', (tester) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(9.940, 43.186);
+      await openDetail(
+        tester,
+        customer(),
+        full('IN_TRANSIT'),
+        deliveries: store,
+        realtime: FakeRealtime(),
+      );
+      await tester.tap(key('map-full-screen'));
+      await tester.pumpAndSettle();
+      expect(key('full-screen-map'), findsOneWidget);
+      expect(find.byTooltip(en.mapCloseFullScreen), findsOneWidget);
+      await tester.tap(find.byTooltip(en.mapCloseFullScreen));
+      await tester.pumpAndSettle();
+      expect(key('full-screen-map'), findsNothing);
+      expect(key('tracking-sheet'), findsOneWidget);
+    });
+
+    testWidgets('full screen closes by itself on delivery, and only itself', (
+      tester,
+    ) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(9.940, 43.186);
+      final realtime = FakeRealtime();
+      await openDetail(
+        tester,
+        customer(),
+        full('IN_TRANSIT'),
+        deliveries: store,
+        realtime: realtime,
+      );
+      await tester.tap(key('map-full-screen'));
+      await tester.pumpAndSettle();
+      expect(key('full-screen-map'), findsOneWidget);
+      store.byId['d-1'] = full('DELIVERED');
+      store.positions.remove('d-1');
+      realtime.push(const DeliveryStatusChanged('d-1', 'DELIVERED'));
+      // Updates keep arriving while the page animates away.
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+        realtime.push(const DeliveryStatusChanged('d-1', 'DELIVERED'));
+      }
+      await tester.pumpAndSettle();
+      expect(key('full-screen-map'), findsNothing);
+      expect(key('delivery-detail'), findsOneWidget);
+      expect(key('delivered-receipt'), findsOneWidget);
+    });
+
+    testWidgets('the timeline ticks over when a status is pushed', (
+      tester,
+    ) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(9.940, 43.186);
+      final realtime = FakeRealtime();
+      await openDetail(
+        tester,
+        customer(),
+        full('PICKED_UP'),
+        deliveries: store,
+        realtime: realtime,
+      );
+      await scrollTo(tester, key('status-stepper'));
+      expect(key('step-PICKED_UP-current'), findsOneWidget);
+      expect(key('step-IN_TRANSIT-upcoming'), findsOneWidget);
+      store.byId['d-1'] = full('IN_TRANSIT');
+      store.eventsById['d-1'] = [
+        ...store.eventsById['d-1']!,
+        DeliveryEvent(
+          id: 'e-5',
+          fromStatus: DeliveryStatus.pickedUp,
+          toStatus: DeliveryStatus.inTransit,
+          createdAt: DateTime.utc(2026, 12, 17, 7, 30),
+          actorName: 'Omar Driver',
+        ),
+      ];
+      realtime.push(const DeliveryStatusChanged('d-1', 'IN_TRANSIT'));
+      await tester.pumpAndSettle();
+      expect(key('step-PICKED_UP-done'), findsOneWidget);
+      expect(key('step-IN_TRANSIT-current'), findsOneWidget);
+    });
+
+    testWidgets('the driver sees a navigation map that follows them', (
+      tester,
+    ) async {
+      final store = FakeDeliveriesRepository()
+        ..positions['d-1'] = at(9.940, 43.186);
+      await openDetail(
+        tester,
+        driver(),
+        full('IN_TRANSIT'),
+        deliveries: store,
+        realtime: FakeRealtime(),
+      );
+      expect(key('tracking-sheet'), findsOneWidget);
+      expect(find.byTooltip(en.cameraFollowMe), findsOneWidget);
+      expect(
+        tester
+                .widget<IconButton>(
+                  find.descendant(
+                    of: key('camera-follow'),
+                    matching: find.byType(IconButton),
+                  ),
+                )
+                .isSelected ??
+            false,
+        isTrue,
+      );
+      expect(key('no-turn-guidance'), findsOneWidget);
+      expect(key('action-delivered'), findsOneWidget);
+    });
+
     testWidgets('delivered while watching: the receipt celebrates once', (
       tester,
     ) async {
@@ -577,8 +831,17 @@ void main() {
       expect(find.text('GK7M2P9QX4TB'), findsWidgets);
       expect(key('route-map'), findsOneWidget);
       expect(key('progress-card'), findsOneWidget);
+      expect(key('tracking-sheet'), findsOneWidget);
       expect(find.text('Omar Driver'), findsOneWidget);
       expect(find.text('Motorbike · SL-12345'), findsOneWidget);
+      expect(key('contact-call'), findsOneWidget);
+      expect(key('contact-message'), findsOneWidget);
+      await scrollTo(tester, key('status-stepper'));
+      expect(key('step-PENDING-done'), findsOneWidget);
+      expect(key('step-ASSIGNED-done'), findsOneWidget);
+      expect(key('step-ACCEPTED-current'), findsOneWidget);
+      expect(key('step-DELIVERED-upcoming'), findsOneWidget);
+      await scrollTo(tester, find.text('Opposite the central market'));
       expect(find.text('Opposite the central market'), findsOneWidget);
       expect(find.text(en.distanceKm('2.8')), findsOneWidget);
       await tester.scrollUntilVisible(
@@ -593,16 +856,10 @@ void main() {
       );
       expect(find.text('3.92 USD'), findsOneWidget);
       expect(find.text(en.cashOnDelivery), findsOneWidget);
-      await tester.scrollUntilVisible(
-        key('timeline'),
-        300,
-        scrollable: find
-            .descendant(
-              of: key('delivery-detail'),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
+      await scrollTo(tester, key('history-toggle'));
+      await tester.tap(key('history-toggle'));
+      await tester.pumpAndSettle();
+      await scrollTo(tester, key('timeline'));
       expect(find.text(en.timelineBy('Hodan Admin')), findsNothing);
       expect(find.textContaining(en.timelineBy('Hodan Admin')), findsOneWidget);
       expect(key('demo-banner'), findsNothing);
@@ -649,6 +906,7 @@ void main() {
 
     testWidgets('speaks Somali', (tester) async {
       await openDetail(tester, customer(), full('ACCEPTED'), language: 'so');
+      await scrollTo(tester, find.text(so.progressTitle));
       expect(find.text(so.progressTitle), findsOneWidget);
       expect(find.text(so.cancelDelivery), findsOneWidget);
     });

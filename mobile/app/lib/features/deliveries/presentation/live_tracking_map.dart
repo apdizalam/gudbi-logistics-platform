@@ -1,53 +1,104 @@
 import 'dart:async';
-import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/design/ambient_motion.dart';
 import '../../../core/design/design_system.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/map/gudbi_map.dart';
+import '../../../core/map/map_markers.dart';
+import '../../../core/map/route_geometry.dart';
+import '../../../core/map/vehicle_kind.dart';
 import '../../../core/realtime/realtime.dart';
+import '../application/delivery_detail.dart';
 import '../application/live_route.dart';
 import '../application/live_tracking.dart';
 import '../domain/delivery.dart';
 import '../domain/delivery_route.dart';
 
+export '../../../core/map/map_markers.dart' show snapBeyondMetres;
+export '../../../core/map/route_geometry.dart'
+    show metresBetween, bearingDegrees;
+
 /// Older than this, a position is shown as last known, without an estimate (the server
 /// uses the same limit).
 const staleAfter = Duration(minutes: 2);
 
-/// A jump longer than this between two positions is not animated: the vehicle is placed.
-const snapBeyondMetres = 200.0;
-
-/// How the camera behaves. A pan or zoom by the user switches to [free] until they choose
-/// Follow or Overview again.
+/// How the camera behaves. A pan, pinch or double tap by the user switches to [free] until
+/// they choose Follow or Overview again; automatic updates never move a free camera.
 enum CameraMode { follow, overview, free }
 
-/// FR-CUS-04: the live map of an active delivery. The vehicle glides between the positions
-/// the driver's phone actually sent and turns to their heading; the road ahead comes from
-/// the server's routing. Below it, the estimate, its freshness and the connection state.
+/// Camera zoom while following, from how far the driver still has to go: closer in near
+/// the stop. Whole levels, so the map keeps the tiles it has.
+double followZoomFor(double? remainingMetres) => switch (remainingMetres) {
+  null => 16,
+  > 4000 => 15,
+  > 1500 => 16,
+  _ => 17,
+};
+
+/// FR-CUS-04 / FR-DRV-06: the live map of an active delivery, filling its parent. The
+/// vehicle (the kind on the driver's profile) moves between the positions the driver's
+/// phone actually sent, along the server's road route; the road still to drive shortens as
+/// it goes and the road already driven is drawn in grey. The camera follows, shows the whole
+/// route, or stays where the user put it.
 class LiveTrackingMap extends ConsumerStatefulWidget {
-  const LiveTrackingMap({super.key, required this.delivery});
+  const LiveTrackingMap({
+    super.key,
+    required this.delivery,
+    this.forDriver = false,
+    this.fullScreen = false,
+    this.bottomInset,
+  });
 
   final Delivery delivery;
+
+  /// The driver's own navigation map: follows by default.
+  final bool forDriver;
+
+  /// Shown on its own page: the full-screen button closes it.
+  final bool fullScreen;
+
+  /// Height of a sheet drawn over the bottom of the map, kept clear when framing.
+  final ValueListenable<double>? bottomInset;
 
   @override
   ConsumerState<LiveTrackingMap> createState() => _LiveTrackingMapState();
 }
 
 class _LiveTrackingMapState extends ConsumerState<LiveTrackingMap>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final _map = MapController();
   late final AnimationController _camera;
+  late final AnimationController _routeFade;
+  late final VehicleMotion _motion;
   StreamSubscription<MapEvent>? _events;
-  CameraMode _mode = CameraMode.overview;
+  late CameraMode _mode = widget.forDriver
+      ? CameraMode.follow
+      : CameraMode.overview;
   bool _ready = false;
   Animation<LatLng>? _center;
   Animation<double>? _zoom;
+
+  /// A zoom the user chose with the buttons while following: kept until they choose again.
+  double? _userZoom;
+
+  /// The positions received while this map is open: the road actually driven.
+  final _trail = <LatLng>[];
+  static const _trailMax = 720;
+
+  /// The road ahead from the latest estimate, measured once per estimate.
+  RoadPath? _road;
+  List<LatLng>? _roadSource;
+
+  /// The previous road, fading out after a new route.
+  List<LatLng>? _oldRoad;
 
   static const _manual = {
     MapEventSource.dragStart,
@@ -70,18 +121,56 @@ class _LiveTrackingMapState extends ConsumerState<LiveTrackingMap>
         final c = _center, z = _zoom;
         if (c != null && z != null && _ready) _map.move(c.value, z.value);
       });
+    _routeFade = AnimationController(vsync: this, duration: GudbiMotion.page);
+    _motion = VehicleMotion(vsync: this)..addListener(_followTick);
+    final first = ref.read(liveTrackingProvider(widget.delivery.id));
+    if (first != null) {
+      _motion.moveTo(first);
+      _trail.add(first.point);
+    }
     _events = _map.mapEventStream.listen((event) {
       if (_manual.contains(event.source) && _mode != CameraMode.free) {
         _camera.stop();
-        setState(() => _mode = CameraMode.free);
+        setState(() {
+          _mode = CameraMode.free;
+          _userZoom = null;
+        });
       }
     });
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _motion.reduced = MediaQuery.disableAnimationsOf(context);
+  }
+
+  /// Rebuilds when the shown position turns stale, even if nothing else changes.
+  Timer? _staleTimer;
+  DateTime? _staleFor;
+
+  void _watchStale(DriverPosition? position) {
+    final at = position?.recordedAt;
+    if (at == _staleFor) return;
+    _staleFor = at;
+    _staleTimer?.cancel();
+    if (at == null) return;
+    final left = staleAfter - DateTime.now().difference(at);
+    if (left.isNegative) return;
+    _staleTimer = Timer(left + const Duration(seconds: 1), () {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
   void dispose() {
+    _staleTimer?.cancel();
     _events?.cancel();
     _camera.dispose();
+    _routeFade.dispose();
+    _motion
+      ..removeListener(_followTick)
+      ..dispose();
     _map.dispose();
     super.dispose();
   }
@@ -102,6 +191,15 @@ class _LiveTrackingMapState extends ConsumerState<LiveTrackingMap>
   LatLng get _stop =>
       widget.delivery.status == DeliveryStatus.accepted ? _pickup : _dropoff;
 
+  double get _inset => widget.bottomInset?.value ?? 0;
+
+  RouteEstimate? get _estimate {
+    final route = ref.read(liveRouteProvider(widget.delivery.id)).route;
+    return route is RouteEstimate && route.leg == legFor(widget.delivery.status)
+        ? route
+        : null;
+  }
+
   void _moveTo(LatLng center, double zoom) {
     if (!_ready) return;
     final camera = _map.camera;
@@ -115,37 +213,131 @@ class _LiveTrackingMapState extends ConsumerState<LiveTrackingMap>
     _camera.forward(from: 0);
   }
 
-  void _apply(DriverPosition? position, RouteEstimate? route) {
+  /// Where the camera looks when following: the vehicle, nudged up so it sits in the middle
+  /// of the part of the map the sheet leaves visible.
+  LatLng _followCenter(LatLng point, double zoom) {
+    if (!_ready || _inset <= 0) return point;
+    final camera = _map.camera.withPosition(center: point, zoom: zoom);
+    final shifted = camera.projectAtZoom(point) + Offset(0, _inset / 2);
+    return camera.unprojectAtZoom(shifted);
+  }
+
+  double get _followZoom => _userZoom ?? followZoomFor(_estimate?.distanceM);
+
+  /// While following, the camera stays on the vehicle as it moves, frame by frame.
+  void _followTick() {
+    if (!_ready || _mode != CameraMode.follow || _camera.isAnimating) return;
+    final point = _motion.point;
+    if (point == null) return;
+    final camera = _map.camera;
+    final target = _followZoom;
+    final zoom = (target - camera.zoom).abs() < .02
+        ? target
+        : camera.zoom + (target - camera.zoom) * .08;
+    _map.move(_followCenter(point, zoom), zoom);
+  }
+
+  void _fitOverview() {
+    if (!_ready) return;
+    final estimate = _estimate;
+    final position = ref.read(liveTrackingProvider(widget.delivery.id));
+    final points = [
+      ?_motion.point ?? position?.point,
+      _stop,
+      if (position == null) ...[_pickup, _dropoff],
+      ...?estimate?.path,
+    ];
+    final fitted = CameraFit.coordinates(
+      coordinates: points,
+      padding: EdgeInsets.fromLTRB(64, 72, 72, 48 + _inset),
+      maxZoom: 17,
+    ).fit(_map.camera);
+    // Whole zoom levels: the map keeps the tiles it already has.
+    _moveTo(fitted.center, fitted.zoom.floorToDouble());
+  }
+
+  /// In overview, frame again only when the vehicle is about to leave the screen.
+  void _keepInView(LatLng point) {
+    if (!_ready || _mode != CameraMode.overview || _camera.isAnimating) return;
+    final camera = _map.camera;
+    final p = camera.projectAtZoom(point) - camera.projectAtZoom(camera.center);
+    final half = camera.nonRotatedSize / 2;
+    final margin = 56.0;
+    if (p.dx.abs() > half.width - margin ||
+        p.dy < -half.height + margin ||
+        p.dy > half.height - margin - _inset) {
+      _fitOverview();
+    }
+  }
+
+  void _apply() {
     if (!_ready) return;
     switch (_mode) {
       case CameraMode.free:
         return;
       case CameraMode.follow:
-        if (position == null) return;
-        _moveTo(position.point, math.max(_map.camera.zoom, 15));
+        final point =
+            _motion.point ??
+            ref.read(liveTrackingProvider(widget.delivery.id))?.point;
+        if (point == null) return;
+        _moveTo(_followCenter(point, _followZoom), _followZoom);
       case CameraMode.overview:
-        final points = [
-          ?position?.point,
-          _stop,
-          if (position == null) ...[_pickup, _dropoff],
-          ...?route?.path,
-        ];
-        final fitted = CameraFit.coordinates(
-          coordinates: points,
-          padding: const EdgeInsets.fromLTRB(56, 56, 56, 72),
-          maxZoom: 17,
-        ).fit(_map.camera);
-        _moveTo(fitted.center, fitted.zoom);
+        _fitOverview();
     }
   }
 
   void _choose(CameraMode mode) {
-    setState(() => _mode = mode);
-    final route = ref.read(liveRouteProvider(widget.delivery.id)).route;
-    _apply(
-      ref.read(liveTrackingProvider(widget.delivery.id)),
-      route is RouteEstimate ? route : null,
-    );
+    setState(() {
+      _mode = mode;
+      _userZoom = null;
+    });
+    _apply();
+  }
+
+  void _zoomBy(double delta) {
+    if (!_ready) return;
+    final camera = _map.camera;
+    final zoom = (camera.zoom.roundToDouble() + delta).clamp(3.0, mapMaxZoom);
+    if (_mode == CameraMode.follow) {
+      setState(() => _userZoom = zoom);
+      final point = _motion.point;
+      _moveTo(point == null ? camera.center : _followCenter(point, zoom), zoom);
+    } else {
+      setState(() => _mode = CameraMode.free);
+      _moveTo(camera.center, zoom);
+    }
+  }
+
+  void _openFullScreen() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => FullScreenTrackingPage(
+        id: widget.delivery.id,
+        forDriver: widget.forDriver,
+      ),
+    ),
+  );
+
+  void _onPosition(DriverPosition? previous, DriverPosition? next) {
+    if (next == null || !next.isNewerThan(previous)) return;
+    _motion.moveTo(next, road: _estimate?.path);
+    _trail.add(next.point);
+    if (_trail.length > _trailMax) _trail.removeRange(0, 60);
+    _keepInView(next.point);
+  }
+
+  void _onRoute(LiveRouteState? previous, LiveRouteState next) {
+    final r = next.route;
+    if (r is! RouteEstimate || r.leg != legFor(widget.delivery.status)) return;
+    final before = previous?.route;
+    final changedLeg = before is! RouteEstimate || before.leg != r.leg;
+    if (r.rerouted && before is RouteEstimate) {
+      _oldRoad = _road?.points ?? before.path;
+      _routeFade.forward(from: 0);
+    }
+    if (changedLeg || r.rerouted) {
+      if (_mode == CameraMode.overview) _fitOverview();
+    }
   }
 
   @override
@@ -155,163 +347,301 @@ class _LiveTrackingMapState extends ConsumerState<LiveTrackingMap>
     final position = ref.watch(liveTrackingProvider(id));
     final leg = legFor(widget.delivery.status);
     final answer = ref.watch(liveRouteProvider(id));
-    // An answer for the previous leg (just picked up) is not shown while the new one comes.
-    final live = answer.route?.leg == null || answer.route?.leg == leg
-        ? answer
-        : LiveRouteState(failed: answer.failed);
     final connected = ref.watch(realtimeConnectedProvider).value ?? false;
-    final route = live.route;
-    final estimate = route is RouteEstimate ? route : null;
-    // Move the camera when the vehicle or the route changes, never per frame.
-    ref.listen(liveTrackingProvider(id), (previous, next) {
-      if (next != null && next.isNewerThan(previous)) {
-        _apply(next, estimate);
-      }
-    });
-    ref.listen(liveRouteProvider(id), (previous, next) {
-      final r = next.route;
-      if (r is RouteEstimate && r.leg == leg && previous?.route != r) {
-        _apply(position, r);
-      }
-    });
-
-    Marker stopMarker(LatLng p, IconData icon, Color color, String key) =>
-        Marker(
-          key: Key(key),
-          point: p,
-          width: 40,
-          height: 40,
-          alignment: Alignment.topCenter,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: GudbiColors.white,
-              shape: BoxShape.circle,
-              border: Border.all(color: color, width: 2),
-            ),
-            child: Icon(icon, color: color, size: GudbiSizes.iconMedium),
-          ),
-        );
-
+    final route = answer.route;
+    final estimate = route is RouteEstimate && route.leg == leg ? route : null;
+    ref
+      ..listen<DriverPosition?>(liveTrackingProvider(id), _onPosition)
+      ..listen<LiveRouteState>(liveRouteProvider(id), _onRoute);
+    if (!identical(estimate?.path, _roadSource)) {
+      _roadSource = estimate?.path;
+      _road = estimate == null ? null : RoadPath(estimate.path);
+    }
+    _watchStale(position);
     final stale =
         position != null &&
         DateTime.now().difference(position.recordedAt) > staleAfter;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final kind = VehicleKind.fromLabel(widget.delivery.driver?.vehicleType);
+    final toPickup = leg == RouteLeg.pickup;
+
+    Marker stop(
+      LatLng p,
+      IconData icon,
+      Color color,
+      String key,
+      bool active,
+      bool done,
+    ) => Marker(
+      key: Key(key),
+      point: p,
+      width: 72,
+      height: 72,
+      child: StopMarker(
+        icon: icon,
+        color: color,
+        active: active && !stale,
+        done: done,
+      ),
+    );
+
+    return Stack(
+      key: const Key('route-map'),
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(GudbiRadius.lg),
-          child: SizedBox(
-            key: const Key('route-map'),
-            height: 300,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: GudbiMap(
-                    mapController: _map,
-                    options: MapOptions(
-                      initialCameraFit: CameraFit.coordinates(
-                        coordinates: [_pickup, _dropoff, ?position?.point],
-                        padding: const EdgeInsets.all(GudbiSpacing.xxxl),
-                        maxZoom: 16,
-                      ),
-                      interactionOptions: const InteractionOptions(
-                        flags:
-                            InteractiveFlag.drag |
-                            InteractiveFlag.pinchZoom |
-                            InteractiveFlag.doubleTapZoom,
-                      ),
-                      onMapReady: () {
-                        _ready = true;
-                        _apply(position, estimate);
-                      },
-                    ),
-                    children: [
-                      if (estimate != null)
-                        PolylineLayer(
-                          key: const Key('road-route'),
-                          polylines: [
-                            Polyline(
-                              points: estimate.path,
-                              color: GudbiColors.white,
-                              strokeWidth: 8,
-                            ),
-                            Polyline(
-                              points: estimate.path,
-                              color: stale
-                                  ? GudbiColors.slate500
-                                  : GudbiColors.navy,
-                              strokeWidth: 5,
-                            ),
-                          ],
-                        ),
-                      MarkerLayer(
-                        markers: [
-                          stopMarker(
-                            _pickup,
-                            LucideIcons.mapPin,
-                            GudbiColors.navy,
-                            'pickup-marker',
-                          ),
-                          stopMarker(
-                            _dropoff,
-                            LucideIcons.flag,
-                            GudbiColors.orangeText,
-                            'dropoff-marker',
-                          ),
-                        ],
-                      ),
-                      if (position != null)
-                        GudbiVehicleLayer(
-                          position: position,
-                          label: l10n.driverOnMap,
-                          dimmed: stale,
-                        ),
-                    ],
-                  ),
+        Positioned.fill(
+          child: GudbiMap(
+            mapController: _map,
+            bottomInset: widget.bottomInset,
+            options: gudbiMapOptions(
+              initialCameraFit: CameraFit.coordinates(
+                coordinates: [_pickup, _dropoff, ?position?.point],
+                // Clear of the buttons on the right and the sheet below.
+                padding: EdgeInsets.fromLTRB(
+                  GudbiSpacing.xxxl,
+                  GudbiSpacing.xxxl,
+                  80,
+                  GudbiSpacing.xxxl + _inset,
                 ),
-                if (connected && position != null && !stale)
-                  const Positioned(
-                    top: GudbiSpacing.sm,
-                    left: GudbiSpacing.sm,
-                    child: LiveBadge(key: Key('live-badge')),
-                  ),
-                Positioned(
-                  top: GudbiSpacing.sm,
-                  right: GudbiSpacing.sm,
-                  child: Column(
-                    children: [
-                      _CameraButton(
-                        key: const Key('camera-follow'),
-                        icon: LucideIcons.locateFixed,
-                        tooltip: l10n.cameraFollow,
-                        selected: _mode == CameraMode.follow,
-                        onPressed: position == null
-                            ? null
-                            : () => _choose(CameraMode.follow),
-                      ),
-                      const SizedBox(height: GudbiSpacing.sm),
-                      _CameraButton(
-                        key: const Key('camera-overview'),
-                        icon: LucideIcons.route,
-                        tooltip: l10n.cameraOverview,
-                        selected: _mode == CameraMode.overview,
-                        onPressed: () => _choose(CameraMode.overview),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+                maxZoom: 16,
+              ),
+              interactionOptions: const InteractionOptions(
+                flags:
+                    InteractiveFlag.drag |
+                    InteractiveFlag.pinchZoom |
+                    InteractiveFlag.pinchMove |
+                    InteractiveFlag.doubleTapZoom |
+                    InteractiveFlag.doubleTapDragZoom |
+                    InteractiveFlag.flingAnimation |
+                    InteractiveFlag.scrollWheelZoom,
+              ),
+              onMapReady: () {
+                _ready = true;
+                _apply();
+              },
             ),
+            children: [
+              AnimatedBuilder(
+                animation: Listenable.merge([_motion, _routeFade]),
+                builder: (_, _) {
+                  final here = _motion.point;
+                  final road = _road;
+                  final ahead = road == null
+                      ? null
+                      : here == null
+                      ? road.points
+                      : road.remainingFrom(road.locate(here).along);
+                  final old = _oldRoad;
+                  final fade = _routeFade.value;
+                  return PolylineLayer(
+                    key: Key(road == null ? 'road-trail' : 'road-route'),
+                    polylines: [
+                      if (_trail.length > 1 ||
+                          (here != null && _trail.isNotEmpty))
+                        Polyline(
+                          points: [..._trail, ?here],
+                          color: GudbiColors.routeDriven,
+                          strokeWidth: 5,
+                          pattern: StrokePattern.dotted(spacingFactor: 1.6),
+                        ),
+                      if (old != null && _routeFade.isAnimating)
+                        Polyline(
+                          points: old,
+                          color: GudbiColors.slate500.withValues(
+                            alpha: .7 * (1 - fade),
+                          ),
+                          strokeWidth: 5,
+                        ),
+                      if (ahead != null && ahead.length > 1) ...[
+                        Polyline(
+                          points: ahead,
+                          color: GudbiColors.white,
+                          strokeWidth: 9,
+                        ),
+                        Polyline(
+                          points: ahead,
+                          color: stale
+                              ? GudbiColors.slate500
+                              : GudbiColors.navy,
+                          strokeWidth: 5.5,
+                        ),
+                      ],
+                    ],
+                  );
+                },
+              ),
+              MarkerLayer(
+                markers: [
+                  stop(
+                    _pickup,
+                    LucideIcons.mapPin,
+                    GudbiColors.navy,
+                    'pickup-marker',
+                    toPickup,
+                    !toPickup,
+                  ),
+                  stop(
+                    _dropoff,
+                    LucideIcons.flag,
+                    GudbiColors.orangeText,
+                    'dropoff-marker',
+                    !toPickup,
+                    false,
+                  ),
+                ],
+              ),
+              if (position != null)
+                VehicleMarkerLayer(
+                  motion: _motion,
+                  kind: kind,
+                  label: l10n.driverOnMap,
+                  dimmed: stale,
+                ),
+            ],
           ),
         ),
-        const SizedBox(height: GudbiSpacing.sm),
-        TrackingPanel(
-          position: position,
-          state: live,
-          connected: connected,
-          leg: leg,
+        Positioned(
+          top: GudbiSpacing.sm,
+          left: GudbiSpacing.sm,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (connected && position != null && !stale)
+                const LiveBadge(key: Key('live-badge')),
+              if (stale)
+                _MapChip(
+                  key: const Key('map-stale'),
+                  icon: LucideIcons.history,
+                  text: l10n.staleTitle,
+                ),
+            ],
+          ),
+        ),
+        Positioned(
+          top: GudbiSpacing.sm,
+          right: GudbiSpacing.sm,
+          child: Column(
+            children: [
+              _CameraButton(
+                key: const Key('map-zoom-in'),
+                icon: LucideIcons.plus,
+                tooltip: l10n.mapZoomIn,
+                selected: false,
+                onPressed: () => _zoomBy(1),
+              ),
+              _CameraButton(
+                key: const Key('map-zoom-out'),
+                icon: LucideIcons.minus,
+                tooltip: l10n.mapZoomOut,
+                selected: false,
+                onPressed: () => _zoomBy(-1),
+              ),
+              const SizedBox(height: GudbiSpacing.sm),
+              _CameraButton(
+                key: const Key('camera-follow'),
+                icon: LucideIcons.locateFixed,
+                tooltip: widget.forDriver
+                    ? l10n.cameraFollowMe
+                    : l10n.cameraFollow,
+                selected: _mode == CameraMode.follow,
+                onPressed: position == null
+                    ? null
+                    : () => _choose(CameraMode.follow),
+              ),
+              _CameraButton(
+                key: const Key('camera-overview'),
+                icon: LucideIcons.route,
+                tooltip: l10n.cameraOverview,
+                selected: _mode == CameraMode.overview,
+                onPressed: () => _choose(CameraMode.overview),
+              ),
+              const SizedBox(height: GudbiSpacing.sm),
+              _CameraButton(
+                key: const Key('map-full-screen'),
+                icon: widget.fullScreen
+                    ? LucideIcons.minimize2
+                    : LucideIcons.maximize2,
+                tooltip: widget.fullScreen
+                    ? l10n.mapCloseFullScreen
+                    : l10n.mapFullScreen,
+                selected: false,
+                onPressed: widget.fullScreen
+                    ? () => Navigator.of(context).maybePop()
+                    : _openFullScreen,
+              ),
+            ],
+          ),
         ),
       ],
+    );
+  }
+}
+
+/// The live map on its own page, with the estimate in a compact card. It closes by itself
+/// when the delivery stops being tracked (delivered, failed or cancelled).
+class FullScreenTrackingPage extends ConsumerWidget {
+  const FullScreenTrackingPage({
+    super.key,
+    required this.id,
+    this.forDriver = false,
+  });
+
+  final String id;
+  final bool forDriver;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final delivery = ref.watch(deliveryDetailProvider(id)).value;
+    if (delivery != null && !delivery.isTracked) {
+      // Every rebuild schedules this, and the page rebuilds while it animates away: pop
+      // only while it is still the top route, or the screen below would close too.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted) return;
+        if (ModalRoute.of(context)?.isCurrent ?? false) {
+          Navigator.of(context).pop();
+        }
+      });
+    }
+    final position = ref.watch(liveTrackingProvider(id));
+    final route = ref.watch(liveRouteProvider(id));
+    final connected = ref.watch(realtimeConnectedProvider).value ?? false;
+    // Dark status-bar icons: the page has no app bar, and the bar sits on a light surface.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        key: const Key('full-screen-map'),
+        body: delivery == null || !delivery.isTracked
+            ? const SizedBox.shrink()
+            : Stack(
+                children: [
+                  Positioned.fill(
+                    child: SafeArea(
+                      bottom: false,
+                      child: LiveTrackingMap(
+                        delivery: delivery,
+                        forDriver: forDriver,
+                        fullScreen: true,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: GudbiSpacing.md,
+                    right: GudbiSpacing.md,
+                    bottom: GudbiSpacing.md,
+                    child: SafeArea(
+                      top: false,
+                      child: TrackingPanel(
+                        position: position,
+                        state: route,
+                        connected: connected,
+                        leg: legFor(delivery.status),
+                        compact: true,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+      ),
     );
   }
 }
@@ -321,10 +651,7 @@ class _LatLngTween extends Tween<LatLng> {
     : super(begin: begin, end: end);
 
   @override
-  LatLng lerp(double t) => LatLng(
-    begin!.latitude + (end!.latitude - begin!.latitude) * t,
-    begin!.longitude + (end!.longitude - begin!.longitude) * t,
-  );
+  LatLng lerp(double t) => lerpLatLng(begin!, end!, t);
 }
 
 class _CameraButton extends StatelessWidget {
@@ -353,9 +680,56 @@ class _CameraButton extends StatelessWidget {
         foregroundColor: selected ? GudbiColors.white : GudbiColors.navy,
         disabledBackgroundColor: GudbiColors.slate100,
         side: const BorderSide(color: GudbiColors.slate200),
+        elevation: 2,
+        shadowColor: GudbiColors.markerShadow,
         minimumSize: const Size.square(GudbiSizes.minTouchTarget),
       ),
       icon: Icon(icon, size: GudbiSizes.iconMedium),
+    ),
+  );
+}
+
+class _MapChip extends StatelessWidget {
+  const _MapChip({super.key, required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: GudbiSpacing.xs),
+    child: Material(
+      color: GudbiColors.warningSurface,
+      borderRadius: BorderRadius.circular(GudbiRadius.full),
+      elevation: 2,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: GudbiSpacing.sm,
+          vertical: GudbiSpacing.xs,
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 220),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: GudbiSizes.iconSmall,
+                color: GudbiColors.warningText,
+              ),
+              const SizedBox(width: GudbiSpacing.xs),
+              Flexible(
+                child: Text(
+                  text,
+                  style: GudbiTypography.caption.copyWith(
+                    color: GudbiColors.warningText,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     ),
   );
 }
@@ -377,12 +751,21 @@ class LiveBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              color: GudbiColors.orange,
-              shape: BoxShape.circle,
+          GudbiPulse(
+            builder: (_, t) => Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(
+                color: GudbiColors.orange,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: GudbiColors.orange.withValues(alpha: .6 * (1 - t)),
+                    spreadRadius: 4 * t,
+                  ),
+                ],
+              ),
             ),
-            child: SizedBox(width: 8, height: 8),
           ),
           const SizedBox(width: GudbiSpacing.xs),
           Text(
@@ -401,209 +784,6 @@ RouteLeg? legFor(DeliveryStatus status) => switch (status) {
   DeliveryStatus.pickedUp || DeliveryStatus.inTransit => RouteLeg.dropoff,
   _ => null,
 };
-
-/// Screen angle (radians, clockwise from east) for a compass heading (degrees, clockwise
-/// from north). The van is drawn facing east.
-double headingToAngle(double degrees) => (degrees - 90) * math.pi / 180;
-
-/// Metres between two points (equirectangular; exact enough between two fixes).
-double metresBetween(LatLng a, LatLng b) {
-  final north = (b.latitude - a.latitude) * 111320;
-  final east =
-      (b.longitude - a.longitude) *
-      111320 *
-      math.cos(a.latitude * math.pi / 180);
-  return math.sqrt(north * north + east * east);
-}
-
-/// The driver's vehicle. It moves only between positions the driver actually sent: it glides
-/// to each new one, turns to the heading the phone reported (or the direction of travel when
-/// there is none), is placed directly after a long jump or with reduced motion, and stays put
-/// when no new position comes.
-class GudbiVehicleLayer extends StatefulWidget {
-  const GudbiVehicleLayer({
-    super.key,
-    required this.position,
-    required this.label,
-    this.dimmed = false,
-  });
-
-  final DriverPosition position;
-  final String label;
-
-  /// An old position: drawn without the pulse.
-  final bool dimmed;
-
-  @override
-  State<GudbiVehicleLayer> createState() => _VehicleLayerState();
-}
-
-class _VehicleLayerState extends State<GudbiVehicleLayer>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _move;
-  late LatLng _from;
-  late double _start;
-  double _turn = 0;
-  bool _reduced = false;
-
-  double get _t => Curves.easeInOut.transform(_move.value);
-  double get angle => _start + _turn * _t;
-
-  LatLng _at(LatLng to) => LatLng(
-    _from.latitude + (to.latitude - _from.latitude) * _t,
-    _from.longitude + (to.longitude - _from.longitude) * _t,
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    _from = widget.position.point;
-    _start = headingToAngle(widget.position.heading ?? 90);
-    _move = AnimationController(
-      vsync: this,
-      duration: GudbiMotion.vehicle,
-      value: 1,
-    );
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _reduced = MediaQuery.disableAnimationsOf(context);
-    if (_reduced && _move.isAnimating) _move.value = 1;
-  }
-
-  @override
-  void didUpdateWidget(GudbiVehicleLayer oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    final to = widget.position.point;
-    final heading = widget.position.heading;
-    if (to == oldWidget.position.point &&
-        heading == oldWidget.position.heading) {
-      return;
-    }
-    _from = _at(oldWidget.position.point);
-    _start = angle;
-    final metres = metresBetween(_from, to);
-    final double target;
-    if (heading != null) {
-      target = headingToAngle(heading);
-    } else if (metres >= 2) {
-      final north = to.latitude - _from.latitude;
-      final east =
-          (to.longitude - _from.longitude) *
-          math.cos(_from.latitude * math.pi / 180);
-      target = math.atan2(-north, east);
-    } else {
-      target = _start;
-    }
-    final delta = target - _start;
-    _turn = math.atan2(math.sin(delta), math.cos(delta)); // the short way round
-    if (_reduced || metres > snapBeyondMetres) {
-      _move.value = 1;
-      _from = to;
-      _start = target;
-      _turn = 0;
-    } else {
-      _move.forward(from: 0);
-    }
-  }
-
-  @override
-  void dispose() {
-    _move.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _move,
-    builder: (_, _) => MarkerLayer(
-      markers: [
-        Marker(
-          key: const Key('driver-marker'),
-          point: _at(widget.position.point),
-          width: 62,
-          height: 62,
-          child: Semantics(
-            label: widget.label,
-            child: Transform.rotate(
-              angle: angle,
-              child: CustomPaint(
-                painter: VanPainter(
-                  pulse: widget.dimmed || _reduced ? 1 : _move.value,
-                  dimmed: widget.dimmed,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-/// The GUDBI van seen from above, facing east: navy body, orange cargo box, white chevrons.
-class VanPainter extends CustomPainter {
-  const VanPainter({required this.pulse, this.dimmed = false});
-
-  /// 0 → 1 while moving to a new position: a soft orange halo that settles.
-  final double pulse;
-  final bool dimmed;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.translate(size.width / 2, size.height / 2);
-    final paint = Paint();
-    void panel(double x, double y, double w, double h, Color color, double r) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, h), Radius.circular(r)),
-        paint..color = color,
-      );
-    }
-
-    final body = dimmed ? GudbiColors.slate500 : GudbiColors.navy;
-    final cargo = dimmed ? GudbiColors.slate200 : GudbiColors.orange;
-    if (!dimmed) {
-      canvas.drawCircle(
-        Offset.zero,
-        24 + 6 * pulse,
-        paint..color = GudbiColors.orange.withValues(alpha: .26 - .15 * pulse),
-      );
-    }
-    panel(-22, -10, 44, 25, body.withValues(alpha: .2), 8); // shadow
-    for (final x in [-15.0, 9.0]) {
-      panel(x, -13, 7, 26, body, 2); // wheels
-    }
-    panel(-22, -12, 44, 24, body, 6);
-    panel(-21, -11, 42, 22, GudbiColors.white, 5);
-    panel(-20, -10, 25, 20, cargo, 4);
-    panel(7, -9, 9, 18, body, 3); // cab roof
-    panel(8, -7, 2, 14, GudbiColors.navySurface, 1); // windscreen
-    for (final y in [-8.0, 4.0]) {
-      panel(19, y, 3, 4, GudbiColors.warningSurface, 1); // headlights
-    }
-    final chevron = Paint()
-      ..color = GudbiColors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    for (final x in [-13.0, -7.0]) {
-      canvas.drawPath(
-        Path()
-          ..moveTo(x, -4)
-          ..lineTo(x + 4, 0)
-          ..lineTo(x, 4),
-        chevron,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(VanPainter oldDelegate) =>
-      oldDelegate.pulse != pulse || oldDelegate.dimmed != dimmed;
-}
 
 /// "12 min", "1 h 5 min", "Under a minute".
 String formatDuration(AppLocalizations l10n, Duration d) {
@@ -625,8 +805,9 @@ String formatFreshness(AppLocalizations l10n, Duration age) {
   return l10n.updatedMinutesAgo(age.inMinutes);
 }
 
-/// The estimate under the map, or why there is none, with how fresh the position is and
-/// whether the live connection is up.
+/// The estimate: time and distance left, the arrival time and progress on this leg, or why
+/// there is none, with how fresh the position is and whether the live connection is up.
+/// [compact] is the one-card version over a full-screen map.
 class TrackingPanel extends StatefulWidget {
   const TrackingPanel({
     super.key,
@@ -634,6 +815,8 @@ class TrackingPanel extends StatefulWidget {
     required this.state,
     required this.connected,
     this.leg,
+    this.compact = false,
+    this.card = true,
   });
 
   final DriverPosition? position;
@@ -642,6 +825,10 @@ class TrackingPanel extends StatefulWidget {
 
   /// The leg the delivery's status says the driver is on.
   final RouteLeg? leg;
+  final bool compact;
+
+  /// Drawn as a card (false inside a sheet that is already one).
+  final bool card;
 
   @override
   State<TrackingPanel> createState() => _TrackingPanelState();
@@ -709,20 +896,33 @@ class _TrackingPanelState extends State<TrackingPanel> {
         ),
         Text(l10n.staleBody(clock(position.recordedAt)), style: muted),
       ]);
-    } else if (route is RouteEstimate) {
+    } else if (route is RouteEstimate && route.leg == leg) {
       final progress = route.progress;
       children.addAll([
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: GudbiSpacing.sm,
           children: [
-            Text(
-              formatDuration(l10n, route.duration),
-              key: const Key('eta-duration'),
-              style: GudbiTypography.h2.copyWith(color: GudbiColors.navy),
+            AnimatedSwitcher(
+              duration: GudbiMotion.slow,
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween(
+                    begin: const Offset(0, .3),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                ),
+              ),
+              child: Text(
+                formatDuration(l10n, route.duration),
+                key: const Key('eta-duration'),
+                style: GudbiTypography.h2.copyWith(color: GudbiColors.navy),
+              ),
             ),
-            const SizedBox(width: GudbiSpacing.sm),
-            Expanded(
+            Padding(
+              padding: const EdgeInsets.only(bottom: GudbiSpacing.xs),
               child: Text(
                 formatRemaining(l10n, route.distanceM),
                 key: const Key('eta-distance'),
@@ -747,12 +947,17 @@ class _TrackingPanelState extends State<TrackingPanel> {
               label: l10n.legProgress((progress * 100).round()),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(GudbiRadius.full),
-                child: LinearProgressIndicator(
-                  key: const Key('leg-progress'),
-                  value: progress,
-                  minHeight: 6,
-                  color: GudbiColors.orange,
-                  backgroundColor: GudbiColors.slate100,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: progress),
+                  duration: GudbiMotion.page,
+                  curve: Curves.easeOut,
+                  builder: (_, value, _) => LinearProgressIndicator(
+                    key: const Key('leg-progress'),
+                    value: value,
+                    minHeight: 8,
+                    color: GudbiColors.orange,
+                    backgroundColor: GudbiColors.slate100,
+                  ),
                 ),
               ),
             ),
@@ -763,10 +968,13 @@ class _TrackingPanelState extends State<TrackingPanel> {
             icon: LucideIcons.split,
             text: l10n.rerouted,
           ),
-        Text(
-          l10n.estimateNote,
-          style: GudbiTypography.caption.copyWith(color: GudbiColors.slate600),
-        ),
+        if (!widget.compact)
+          Text(
+            l10n.estimateNote,
+            style: GudbiTypography.caption.copyWith(
+              color: GudbiColors.slate600,
+            ),
+          ),
       ]);
     } else if (route is NoEstimate) {
       final text = switch (route.reason) {
@@ -826,22 +1034,22 @@ class _TrackingPanelState extends State<TrackingPanel> {
       );
     }
 
-    return GudbiCard(
-      key: const Key('tracking-panel'),
-      child: Semantics(
-        liveRegion: true,
-        container: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final (i, child) in children.indexed) ...[
-              if (i > 0) const SizedBox(height: GudbiSpacing.xs),
-              child,
-            ],
+    final body = Semantics(
+      liveRegion: true,
+      container: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, child) in children.indexed) ...[
+            if (i > 0) const SizedBox(height: GudbiSpacing.xs),
+            child,
           ],
-        ),
+        ],
       ),
     );
+    return widget.card
+        ? GudbiCard(key: const Key('tracking-panel'), child: body)
+        : KeyedSubtree(key: const Key('tracking-panel'), child: body);
   }
 }
 
