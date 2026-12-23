@@ -22,8 +22,8 @@ class LocationSharingCard extends ConsumerWidget {
       case SharingOn(:final delivery, :final lastSentAt):
         return _Card(
           key: const Key('sharing-on'),
-          surface: GaarsiColors.orangeSurface,
-          accent: GaarsiColors.orangeText,
+          surface: GudbiColors.orangeSurface,
+          accent: GudbiColors.orangeText,
           icon: LucideIcons.navigation,
           title: l10n.sharingOnTitle,
           body: l10n.sharingOnBody(delivery.trackingCode),
@@ -48,12 +48,12 @@ class LocationSharingCard extends ConsumerWidget {
         };
         return _Card(
           key: const Key('sharing-blocked'),
-          surface: GaarsiColors.warningSurface,
-          accent: GaarsiColors.warningText,
+          surface: GudbiColors.warningSurface,
+          accent: GudbiColors.warningText,
           icon: LucideIcons.mapPinOff,
           title: l10n.sharingPermissionTitle,
           body: body,
-          action: GaarsiButton(
+          action: GudbiButton(
             key: const Key('sharing-allow'),
             label: action,
             icon: LucideIcons.mapPin,
@@ -87,40 +87,40 @@ class _Card extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: GaarsiSpacing.md),
+    padding: const EdgeInsets.only(top: GudbiSpacing.md),
     child: DecoratedBox(
       decoration: BoxDecoration(
         color: surface,
-        borderRadius: BorderRadius.circular(GaarsiRadius.lg),
+        borderRadius: BorderRadius.circular(GudbiRadius.lg),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(GaarsiSpacing.lg),
+        padding: const EdgeInsets.all(GudbiSpacing.lg),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(icon, color: accent),
-            const SizedBox(width: GaarsiSpacing.md),
+            const SizedBox(width: GudbiSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
-                    style: GaarsiTypography.h4.copyWith(color: accent),
+                    style: GudbiTypography.h4.copyWith(color: accent),
                   ),
-                  const SizedBox(height: GaarsiSpacing.xs),
-                  Text(body, style: GaarsiTypography.bodySmall),
+                  const SizedBox(height: GudbiSpacing.xs),
+                  Text(body, style: GudbiTypography.bodySmall),
                   if (footnote != null) ...[
-                    const SizedBox(height: GaarsiSpacing.xs),
+                    const SizedBox(height: GudbiSpacing.xs),
                     Text(
                       footnote!,
-                      style: GaarsiTypography.caption.copyWith(
-                        color: GaarsiColors.slate600,
+                      style: GudbiTypography.caption.copyWith(
+                        color: GudbiColors.slate600,
                       ),
                     ),
                   ],
                   if (action != null) ...[
-                    const SizedBox(height: GaarsiSpacing.md),
+                    const SizedBox(height: GudbiSpacing.md),
                     action!,
                   ],
                 ],

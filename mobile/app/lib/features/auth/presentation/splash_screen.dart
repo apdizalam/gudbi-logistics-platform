@@ -9,14 +9,14 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: GaarsiColors.navy,
+      backgroundColor: GudbiColors.navy,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const GaarsiWordmark(onDark: true, size: 36),
-            const SizedBox(height: GaarsiSpacing.xl),
-            const CircularProgressIndicator(color: GaarsiColors.orange),
+            const GudbiWordmark(onDark: true, size: 36),
+            const SizedBox(height: GudbiSpacing.xl),
+            const CircularProgressIndicator(color: GudbiColors.orange),
           ],
         ),
       ),

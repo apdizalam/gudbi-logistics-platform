@@ -1,5 +1,5 @@
 // Auth middleware, role guards and tenant context (task 54: SEC-03, SEC-04) through real HTTP
-// endpoints against gaarsi_test, with two companies.
+// endpoints against gudbi_test, with two companies.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Express } from 'express';
@@ -31,7 +31,7 @@ const HASH = '$argon2id$v=19$m=19456,t=2,p=1$not-a-real-hash-for-tests';
 
 describe.skipIf(!url)('auth middleware, role guards and tenant context (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
 
   beforeAll(async () => {

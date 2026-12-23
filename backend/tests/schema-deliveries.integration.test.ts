@@ -1,4 +1,4 @@
-// Task 60: the deliveries schema. Integrity rules run as the owner; visibility runs as gaarsi_app
+// Task 60: the deliveries schema. Integrity rules run as the owner; visibility runs as gudbi_app
 // with no WHERE clause, so only Row-Level Security decides what each scope sees.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

@@ -1,6 +1,6 @@
-// Server only: calls the GAARSI backend as the signed-in Super Admin, with the token from the
+// Server only: calls the GUDBI backend as the signed-in Super Admin, with the token from the
 // httpOnly session cookie. The token never reaches browser JavaScript.
-import { api, cookieNames, superAdminPolicy, type ApiResult } from '@gaarsi/web-auth';
+import { api, cookieNames, superAdminPolicy, type ApiResult } from '@gudbi/web-auth';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 

@@ -1,54 +1,54 @@
 /*
- * GAARSI design tokens (web). The only place raw colour values are allowed.
+ * GUDBI design tokens (web). The only place raw colour values are allowed.
  * Values come from Notion doc 02 (Brand Identity & Design System), sections 8, 9 and 12.
  * The brand package's generated colors.json (full scales, dark theme) is not in the repo yet
  * (task 111); until then the dashboards use the light theme only (see the end of this file).
  */
 :root {
   /* Brand (approved, fixed) */
-  --gaarsi-navy: #172554;
-  --gaarsi-orange: #ff8a24;
-  --gaarsi-white: #ffffff;
+  --gudbi-navy: #172554;
+  --gudbi-orange: #ff8a24;
+  --gudbi-white: #ffffff;
 
   /* Neutrals */
-  --gaarsi-slate-50: #f8fafc; /* light background */
-  --gaarsi-slate-200: #e2e8f0; /* border */
-  --gaarsi-slate-500: #64748b; /* secondary text on white/page only */
-  --gaarsi-slate-600: #475569; /* secondary text on muted surfaces */
-  --gaarsi-slate-900: #0f172a; /* main text */
+  --gudbi-slate-50: #f8fafc; /* light background */
+  --gudbi-slate-200: #e2e8f0; /* border */
+  --gudbi-slate-500: #64748b; /* secondary text on white/page only */
+  --gudbi-slate-600: #475569; /* secondary text on muted surfaces */
+  --gudbi-slate-900: #0f172a; /* main text */
 
   /* Status fills/icons */
-  --gaarsi-success: #16a34a;
-  --gaarsi-error: #dc2626;
-  --gaarsi-warning: #f59e0b;
-  --gaarsi-info: #2563eb;
+  --gudbi-success: #16a34a;
+  --gudbi-error: #dc2626;
+  --gudbi-warning: #f59e0b;
+  --gudbi-info: #2563eb;
 
   /* Accessible text variant: orange-toned text (5.53:1 on white). Never #ff8a24 as text. */
-  --gaarsi-orange-text: #9e5616;
+  --gudbi-orange-text: #9e5616;
   /* Status words and soft surfaces (same values as the Flutter tokens); words stay >= 4.5:1 */
-  --gaarsi-slate-100: #f1f5f9;
-  --gaarsi-success-text: #15803d;
-  --gaarsi-success-surface: #dcfce7;
-  --gaarsi-error-text: #b91c1c;
-  --gaarsi-error-surface: #fee2e2;
-  --gaarsi-warning-text: #b45309;
-  --gaarsi-warning-surface: #fef3c7;
-  --gaarsi-info-text: #1d4ed8;
-  --gaarsi-info-surface: #dbeafe;
-  --gaarsi-navy-surface: #e6e9f2;
-  --gaarsi-orange-surface: #ffeedd;
+  --gudbi-slate-100: #f1f5f9;
+  --gudbi-success-text: #15803d;
+  --gudbi-success-surface: #dcfce7;
+  --gudbi-error-text: #b91c1c;
+  --gudbi-error-surface: #fee2e2;
+  --gudbi-warning-text: #b45309;
+  --gudbi-warning-surface: #fef3c7;
+  --gudbi-info-text: #1d4ed8;
+  --gudbi-info-surface: #dbeafe;
+  --gudbi-navy-surface: #e6e9f2;
+  --gudbi-orange-surface: #ffeedd;
 
   /* Semantic (light) */
-  --background: var(--gaarsi-slate-50);
-  --surface: var(--gaarsi-white);
-  --foreground: var(--gaarsi-slate-900);
-  --muted-foreground: var(--gaarsi-slate-600);
-  --border: var(--gaarsi-slate-200);
-  --primary: var(--gaarsi-navy);
-  --primary-foreground: var(--gaarsi-white);
-  --accent: var(--gaarsi-orange);
-  --accent-foreground: var(--gaarsi-navy); /* never white on orange */
-  --accent-text: var(--gaarsi-orange-text);
+  --background: var(--gudbi-slate-50);
+  --surface: var(--gudbi-white);
+  --foreground: var(--gudbi-slate-900);
+  --muted-foreground: var(--gudbi-slate-600);
+  --border: var(--gudbi-slate-200);
+  --primary: var(--gudbi-navy);
+  --primary-foreground: var(--gudbi-white);
+  --accent: var(--gudbi-orange);
+  --accent-foreground: var(--gudbi-navy); /* never white on orange */
+  --accent-text: var(--gudbi-orange-text);
 
   /* Typography (families; fonts are bundled in a later task, system fallbacks until then) */
   --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;

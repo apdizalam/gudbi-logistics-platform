@@ -1,6 +1,6 @@
 'use client';
 
-import { IconButton, Sidebar, type SidebarItem, type SidebarLink } from '@gaarsi/ui';
+import { IconButton, Sidebar, type SidebarItem, type SidebarLink } from '@gudbi/ui';
 import { Building2, Gauge, Menu, ScrollText, SlidersHorizontal, Users, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -51,7 +51,7 @@ export function PlatformNav() {
     <>
       <div className="flex items-center justify-between border-t-4 border-orange bg-navy px-4 py-2 text-white md:hidden">
         <span className="flex items-center gap-2">
-          <span className="font-display text-lg font-extrabold">GAARSI</span>
+          <span className="font-display text-lg font-extrabold">GUDBI</span>
           <span className="rounded-xs bg-orange px-1.5 py-0.5 text-[11px] font-bold tracking-widest text-navy">
             PLATFORM ADMIN
           </span>

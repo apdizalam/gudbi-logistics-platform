@@ -1,7 +1,7 @@
 // Server only: the company's deliveries (FR-CMP-03) and assignment (FR-CMP-05), on the backend's
 // /company/deliveries endpoints (doc 12). A 404 from the list means the server does not offer
 // deliveries (an older backend), and the pages say so.
-import type { DeliveryStatus } from '@gaarsi/ui';
+import type { DeliveryStatus } from '@gudbi/ui';
 import { backend } from './backend';
 
 export type SizeCategory = 'SMALL' | 'MEDIUM' | 'LARGE';

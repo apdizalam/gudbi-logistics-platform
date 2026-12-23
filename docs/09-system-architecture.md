@@ -1,6 +1,10 @@
 # 09 · System Architecture
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+(1) The Company and Super Admin dashboards become one Next.js application with shared auth and design system; sections by path now (/login, /register, /company, /admin, /download), hostname routing later if a domain is approved. The backend remains the only authority for roles and company isolation. (2) New backend services: geocoding proxy and routing provider interface; delivery verification (PIN, confirmation, proof storage); messaging over Socket.IO rooms per delivery; reports computed in PostgreSQL with PDF/Excel export; AI provider interface (Gemini free / Ollama) used only by the two AI features. (3) Delivery creation is a company-side operation only. (4) Demo deployment: Vercel (web), Render (API + WSS), Supabase (DB); see [15 Deployment Plan](15-deployment-plan.md).
 
 ## High-level architecture
 
@@ -137,7 +141,7 @@ Delivery events → notification rules (who should be told) → in-app notificat
 ## Integration layer
 
 - **Inbound:** `X-API-Key` header; the key maps to exactly one company; keys are stored as SHA-256 hashes with a visible prefix for identification.
-- **Outbound webhooks:** JSON payload, `X-Gaarsi-Signature` HMAC-SHA256 with a per-company secret, timestamp to prevent replay, retries with exponential backoff (1 min, 5 min, 30 min), delivery log visible in the dashboard.
+- **Outbound webhooks:** JSON payload, `X-Gudbi-Signature` HMAC-SHA256 with a per-company secret, timestamp to prevent replay, retries with exponential backoff (1 min, 5 min, 30 min), delivery log visible in the dashboard.
 - **Mock partner:** a small service in `tools/mock-partner` that creates orders via the API and verifies webhook signatures, used in tests and the demo.
 
 ## Audit and logging

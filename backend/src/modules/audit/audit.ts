@@ -1,5 +1,5 @@
 // SEC-09: the one way the backend writes to the append-only audit log. The database enforces the
-// "append-only" part: triggers block UPDATE, DELETE and TRUNCATE, and the app role (gaarsi_app)
+// "append-only" part: triggers block UPDATE, DELETE and TRUNCATE, and the app role (gudbi_app)
 // is granted only SELECT and INSERT on audit_logs.
 import type pg from 'pg';
 

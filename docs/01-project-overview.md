@@ -1,21 +1,25 @@
 # 01 · Project Overview
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
 
-> 🚚 **GAARSI — Smart Logistics & Delivery Platform.** Smart Deliveries. Real-Time Tracking.
+## Update 2026-12-20
+
+**Official business model.** GUDBI is a multi-tenant delivery management and real-time tracking platform for businesses, not a marketplace. A business receives an order outside GUDBI; a Company Admin or authorized Staff creates the delivery; the company assigns a driver; the driver accepts and collects; the recipient is notified, tracks live, and confirms receipt with a delivery PIN; the company receives the confirmation. Customers do not create deliveries. Web: one Next.js app for landing, login, registration, Company and Super Admin areas and the mobile download page. AI: exactly two features (Smart Address Assistant, AI Delivery Creation Agent). Hosting target: zero monthly cost. Where this page says otherwise, this update wins; see [06 MVP Scope](06-mvp-scope.md), [17 Security Requirements](17-security-requirements.md) and [18 Cost Planning](18-cost-planning.md).
+
+> 🚚 **GUDBI — Smart Logistics & Delivery Platform.** Smart Deliveries. Real-Time Tracking.
 
 ## Identity
 
-| Item                 | Value                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------- |
-| Project name         | GAARSI                                                                                                  |
-| Product name         | GAARSI — Smart Logistics & Delivery Platform                                                            |
-| Tagline              | Smart Deliveries. Real-Time Tracking.                                                                   |
-| Marketing headline   | Your Delivery, Always in Motion.                                                                        |
-| Initial geography    | Borama, Somaliland                                                                                      |
-| Project type         | Software engineering portfolio project                                                                  |
-| Repository (planned) | [github.com/apdizalam/gaarsi-logistics-platform](http://github.com/apdizalam/gaarsi-logistics-platform) |
-| Started              | 2026-12-14                                                                                              |
+| Item                 | Value                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------- |
+| Project name         | GUDBI                                                                                                 |
+| Product name         | GUDBI — Smart Logistics & Delivery Platform                                                           |
+| Tagline              | Smart Deliveries. Real-Time Tracking.                                                                 |
+| Marketing headline   | Your Delivery, Always in Motion.                                                                      |
+| Initial geography    | Borama, Somaliland                                                                                    |
+| Project type         | Software engineering portfolio project                                                                |
+| Repository (planned) | [github.com/apdizalam/gudbi-logistics-platform](http://github.com/apdizalam/gudbi-logistics-platform) |
+| Started              | 2026-12-14                                                                                            |
 
 ## Category
 
@@ -27,10 +31,10 @@
 
 ## Purpose
 
-Build a modern logistics platform where customers request deliveries, drivers manage their assignments, and logistics companies run their operations digitally. GAARSI serves two kinds of company:
+Build a modern logistics platform where customers request deliveries, drivers manage their assignments, and logistics companies run their operations digitally. GUDBI serves two kinds of company:
 
-1. **Companies with their own systems** that want to connect to GAARSI through an integration layer (API keys and webhooks) without replacing what they use.
-2. **Companies without software** that use GAARSI's built-in Company Management Dashboard as their operations system.
+1. **Companies with their own systems** that want to connect to GUDBI through an integration layer (API keys and webhooks) without replacing what they use.
+2. **Companies without software** that use GUDBI's built-in Company Management Dashboard as their operations system.
 
 ## Platform components
 

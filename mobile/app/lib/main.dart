@@ -7,5 +7,5 @@ import 'app.dart';
 void main() {
   // Keeps only the Lucide glyphs the app uses in release builds.
   LucideIcons.forceCompileTimeTreeShaking();
-  runApp(const ProviderScope(child: GaarsiApp()));
+  runApp(const ProviderScope(child: GudbiApp()));
 }

@@ -1,12 +1,16 @@
 # 04 · Proposed Solution
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Companies create and assign deliveries in one web dashboard; drivers deliver with live GPS and road-based ETA; recipients track, chat or call, and confirm with a PIN; companies get confirmation, proof of delivery and reports. Two AI helpers reduce typing and address confusion (Smart Address Assistant, AI Delivery Creation Agent), always with human confirmation and a manual fallback. The customer app no longer requests deliveries.
 
 ## Summary
 
-GAARSI is one connected platform with four role-specific experiences on a shared, secure, multi-tenant backend.
+GUDBI is one connected platform with four role-specific experiences on a shared, secure, multi-tenant backend.
 
-| Problem                     | GAARSI response                                                                              |
+| Problem                     | GUDBI response                                                                               |
 | --------------------------- | -------------------------------------------------------------------------------------------- |
 | Limited delivery visibility | Delivery record with a defined status lifecycle, visible to the customer, driver and company |
 | No real-time tracking       | Driver GPS shared over Socket.IO during active deliveries, shown on a live map               |
@@ -35,8 +39,8 @@ GAARSI is one connected platform with four role-specific experiences on a shared
 |                               | Built-in model              | Integrated model                                                                                    |
 | ----------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------- |
 | Who                           | Companies without software  | Companies with their own system                                                                     |
-| Orders enter via              | Customer app and dashboard  | Their system calls the GAARSI API                                                                   |
-| Operations run in             | GAARSI Company Dashboard    | Their own system, dashboard optional                                                                |
+| Orders enter via              | Customer app and dashboard  | Their system calls the GUDBI API                                                                    |
+| Operations run in             | GUDBI Company Dashboard     | Their own system, dashboard optional                                                                |
 | Status updates reach them via | Dashboard and notifications | Signed webhooks                                                                                     |
 | MVP status                    | Full                        | API keys and webhooks with a mock partner only; no real external integrations without authorization |
 

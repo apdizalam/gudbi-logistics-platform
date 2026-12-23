@@ -106,7 +106,7 @@ test('an admin edits a driver’s name, vehicle and plate', async ({ page }) => 
   await openDrivers(page);
   await row(page, 'Sahra Warsame').getByRole('link', { name: 'Edit Sahra Warsame' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Sahra Warsame' })).toBeVisible();
-  await expect(page).toHaveTitle('Driver · GAARSI Company Dashboard');
+  await expect(page).toHaveTitle('Driver · GUDBI Company Dashboard');
   const form = page.getByRole('form', { name: 'Driver details' });
 
   await form.getByLabel('Full name').fill('');

@@ -1,6 +1,22 @@
 # 10 · User Flows
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Official delivery flow (replaces the customer "request a delivery" flow):
+
+1. Business receives an order outside GUDBI.
+2. Company Admin or Staff creates the delivery in the Company Dashboard (manually, or with "Create with AI" and staff confirmation).
+3. Company assigns (or reassigns) a driver.
+4. Driver accepts (or declines), navigates to pickup and confirms pickup.
+5. Recipient is notified and sees the delivery under Incoming (or tracks by code).
+6. Recipient and company watch the live map with ETA and remaining distance; they can message or call.
+7. At the door the driver enters the recipient's PIN and captures proof of delivery.
+8. Recipient confirms receipt in the app.
+9. Company sees confirmation and proof; the delivery appears in reports.
+
+Customer onboarding describes receiving, tracking and confirming deliveries only.
 
 ## Customer
 

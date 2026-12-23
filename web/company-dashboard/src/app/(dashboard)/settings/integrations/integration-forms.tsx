@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Modal, TextField } from '@gaarsi/ui';
+import { Button, Card, Modal, TextField } from '@gudbi/ui';
 import { Copy, KeyRound, Link2Off, Plus, Save, ShieldAlert, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import type { ApiKey, Webhook } from '../../../../lib/integrations';
@@ -22,7 +22,7 @@ function OneTime({ label, value, testId }: { label: string; value: string; testI
     <div className="flex flex-col gap-2 rounded-md border border-border bg-navy-surface p-4">
       <p ref={heading} tabIndex={-1} className="flex items-center gap-2 font-semibold outline-none">
         <ShieldAlert aria-hidden size={18} strokeWidth={2} />
-        Copy the {label} now. GAARSI will not show it again.
+        Copy the {label} now. GUDBI will not show it again.
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <code data-testid={testId} className="font-mono text-sm break-all text-navy">
@@ -194,8 +194,7 @@ export function WebhookForm({ webhook }: { webhook: Webhook }) {
     return (
       <Card title="Webhook">
         <p className="text-muted-foreground">
-          Webhooks are not switched on for this GAARSI server yet. Ask the GAARSI team to set them
-          up.
+          Webhooks are not switched on for this GUDBI server yet. Ask the GUDBI team to set them up.
         </p>
       </Card>
     );
@@ -204,8 +203,8 @@ export function WebhookForm({ webhook }: { webhook: Webhook }) {
     <Card title="Webhook">
       <div className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">
-          GAARSI sends every delivery change to this address, signed with a secret so your system
-          can check it came from GAARSI. Failed sends are retried for about 8 hours.
+          GUDBI sends every delivery change to this address, signed with a secret so your system can
+          check it came from GUDBI. Failed sends are retried for about 8 hours.
         </p>
         {message && (
           <p role="alert" className="rounded-md bg-error-surface px-4 py-3 text-error-text">
@@ -265,7 +264,7 @@ export function WebhookForm({ webhook }: { webhook: Webhook }) {
         open={removing}
         onClose={() => !pending && setRemoving(false)}
         title="Remove the webhook?"
-        description="GAARSI stops sending delivery changes, and waiting sends are dropped."
+        description="GUDBI stops sending delivery changes, and waiting sends are dropped."
         footer={
           <>
             <Button

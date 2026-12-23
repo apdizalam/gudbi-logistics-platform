@@ -9,7 +9,7 @@ import { z } from 'zod';
 const lng = z.number().min(-180).max(180);
 const lat = z.number().min(-90).max(90);
 
-/** Where GAARSI operates: a rectangle, south-west to north-east corner. */
+/** Where GUDBI operates: a rectangle, south-west to north-east corner. */
 export const serviceAreaSchema = z
   .strictObject({ south: lat, west: lng, north: lat, east: lng })
   .refine((a) => a.south < a.north && a.west < a.east, {

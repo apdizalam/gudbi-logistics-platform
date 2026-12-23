@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/features/health/data/health_repository.dart';
+import 'package:gudbi/features/health/data/health_repository.dart';
 
 /// Dio that answers every request with [body] instead of using the network.
 Dio _fakeDio(Object? body) {

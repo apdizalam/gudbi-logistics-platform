@@ -1,6 +1,6 @@
 # mobile/app
 
-The **single GAARSI Flutter application** (package `gaarsi`, Android and iOS).
+The **single GUDBI Flutter application** (package `gudbi`, Android and iOS).
 
 - One app serves both **Customer** and **Driver**; the role comes from the authenticated user and selects the navigation shell (added with authentication).
 - Stack: Riverpod (state), GoRouter (navigation), Dio (HTTP). flutter_map and Geolocator arrive with the tracking tasks.
@@ -17,7 +17,7 @@ lib/
     config/env.dart         API_BASE_URL (--dart-define)
     network/api_client.dart Shared Dio client
     router/app_router.dart  GoRouter routes
-    theme/                  GaarsiColors + Material 3 theme
+    theme/                  GudbiColors + Material 3 theme
   features/<feature>/       Feature-first: data/, presentation/
 test/                       Widget and unit tests
 ```

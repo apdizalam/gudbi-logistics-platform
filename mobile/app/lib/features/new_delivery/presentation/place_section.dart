@@ -126,8 +126,8 @@ class _PlaceSectionState extends ConsumerState<PlaceSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.title, style: GaarsiTypography.h4),
-        const SizedBox(height: GaarsiSpacing.sm),
+        Text(widget.title, style: GudbiTypography.h4),
+        const SizedBox(height: GudbiSpacing.sm),
         if (value.point case final point?)
           _ChosenPin(
             key: Key('$id-pin'),
@@ -137,38 +137,38 @@ class _PlaceSectionState extends ConsumerState<PlaceSection> {
             removeKey: Key('$id-clear-pin'),
           ),
         Wrap(
-          spacing: GaarsiSpacing.sm,
-          runSpacing: GaarsiSpacing.sm,
+          spacing: GudbiSpacing.sm,
+          runSpacing: GudbiSpacing.sm,
           children: [
-            GaarsiButton(
+            GudbiButton(
               key: Key('$id-map'),
               label: l10n.pickOnMap,
               icon: LucideIcons.map,
-              variant: GaarsiButtonVariant.secondary,
+              variant: GudbiButtonVariant.secondary,
               expand: false,
               onPressed: _pickOnMap,
             ),
-            GaarsiButton(
+            GudbiButton(
               key: Key('$id-saved'),
               label: l10n.savedPlaces,
               icon: LucideIcons.bookmark,
-              variant: GaarsiButtonVariant.secondary,
+              variant: GudbiButtonVariant.secondary,
               expand: false,
               onPressed: _chooseSaved,
             ),
             if (value.hasPin && value.savedPlace == null)
-              GaarsiButton(
+              GudbiButton(
                 key: Key('$id-save-place'),
                 label: l10n.saveThisPlace,
                 icon: LucideIcons.bookmarkPlus,
-                variant: GaarsiButtonVariant.tertiary,
+                variant: GudbiButtonVariant.tertiary,
                 expand: false,
                 onPressed: _savePlace,
               ),
           ],
         ),
-        const SizedBox(height: GaarsiSpacing.md),
-        GaarsiTextField(
+        const SizedBox(height: GudbiSpacing.md),
+        GudbiTextField(
           key: Key('$id-landmark'),
           label: l10n.landmarkLabel,
           hintText: l10n.landmarkHint,
@@ -201,32 +201,32 @@ class _ChosenPin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: GaarsiSpacing.sm),
+    padding: const EdgeInsets.only(bottom: GudbiSpacing.sm),
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: GaarsiColors.navySurface,
-        borderRadius: BorderRadius.circular(GaarsiRadius.md),
+        color: GudbiColors.navySurface,
+        borderRadius: BorderRadius.circular(GudbiRadius.md),
       ),
       child: Padding(
-        padding: const EdgeInsets.only(left: GaarsiSpacing.md),
+        padding: const EdgeInsets.only(left: GudbiSpacing.md),
         child: Row(
           children: [
-            const Icon(LucideIcons.mapPin, color: GaarsiColors.navy),
-            const SizedBox(width: GaarsiSpacing.sm),
+            const Icon(LucideIcons.mapPin, color: GudbiColors.navy),
+            const SizedBox(width: GudbiSpacing.sm),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     label,
-                    style: GaarsiTypography.bodyMedium.copyWith(
+                    style: GudbiTypography.bodyMedium.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   Text(
                     formatPoint(point),
-                    style: GaarsiTypography.caption.copyWith(
-                      color: GaarsiColors.slate600,
+                    style: GudbiTypography.caption.copyWith(
+                      color: GudbiColors.slate600,
                     ),
                   ),
                 ],
@@ -256,20 +256,20 @@ class SavedPlacesSheet extends ConsumerWidget {
     final Widget body = switch (places) {
       AsyncValue(isLoading: true, hasValue: false) => const Padding(
         key: Key('saved-places-loading'),
-        padding: EdgeInsets.all(GaarsiSpacing.xxl),
+        padding: EdgeInsets.all(GudbiSpacing.xxl),
         child: Center(child: CircularProgressIndicator()),
       ),
       AsyncError(:final error) => ListMessage(
         key: const Key('saved-places-error'),
         icon: LucideIcons.cloudOff,
-        iconColor: GaarsiColors.errorText,
+        iconColor: GudbiColors.errorText,
         title: l10n.savedPlacesFailed,
         body: messageFor(l10n, error),
-        action: GaarsiButton(
+        action: GudbiButton(
           key: const Key('saved-places-retry'),
           label: l10n.tryAgain,
           icon: LucideIcons.refreshCw,
-          variant: GaarsiButtonVariant.secondary,
+          variant: GudbiButtonVariant.secondary,
           expand: false,
           onPressed: () => ref.invalidate(savedPlacesProvider),
         ),
@@ -299,13 +299,13 @@ class SavedPlacesSheet extends ConsumerWidget {
     };
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: GaarsiSpacing.lg),
+        padding: const EdgeInsets.only(bottom: GudbiSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: GaarsiSpacing.lg),
-              child: Text(l10n.savedPlaces, style: GaarsiTypography.h4),
+              padding: const EdgeInsets.symmetric(horizontal: GudbiSpacing.lg),
+              child: Text(l10n.savedPlaces, style: GudbiTypography.h4),
             ),
             body,
           ],
@@ -346,7 +346,7 @@ class _PlaceLabelDialogState extends State<PlaceLabelDialog> {
       title: Text(l10n.saveThisPlace),
       content: Form(
         key: _form,
-        child: GaarsiTextField(
+        child: GudbiTextField(
           key: const Key('place-label'),
           label: l10n.placeLabel,
           hintText: l10n.placeLabelHint,

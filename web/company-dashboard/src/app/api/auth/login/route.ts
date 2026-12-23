@@ -1,4 +1,4 @@
-import { companyPolicy } from '@gaarsi/web-auth';
-import { createLoginRoute } from '@gaarsi/web-auth/next';
+import { companyPolicy } from '@gudbi/web-auth';
+import { createLoginRoute } from '@gudbi/web-auth/next';
 
 export const POST = createLoginRoute(companyPolicy);

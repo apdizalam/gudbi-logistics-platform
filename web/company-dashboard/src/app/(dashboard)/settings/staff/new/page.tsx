@@ -1,4 +1,4 @@
-import { Card, EmptyState } from '@gaarsi/ui';
+import { Card, EmptyState } from '@gudbi/ui';
 import { Lock } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';

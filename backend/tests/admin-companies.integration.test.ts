@@ -1,5 +1,5 @@
 // Super Admin company approval and suspension (task 57: FR-ADM-02 to 04) through the real HTTP
-// endpoints against gaarsi_test.
+// endpoints against gudbi_test.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Express } from 'express';
@@ -33,7 +33,7 @@ const PASSWORD = 'company admin passphrase';
 
 describe.skipIf(!url)('Super Admin company approval and suspension (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
   let superAdmin: string;
 

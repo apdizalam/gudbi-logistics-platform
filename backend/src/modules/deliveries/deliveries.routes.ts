@@ -298,7 +298,7 @@ export function createCompanyReportsRouter(auth: AuthService, reports: ReportsSe
         .type('text/csv; charset=utf-8')
         .set(
           'Content-Disposition',
-          `attachment; filename="gaarsi-deliveries-${range.from}-to-${range.to}.csv"`,
+          `attachment; filename="gudbi-deliveries-${range.from}-to-${range.to}.csv"`,
         )
         .set('Cache-Control', 'no-store')
         .send(csv);

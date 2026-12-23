@@ -10,7 +10,7 @@ class AppLocalizationsSo extends AppLocalizations {
   AppLocalizationsSo([String locale = 'so']) : super(locale);
 
   @override
-  String get appTitle => 'GAARSI';
+  String get appTitle => 'GUDBI';
 
   @override
   String get tagline => 'Gaarsiin Casri ah. La-socod Toos ah.';
@@ -117,11 +117,11 @@ class AppLocalizationsSo extends AppLocalizations {
   String get logOut => 'Ka bax';
 
   @override
-  String get notSupportedTitle => 'Isticmaal bogga GAARSI ee webka';
+  String get notSupportedTitle => 'Isticmaal bogga GUDBI ee webka';
 
   @override
   String get notSupportedBody =>
-      'App-kan waxaa loogu talagalay macaamiisha iyo darawalada. Akoonnada shirkadaha iyo maamulka waxay ka galaan bogga GAARSI ee webka.';
+      'App-kan waxaa loogu talagalay macaamiisha iyo darawalada. Akoonnada shirkadaha iyo maamulka waxay ka galaan bogga GUDBI ee webka.';
 
   @override
   String get required => 'Waa loo baahan yahay';
@@ -145,7 +145,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get errorNetwork =>
-      'GAARSI lama gaari karo. Hubi internet-kaaga oo mar kale isku day.';
+      'GUDBI lama gaari karo. Hubi internet-kaaga oo mar kale isku day.';
 
   @override
   String get errorInvalidCredentials =>
@@ -221,7 +221,7 @@ class AppLocalizationsSo extends AppLocalizations {
   String get statusCancelled => 'La joojiyay';
 
   @override
-  String get driverAppBar => 'GAARSI Darawal';
+  String get driverAppBar => 'GUDBI Darawal';
 
   @override
   String greeting(String name) {
@@ -384,10 +384,6 @@ class AppLocalizationsSo extends AppLocalizations {
       'Tusaale: suuqa dhexe gadaashiisa, albaabka buluugga ah';
 
   @override
-  String get placeRequired =>
-      'Khariidadda ka dooro meel, dooro meel la keydiyay ama sharax meesha.';
-
-  @override
   String get landmarkTooShort => 'Meesha ku sharax dhawr eray oo kale.';
 
   @override
@@ -497,10 +493,6 @@ class AppLocalizationsSo extends AppLocalizations {
   String get reviewNotes => 'Qoraal';
 
   @override
-  String get reviewNextUpdate =>
-      'Lacagta shirkadda iyo dirista codsigaagu waxay imanayaan cusboonaysiinta xigta.';
-
-  @override
   String get editRequest => 'Dib ugu noqo si aad wax uga beddesho';
 
   @override
@@ -563,7 +555,8 @@ class AppLocalizationsSo extends AppLocalizations {
   String get searchLabel => 'Raadi';
 
   @override
-  String get historySearchHint => 'Koodka raadraaca, meesha ama qaataha';
+  String get historySearchHint =>
+      'Koodka raadraaca, meesha ama qofka loo dirayo';
 
   @override
   String get filterAll => 'Dhammaan';
@@ -622,7 +615,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get deliveredBody =>
-      'Waa la gaarsiiyay. Waad ku mahadsan tahay isticmaalka GAARSI.';
+      'Waa la gaarsiiyay. Waad ku mahadsan tahay isticmaalka GUDBI.';
 
   @override
   String get driverTitle => 'Darawalka';
@@ -701,7 +694,7 @@ class AppLocalizationsSo extends AppLocalizations {
   String get markInTransit => 'Bilow safarka';
 
   @override
-  String get markDelivered => 'Waa la gaarsiiyay';
+  String get markDelivered => 'Calaamadee in la gaarsiiyay';
 
   @override
   String get markFailed => 'Lama gaarsiin karin';
@@ -746,7 +739,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get errorOutsideArea =>
-      'Mid ka mid ah goobaha wuu ka baxsan yahay aagga GAARSI ka shaqeyso.';
+      'Mid ka mid ah goobaha wuu ka baxsan yahay aagga GUDBI ka shaqeyso.';
 
   @override
   String get errorCompanyUnavailable =>
@@ -775,12 +768,6 @@ class AppLocalizationsSo extends AppLocalizations {
       'Calaamad ku dhig khariidadda ama dooro goob la keydiyay, si lacagta loo xisaabiyo.';
 
   @override
-  String get trackingCodeLabel => 'Koodka raadraaca';
-
-  @override
-  String get callLabel => 'Telefoon';
-
-  @override
   String get liveUpdating => 'Si toos ah ayuu isu cusboonaysiiyaa';
 
   @override
@@ -795,11 +782,12 @@ class AppLocalizationsSo extends AppLocalizations {
   }
 
   @override
-  String get waitingForDriverPosition => 'Waxaa la sugayaa goobta darawalka';
+  String get waitingForDriverPosition =>
+      'Waxaa la sugayaa goobta ugu horraysa ee darawalka';
 
   @override
   String get liveConnectionLost =>
-      'Xiriirka tooska ah wuu go\'ay. Waxaa la hubinayaa 10-kii ilbiriqsi kasta.';
+      'Xiriirka tooska ah wuu go’ay. 10-kii ilbiriqsi kasta ayaa la hubinayaa wax cusub.';
 
   @override
   String get driverOnMap => 'Darawalka';
@@ -823,14 +811,14 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get sharingPermissionBody =>
-      'GAARSI waxay isticmaashaa goobtaada oo keliya marka aad khadka joogto oo aad haysato gaarsiin la aqbalay, si macmiilka iyo shirkaddaadu ula socdaan. Wadaagistu way joogsataa marka gaarsiintu dhammaato ama aad ka baxdo khadka.';
+      'GUDBI waxay isticmaashaa goobtaada oo keliya marka aad khadka joogto oo aad haysato gaarsiin la aqbalay, si macmiilka iyo shirkaddaadu ula socdaan. Wadaagistu way joogsataa marka gaarsiintu dhammaato ama aad ka baxdo khadka.';
 
   @override
   String get allowLocation => 'Oggolow goobta';
 
   @override
   String get sharingBlockedBody =>
-      'Goobta waa u xiran tahay GAARSI. Ka shid Dejinta si aad u wadaagto safarkaaga.';
+      'Goobta waa u xiran tahay GUDBI. Ka shid Dejinta si aad u wadaagto safarkaaga.';
 
   @override
   String get openSettings => 'Fur dejinta';
@@ -841,4 +829,234 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get turnOnLocation => 'Shid goobta';
+
+  @override
+  String get aboutGudbi => 'Ku saabsan GUDBI';
+
+  @override
+  String get aboutBody =>
+      'GUDBI waa nidaam gaarsiin iyo saadka: macaamiishu waxay gaarsiin ka codsadaan shirkadaha gaarsiinta ee diiwaangashan, darawalada shirkadahaas ayaana fuliya.';
+
+  @override
+  String get onboardingSkip => 'Ka gudub';
+
+  @override
+  String get onboardingSendTitle => 'Codso gaarsiin';
+
+  @override
+  String get onboardingSendBody =>
+      'Dooro shirkad gaarsiin, khariidadda ku calaamadee meesha laga qaadayo iyo meesha loo geynayo, kadibna dir codsigaaga.';
+
+  @override
+  String get onboardingTrackTitle => 'Khariidadda kala soco';
+
+  @override
+  String get onboardingTrackBody =>
+      'Marka darawal aqbalo, arag meesha uu joogo mar kasta oo goobtiisa la wadaago, iyo masaafada waddada ee ka hadhay iyo waqtiga la filayo inuu yimaado.';
+
+  @override
+  String get onboardingArrivalTitle => 'Ogow marka la gaarsiiyo';
+
+  @override
+  String get onboardingArrivalBody =>
+      'Marka darawalku app-ka ku xaqiijiyo inuu xirmada dhiibay, gaarsiintaadu isla markiiba waxay noqonaysaa “La gaarsiiyay”.';
+
+  @override
+  String get welcomeHaveAccount => 'Akoon ma leedahay?';
+
+  @override
+  String pageOf(int current, int total) {
+    return 'Bogga $current ee $total';
+  }
+
+  @override
+  String get greetingNoName => 'Soo dhawoow';
+
+  @override
+  String get sendParcel => 'Dir xirmo';
+
+  @override
+  String get viewAll => 'Dhammaan eeg';
+
+  @override
+  String get trackParcel => 'La soco xirmada';
+
+  @override
+  String get viewDetails => 'Eeg faahfaahinta';
+
+  @override
+  String get nextAssigned =>
+      'Darawal ayaa loo qoondeeyay. Waxaa la sugayaa inuu aqbalo.';
+
+  @override
+  String get nextAccepted =>
+      'Darawalku wuu aqbalay, wuxuuna u socdaa meesha laga qaadayo.';
+
+  @override
+  String get nextPickedUp => 'Darawalku wuu qaatay xirmadaada.';
+
+  @override
+  String get nextInTransit => 'Xirmadaadu waxay u socotaa qofka loo dirayo.';
+
+  @override
+  String get legToPickup => 'Darawalku wuxuu u socdaa meesha laga qaadayo';
+
+  @override
+  String get legToRecipient => 'Xirmadu waxay u socotaa qofka loo dirayo';
+
+  @override
+  String get etaUnderMinute => 'Wax ka yar hal daqiiqo';
+
+  @override
+  String etaMinutes(int minutes) {
+    return '$minutes daqiiqo';
+  }
+
+  @override
+  String etaHoursMinutes(int hours, int minutes) {
+    return '$hours saac iyo $minutes daqiiqo';
+  }
+
+  @override
+  String remainingKm(String km) {
+    return '$km km oo waddo ah ayaa ka hadhay';
+  }
+
+  @override
+  String remainingM(int metres) {
+    return '$metres m oo waddo ah ayaa ka hadhay';
+  }
+
+  @override
+  String arrivesAround(String time) {
+    return 'Waqtiga la filayo inuu yimaado $time';
+  }
+
+  @override
+  String get estimateNote =>
+      'Waxaa lagu qiyaasay masaafada waddada iyo xawaaraha caadiga ah. Socodka gaadiidka iyo joogsiyadu way beddeli karaan.';
+
+  @override
+  String legProgress(int percent) {
+    return '$percent% jidkan waa la maray';
+  }
+
+  @override
+  String get updatedJustNow => 'Goobta darawalka hadda ayaa la cusboonaysiiyay';
+
+  @override
+  String updatedSecondsAgo(int seconds) {
+    return 'Goobta darawalka waxaa la cusboonaysiiyay $seconds ilbiriqsi kahor';
+  }
+
+  @override
+  String updatedMinutesAgo(int minutes) {
+    return 'Goobta darawalka waxaa la cusboonaysiiyay $minutes daqiiqo kahor';
+  }
+
+  @override
+  String get staleTitle => 'Wax cusub lagama helin darawalka muddo';
+
+  @override
+  String staleBody(String time) {
+    return 'Goobtii ugu dambaysay waxay ahayd $time. Qiyaastu way soo laabanaysaa marka goob cusub timaado.';
+  }
+
+  @override
+  String get routingUnavailable =>
+      'Qiyaasta waqtiga imaatinka hadda lama heli karo. Goobta darawalka weli waa la muujinayaa.';
+
+  @override
+  String get noRoadRoute =>
+      'Waddo laga maro goobta darawalka lama helin, sidaas darteed qiyaas ma jirto.';
+
+  @override
+  String get rerouted =>
+      'Darawalku waddo kale ayuu qaaday. Waddada waa la cusboonaysiiyay.';
+
+  @override
+  String get estimateRefreshFailed =>
+      'Qiyaasta lama cusboonaysiin karin. Tii ugu dambaysay ayaa muuqata.';
+
+  @override
+  String get cameraFollow => 'La soco darawalka';
+
+  @override
+  String get cameraOverview => 'Muuji waddada oo dhan';
+
+  @override
+  String get parcelDelivered => 'Xirmada waa la gaarsiiyay';
+
+  @override
+  String deliveredTo(String place) {
+    return 'Waxaa la gaarsiiyay $place';
+  }
+
+  @override
+  String get vehicleMotorcycle => 'Mooto';
+
+  @override
+  String get vehicleBicycle => 'Baaskiil';
+
+  @override
+  String get vehicleCar => 'Baabuur';
+
+  @override
+  String get vehicleVan => 'Gaadhi faan';
+
+  @override
+  String get vehicleTruck => 'Gaadhi xamuul';
+
+  @override
+  String get vehicleOther => 'Gaadhi';
+
+  @override
+  String get mapLoading => 'Khariidadda ayaa soo degaysa…';
+
+  @override
+  String get mapTilesFailed =>
+      'Khariidadda lama soo dejin karin. Hubi xidhiidhka internetka.';
+
+  @override
+  String get mapTilesPartial => 'Qayb khariidadda ka mid ah ma soo degin';
+
+  @override
+  String get mapZoomIn => 'Soo dhawee';
+
+  @override
+  String get mapZoomOut => 'Ka fogee';
+
+  @override
+  String get mapFullScreen => 'Khariidad shaashad buuxda ah';
+
+  @override
+  String get mapCloseFullScreen => 'Xidh khariidadda shaashadda buuxda';
+
+  @override
+  String get cameraFollowMe => 'La soco meesha aan joogo';
+
+  @override
+  String get callAction => 'Wac';
+
+  @override
+  String get messageAction => 'Fariin';
+
+  @override
+  String get contactFailed => 'Taleefankani ma furi karo wicitaan ama fariin.';
+
+  @override
+  String get sheetHandle => 'Kor u jiid si aad u aragto faahfaahinta';
+
+  @override
+  String get stepReassigned => 'Mar kale ayaa darawal loo xilsaaray';
+
+  @override
+  String get stepNotReached => 'Lama gaadhin';
+
+  @override
+  String get noTurnGuidance =>
+      'Raac waddada la calaamadeeyay. Tilmaamaha leexashada weli lama hayo.';
+
+  @override
+  String get timelineAllEvents => 'Taariikhda oo dhan';
 }

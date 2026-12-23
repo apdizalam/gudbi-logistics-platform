@@ -60,23 +60,23 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              GaarsiTextField(
+              GudbiTextField(
                 key: const Key('change-current'),
                 controller: _current,
                 password: true,
                 label: l10n.currentTempLabel,
                 validator: requireText(l10n),
               ),
-              const SizedBox(height: GaarsiSpacing.lg),
-              GaarsiTextField(
+              const SizedBox(height: GudbiSpacing.lg),
+              GudbiTextField(
                 key: const Key('change-new'),
                 controller: _next,
                 password: true,
                 label: l10n.newPasswordLabel,
                 validator: requirePassword(l10n),
               ),
-              const SizedBox(height: GaarsiSpacing.lg),
-              GaarsiTextField(
+              const SizedBox(height: GudbiSpacing.lg),
+              GudbiTextField(
                 key: const Key('change-confirm'),
                 controller: _confirm,
                 password: true,
@@ -84,9 +84,9 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                 validator: (v) =>
                     v == _next.text ? null : l10n.passwordsDontMatch,
               ),
-              const SizedBox(height: GaarsiSpacing.xl),
+              const SizedBox(height: GudbiSpacing.xl),
               FormErrorText(_error),
-              GaarsiButton(
+              GudbiButton(
                 key: const Key('change-submit'),
                 label: l10n.changeSubmit,
                 loading: _busy,

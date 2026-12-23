@@ -1,7 +1,7 @@
 'use client';
 
 import 'leaflet/dist/leaflet.css';
-import { Card, StatusPill, cn, focusRing, type DeliveryStatus } from '@gaarsi/ui';
+import { Card, StatusPill, cn, focusRing, type DeliveryStatus } from '@gudbi/ui';
 import type { LayerGroup, Map as LeafletMap } from 'leaflet';
 import { Bike, FlaskConical, MapPin, Radio, WifiOff } from 'lucide-react';
 import Link from 'next/link';
@@ -10,7 +10,7 @@ import type { LiveDriver, LiveSnapshot } from '../../../lib/live';
 
 /** Map tiles (doc 08, OSM tile policy): configurable, so another provider can be swapped in. */
 const TILE_URL =
-  process.env.NEXT_PUBLIC_GAARSI_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  process.env.NEXT_PUBLIC_GUDBI_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 /** Borama, the demo city, when there is nothing to frame yet. */
 const START = { lat: 9.9356, lng: 43.1834 };
 /** How often the map refreshes (the token stays on the server, so this polls; NFR-04). */
@@ -109,7 +109,7 @@ export function LiveMap({ initial }: { initial: LiveSnapshot }) {
             [d.dropoff.lat, d.dropoff.lng],
           ],
           {
-            className: tracked ? 'gaarsi-route gaarsi-route-active' : 'gaarsi-route',
+            className: tracked ? 'gudbi-route gudbi-route-active' : 'gudbi-route',
             weight: tracked ? 3 : 2,
             dashArray: '8 6',
           },
@@ -118,14 +118,14 @@ export function LiveMap({ initial }: { initial: LiveSnapshot }) {
         L.circleMarker([d.pickup.lat, d.pickup.lng], {
           radius: 6,
           weight: 2,
-          className: 'gaarsi-pin gaarsi-pin-pickup',
+          className: 'gudbi-pin gudbi-pin-pickup',
         })
           .bindTooltip(`Pickup ${label}`)
           .addTo(group);
         L.circleMarker([d.dropoff.lat, d.dropoff.lng], {
           radius: 6,
           weight: 2,
-          className: 'gaarsi-pin gaarsi-pin-dropoff',
+          className: 'gudbi-pin gudbi-pin-dropoff',
         })
           .bindTooltip(`Destination ${label}`)
           .addTo(group);
@@ -135,8 +135,8 @@ export function LiveMap({ initial }: { initial: LiveSnapshot }) {
         if (!driver.location) continue;
         L.marker([driver.location.lat, driver.location.lng], {
           icon: L.divIcon({
-            className: 'gaarsi-driver-icon',
-            html: `<span class="gaarsi-driver${driver.activeDeliveries ? ' gaarsi-driver-busy' : ''}" aria-hidden="true"></span>`,
+            className: 'gudbi-driver-icon',
+            html: `<span class="gudbi-driver${driver.activeDeliveries ? ' gudbi-driver-busy' : ''}" aria-hidden="true"></span>`,
             iconSize: [28, 28],
             iconAnchor: [14, 14],
           }),
@@ -203,19 +203,19 @@ export function LiveMap({ initial }: { initial: LiveSnapshot }) {
         />
         <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-border px-4 py-2 text-xs text-muted-foreground">
           <li className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="gaarsi-driver gaarsi-driver-busy gaarsi-legend" />
+            <span aria-hidden className="gudbi-driver gudbi-driver-busy gudbi-legend" />
             Driver on a delivery
           </li>
           <li className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="gaarsi-driver gaarsi-legend" />
+            <span aria-hidden className="gudbi-driver gudbi-legend" />
             Driver free
           </li>
           <li className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="gaarsi-legend-pin gaarsi-legend-pickup" />
+            <span aria-hidden className="gudbi-legend-pin gudbi-legend-pickup" />
             Pickup
           </li>
           <li className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="gaarsi-legend-pin gaarsi-legend-dropoff" />
+            <span aria-hidden className="gudbi-legend-pin gudbi-legend-dropoff" />
             Destination
           </li>
         </ul>

@@ -6,7 +6,7 @@ import 'tokens.dart';
 ///
 /// The font files are not bundled yet (brand/fonts is empty), so the device's system font is
 /// used until they are; sizes, weights and line heights already follow the brand scale.
-abstract final class GaarsiTypography {
+abstract final class GudbiTypography {
   static const display = 'Plus Jakarta Sans';
   static const body = 'Inter';
   static const code = 'JetBrains Mono';
@@ -23,7 +23,7 @@ abstract final class GaarsiTypography {
     height: lineHeight / size,
     fontWeight: weight,
     letterSpacing: letterSpacing,
-    color: GaarsiColors.slate900,
+    color: GudbiColors.slate900,
   );
 
   // Display 48/56 · H1 32/40 · H2 24/32 · H3 20/28 · H4 18/26
@@ -50,7 +50,7 @@ abstract final class GaarsiTypography {
   static final button = _style(body, 15, 20, FontWeight.w600);
   static final codeText = _style(code, 13, 20, FontWeight.w500);
 
-  /// The wordmark: "GAARSI" in Plus Jakarta Sans ExtraBold (no symbol until a logo is approved).
+  /// The wordmark: "GUDBI" in Plus Jakarta Sans ExtraBold (no symbol until a logo is approved).
   static final wordmark = _style(
     display,
     28,

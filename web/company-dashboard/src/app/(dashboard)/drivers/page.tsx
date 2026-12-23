@@ -1,4 +1,4 @@
-import { Card, DataTable, EmptyState, type Column } from '@gaarsi/ui';
+import { Card, DataTable, EmptyState, type Column } from '@gudbi/ui';
 import { CircleAlert, Plus, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -122,7 +122,7 @@ async function Drivers({ searchParams }: { searchParams: PageProps<'/drivers'>['
             title="No drivers yet"
             description={
               isAdmin
-                ? 'Add your first driver. They get a temporary password to sign in to the GAARSI app.'
+                ? 'Add your first driver. They get a temporary password to sign in to the GUDBI app.'
                 : 'A Company Admin adds drivers.'
             }
           />

@@ -1,4 +1,4 @@
-// Task 59 (SEC-05): Row-Level Security. Every query here runs as gaarsi_app WITHOUT the
+// Task 59 (SEC-05): Row-Level Security. Every query here runs as gudbi_app WITHOUT the
 // application's own company filter (no WHERE company_id = ...), so only the database can be what
 // keeps company B's rows away from company A.
 import { existsSync } from 'node:fs';
@@ -245,7 +245,7 @@ describe.skipIf(!ownerUrl)('Row-Level Security on tenant tables (integration)', 
   });
 
   it('platform counts for the Super Admin come from an aggregate-only function', async () => {
-    const { rows } = await app.query('SELECT gaarsi_platform_stats() AS s');
+    const { rows } = await app.query('SELECT gudbi_platform_stats() AS s');
     expect(rows[0].s.drivers).toBeGreaterThanOrEqual(2);
     expect(rows[0].s.companies.PENDING).toBeGreaterThanOrEqual(2);
   });

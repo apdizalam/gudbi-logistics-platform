@@ -1,7 +1,7 @@
-// Deliveries through the real HTTP endpoints against gaarsi_test (Phase 06, tasks 61-65, 67):
+// Deliveries through the real HTTP endpoints against gudbi_test (Phase 06, tasks 61-65, 67):
 // quotes (BR-08), creation and idempotency (BR-03, BR-11), the lifecycle (BR-01, BR-02, BR-06),
 // assignment and eligibility (BR-04), the assignment timeout (BR-05), the open pool, the driver
-// app and saved places. Runs as gaarsi_app, so Row-Level Security applies throughout.
+// app and saved places. Runs as gudbi_app, so Row-Level Security applies throughout.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Express } from 'express';
@@ -75,7 +75,7 @@ describe('lifecycle rules (BR-01)', () => {
 
 describe.skipIf(!url)('deliveries (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
   let deliveries: DeliveriesService;
   const changes: DeliveryChange[] = [];

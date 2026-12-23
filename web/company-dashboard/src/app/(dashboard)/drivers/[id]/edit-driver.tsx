@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Modal, Select, TextField } from '@gaarsi/ui';
+import { Button, Card, Modal, Select, TextField } from '@gudbi/ui';
 import { Ban, RotateCcw, Save } from 'lucide-react';
 import { useActionState, useState, useTransition } from 'react';
 import type { Driver } from '../../../../lib/drivers';
@@ -128,7 +128,7 @@ export function DriverStatusCard({ driver }: { driver: Driver }) {
         open={confirming}
         onClose={() => !pending && setConfirming(false)}
         title={`Deactivate ${driver.fullName}?`}
-        description="They are signed out of the GAARSI app straight away and cannot take deliveries until you reactivate them."
+        description="They are signed out of the GUDBI app straight away and cannot take deliveries until you reactivate them."
         footer={
           <>
             <Button

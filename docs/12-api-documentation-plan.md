@@ -1,6 +1,10 @@
 # 12 · API Documentation Plan
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Planned API changes: customer delivery creation removed (403 for customers); new endpoints for incoming deliveries, track by code, delivery PIN and confirmation, proof of delivery, messages, saved addresses, staff permissions, company customers, reports with PDF/Excel export, address search proxy, AI address assistant and AI delivery extraction. Each is documented in its task before release.
 
 ## Approach
 
@@ -127,14 +131,14 @@
 ## Partner integration (FR-INT-01 to 03)
 
 - **Keys.** A Company Admin creates a key in the dashboard. It is shown once
-  (`gk_<prefix>_<secret>`); GAARSI keeps only its SHA-256 hash. Send it as
+  (`gk_<prefix>_<secret>`); GUDBI keeps only its SHA-256 hash. Send it as
   `Authorization: Bearer gk_…` or `X-Api-Key: gk_…`. Revoked keys, suspended companies and a
   platform with `features.partnerApi` off get `401` / `403`.
 - **Webhooks.** `PUT /company/webhook {url}` returns a signing secret once (`whsec_…`; stored
   encrypted with `WEBHOOK_ENCRYPTION_KEY`). Every delivery change is POSTed as JSON
-  (`delivery.created`, `delivery.status_changed`) with `X-Gaarsi-Event`, `X-Gaarsi-Webhook-Id`
-  and `X-Gaarsi-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>`. Answer
-  `2xx` within 5 s; otherwise GAARSI retries after 1, 5, 30, 120 and 360 minutes, then marks
+  (`delivery.created`, `delivery.status_changed`) with `X-Gudbi-Event`, `X-Gudbi-Webhook-Id`
+  and `X-Gudbi-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>`. Answer
+  `2xx` within 5 s; otherwise GUDBI retries after 1, 5, 30, 120 and 360 minutes, then marks
   the attempt FAILED (visible in `/company/webhooks/log`). URLs must be https to public
   addresses in production.
 - **Verifying** (Node): recompute the HMAC over `` `${t}.${rawBody}` `` with the secret, compare

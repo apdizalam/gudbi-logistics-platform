@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card } from '@gaarsi/ui';
+import { Button, Card } from '@gudbi/ui';
 import { CircleCheck, Copy } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -72,7 +72,7 @@ export function TemporaryPassword({
           </Button>
         </div>
         <p className="text-sm text-muted-foreground">
-          It is shown only once and works until {dateFormat.format(new Date(expiresAt))}. GAARSI
+          It is shown only once and works until {dateFormat.format(new Date(expiresAt))}. GUDBI
           keeps only a secure hash of it.
         </p>
         <div className="flex flex-wrap gap-3">

@@ -1,6 +1,6 @@
 # docs
 
-Project documentation. **Notion is the source of truth**; these Markdown files are an export (2026-12-14) so the repository and Notion stay in sync. If they differ, Notion wins until the docs are re-exported.
+Project documentation. **Notion is the source of truth**; these Markdown files are an export (2026-12-14, planning update 2026-12-20) so the repository and Notion stay in sync. If they differ, Notion wins until the docs are re-exported.
 
 | #   | Document                                                             |
 | --- | -------------------------------------------------------------------- |
@@ -20,7 +20,9 @@ Project documentation. **Notion is the source of truth**; these Markdown files a
 | 14  | [Testing & Quality Assurance](14-testing-and-qa.md)                  |
 | 15  | [Deployment Plan](15-deployment-plan.md)                             |
 | 16  | [Future Enhancements](16-future-enhancements.md)                     |
+| 17  | [Security Requirements](17-security-requirements.md)                 |
+| 18  | [Cost Planning](18-cost-planning.md)                                 |
 
 Diagrams are written in Mermaid and render on GitHub.
 
-Setup guide (repository only): [Database setup on Windows](database-setup-windows.md).
+Repository-only guides: [Database setup on Windows](database-setup-windows.md) · [Map services and Borama coverage](map-services-borama.md).

@@ -1,4 +1,4 @@
-import { Button, Card, DataTable, EmptyState, Select, TextField, type Column } from '@gaarsi/ui';
+import { Button, Card, DataTable, EmptyState, Select, TextField, type Column } from '@gudbi/ui';
 import { CircleAlert, Search, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -155,7 +155,7 @@ export default function UsersPage({ searchParams }: PageProps<'/users'>) {
     <>
       <PageHeading
         title="Users"
-        description="Everyone with a GAARSI account: customers, company people and Super Admins."
+        description="Everyone with a GUDBI account: customers, company people and Super Admins."
       />
       <Suspense fallback={<p className="text-muted-foreground">Loading users…</p>}>
         <UserList searchParams={searchParams} />

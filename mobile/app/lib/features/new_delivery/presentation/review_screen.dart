@@ -129,29 +129,29 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       key: const Key('delivery-review'),
       appBar: AppBar(title: Text(l10n.reviewTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(GaarsiSpacing.lg),
+        padding: const EdgeInsets.all(GudbiSpacing.lg),
         children: [
-          GaarsiCard(
+          GudbiCard(
             child: Column(
               children: [
                 for (final (i, (icon, label, value)) in rows.indexed) ...[
-                  if (i > 0) const Divider(height: GaarsiSpacing.xl),
+                  if (i > 0) const Divider(height: GudbiSpacing.xl),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(icon, color: GaarsiColors.slate500),
-                      const SizedBox(width: GaarsiSpacing.md),
+                      Icon(icon, color: GudbiColors.slate500),
+                      const SizedBox(width: GudbiSpacing.md),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               label,
-                              style: GaarsiTypography.caption.copyWith(
-                                color: GaarsiColors.slate600,
+                              style: GudbiTypography.caption.copyWith(
+                                color: GudbiColors.slate600,
                               ),
                             ),
-                            Text(value, style: GaarsiTypography.bodyMedium),
+                            Text(value, style: GudbiTypography.bodyMedium),
                           ],
                         ),
                       ),
@@ -161,40 +161,40 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               ],
             ),
           ),
-          const SizedBox(height: GaarsiSpacing.lg),
+          const SizedBox(height: GudbiSpacing.lg),
           _QuoteCard(draft: draft),
-          const SizedBox(height: GaarsiSpacing.md),
+          const SizedBox(height: GudbiSpacing.md),
           Text(
             l10n.reviewPaymentNote,
             key: const Key('review-payment-note'),
-            style: GaarsiTypography.bodySmall.copyWith(
-              color: GaarsiColors.slate600,
+            style: GudbiTypography.bodySmall.copyWith(
+              color: GudbiColors.slate600,
             ),
           ),
           if (_error != null) ...[
-            const SizedBox(height: GaarsiSpacing.md),
+            const SizedBox(height: GudbiSpacing.md),
             Text(
               _error!,
               key: const Key('review-error'),
-              style: GaarsiTypography.bodySmall.copyWith(
-                color: GaarsiColors.errorText,
+              style: GudbiTypography.bodySmall.copyWith(
+                color: GudbiColors.errorText,
               ),
             ),
           ],
-          const SizedBox(height: GaarsiSpacing.lg),
-          GaarsiButton(
+          const SizedBox(height: GudbiSpacing.lg),
+          GudbiButton(
             key: const Key('review-send'),
             label: l10n.sendRequest,
             icon: LucideIcons.send,
             loading: _sending,
             onPressed: _sending ? null : _send,
           ),
-          const SizedBox(height: GaarsiSpacing.sm),
-          GaarsiButton(
+          const SizedBox(height: GudbiSpacing.sm),
+          GudbiButton(
             key: const Key('review-edit'),
             label: l10n.editRequest,
             icon: LucideIcons.pencil,
-            variant: GaarsiButtonVariant.secondary,
+            variant: GudbiButtonVariant.secondary,
             onPressed: _sending ? null : () => Navigator.of(context).pop(),
           ),
         ],
@@ -216,31 +216,31 @@ class _QuoteCard extends ConsumerWidget {
     return DecoratedBox(
       key: const Key('review-quote'),
       decoration: BoxDecoration(
-        color: GaarsiColors.orangeSurface,
-        borderRadius: BorderRadius.circular(GaarsiRadius.lg),
+        color: GudbiColors.orangeSurface,
+        borderRadius: BorderRadius.circular(GudbiRadius.lg),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(GaarsiSpacing.lg),
+        padding: const EdgeInsets.all(GudbiSpacing.lg),
         child: switch (quote) {
           AsyncData(:final value) => Row(
             children: [
-              const Icon(LucideIcons.banknote, color: GaarsiColors.orangeText),
-              const SizedBox(width: GaarsiSpacing.md),
+              const Icon(LucideIcons.banknote, color: GudbiColors.orangeText),
+              const SizedBox(width: GudbiSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       l10n.feeLabel,
-                      style: GaarsiTypography.caption.copyWith(
-                        color: GaarsiColors.slate600,
+                      style: GudbiTypography.caption.copyWith(
+                        color: GudbiColors.slate600,
                       ),
                     ),
                     Text(
                       formatFee(value.feeAmount, value.currency),
                       key: const Key('review-fee'),
-                      style: GaarsiTypography.h3.copyWith(
-                        color: GaarsiColors.navy,
+                      style: GudbiTypography.h3.copyWith(
+                        color: GudbiColors.navy,
                       ),
                     ),
                   ],
@@ -248,21 +248,21 @@ class _QuoteCard extends ConsumerWidget {
               ),
               Text(
                 l10n.distanceKm((value.distanceM / 1000).toStringAsFixed(1)),
-                style: GaarsiTypography.bodyMedium,
+                style: GudbiTypography.bodyMedium,
               ),
             ],
           ),
           AsyncError(:final error) => Row(
             children: [
-              const Icon(LucideIcons.cloudOff, color: GaarsiColors.errorText),
-              const SizedBox(width: GaarsiSpacing.md),
+              const Icon(LucideIcons.cloudOff, color: GudbiColors.errorText),
+              const SizedBox(width: GudbiSpacing.md),
               Expanded(
                 child: Text(
                   error is ApiException && error.code == 'OUTSIDE_SERVICE_AREA'
                       ? l10n.errorOutsideArea
                       : '${l10n.quoteFailed} ${messageFor(l10n, error)}',
                   key: const Key('review-quote-error'),
-                  style: GaarsiTypography.bodySmall,
+                  style: GudbiTypography.bodySmall,
                 ),
               ),
               TextButton(
@@ -277,7 +277,7 @@ class _QuoteCard extends ConsumerWidget {
                 dimension: 20,
                 child: CircularProgressIndicator(strokeWidth: 2),
               ),
-              const SizedBox(width: GaarsiSpacing.md),
+              const SizedBox(width: GudbiSpacing.md),
               Text(l10n.quoteLoading),
             ],
           ),

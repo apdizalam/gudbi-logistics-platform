@@ -1,4 +1,4 @@
-import { LOGIN_REASONS } from '@gaarsi/web-auth/next';
+import { LOGIN_REASONS } from '@gudbi/web-auth/next';
 import { Suspense } from 'react';
 import { LoginForm } from './login-form';
 
@@ -19,9 +19,9 @@ export default function LoginPage(props: PageProps<'/login'>) {
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div>
           {/* Text wordmark only: the logo is not approved yet. */}
-          <p className="font-display text-2xl font-bold tracking-tight text-primary">GAARSI</p>
+          <p className="font-display text-2xl font-bold tracking-tight text-primary">GUDBI</p>
           <h1 className="text-lg font-semibold text-foreground">Super Admin</h1>
-          <p className="text-sm text-muted-foreground">For GAARSI platform administrators only.</p>
+          <p className="text-sm text-muted-foreground">For GUDBI platform administrators only.</p>
         </div>
         <Suspense>
           <Reason searchParams={props.searchParams} />

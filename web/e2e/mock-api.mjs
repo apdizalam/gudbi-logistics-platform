@@ -1,4 +1,4 @@
-// A stand-in for the GAARSI backend's auth endpoints, with one account per role, so the
+// A stand-in for the GUDBI backend's auth endpoints, with one account per role, so the
 // dashboards' route protection can be tested without a database. Behaves like the real API:
 // rotating refresh tokens with reuse detection, 401 for unknown tokens, the same error shapes.
 import { createServer } from 'node:http';
@@ -538,7 +538,7 @@ const server = createServer(async (req, res) => {
       return error(res, 401, 'INVALID_CREDENTIALS', 'Phone number or password is incorrect');
     }
     if (u.pending) {
-      return error(res, 403, 'COMPANY_SUSPENDED', 'Your company is waiting for approval by GAARSI');
+      return error(res, 403, 'COMPANY_SUSPENDED', 'Your company is waiting for approval by GUDBI');
     }
     // BR-10, like the real API: a suspended or rejected company's people cannot sign in.
     const blocked = u.memberships.find((m) => m.companyStatus !== 'ACTIVE');
@@ -1190,4 +1190,4 @@ const server = createServer(async (req, res) => {
 });
 
 const port = Number(process.env.MOCK_API_PORT ?? 4900);
-server.listen(port, () => console.log(`mock GAARSI API on http://localhost:${port}`));
+server.listen(port, () => console.log(`mock GUDBI API on http://localhost:${port}`));

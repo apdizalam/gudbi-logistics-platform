@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-/** The light-theme values of @gaarsi/ui-tokens, read from the real file. */
+/** The light-theme values of @gudbi/ui-tokens, read from the real file. */
 const css = readFileSync(
   fileURLToPath(new URL('../../ui-tokens/tokens.css', import.meta.url)),
   'utf8',
@@ -36,22 +36,22 @@ function ratio(fg: string, bg: string): number {
 const pairs: Array<[string, string, string]> = [
   ['primary button', 'accent-foreground', 'accent'],
   ['secondary button', 'primary', 'surface'],
-  ['danger button', 'gaarsi-white', 'gaarsi-error-text'],
+  ['danger button', 'gudbi-white', 'gudbi-error-text'],
   ['body text', 'foreground', 'surface'],
   ['hint on card', 'muted-foreground', 'surface'],
   ['hint on page', 'muted-foreground', 'background'],
-  ['table header', 'muted-foreground', 'gaarsi-slate-100'],
-  ['field error', 'gaarsi-error-text', 'surface'],
-  ['pill: pending/cancelled', 'muted-foreground', 'gaarsi-slate-100'],
-  ['pill: assigned', 'gaarsi-info-text', 'gaarsi-info-surface'],
-  ['pill: accepted', 'gaarsi-navy', 'gaarsi-navy-surface'],
-  ['pill: picked up/in transit', 'accent-text', 'gaarsi-orange-surface'],
-  ['pill: delivered', 'gaarsi-success-text', 'gaarsi-success-surface'],
-  ['pill: failed', 'gaarsi-error-text', 'gaarsi-error-surface'],
-  ['sidebar link', 'gaarsi-white', 'gaarsi-navy'],
-  ['sidebar current link', 'gaarsi-navy', 'gaarsi-white'],
-  ['PLATFORM ADMIN label', 'gaarsi-navy', 'gaarsi-orange'],
-  ['empty-state icon', 'gaarsi-navy', 'gaarsi-navy-surface'],
+  ['table header', 'muted-foreground', 'gudbi-slate-100'],
+  ['field error', 'gudbi-error-text', 'surface'],
+  ['pill: pending/cancelled', 'muted-foreground', 'gudbi-slate-100'],
+  ['pill: assigned', 'gudbi-info-text', 'gudbi-info-surface'],
+  ['pill: accepted', 'gudbi-navy', 'gudbi-navy-surface'],
+  ['pill: picked up/in transit', 'accent-text', 'gudbi-orange-surface'],
+  ['pill: delivered', 'gudbi-success-text', 'gudbi-success-surface'],
+  ['pill: failed', 'gudbi-error-text', 'gudbi-error-surface'],
+  ['sidebar link', 'gudbi-white', 'gudbi-navy'],
+  ['sidebar current link', 'gudbi-navy', 'gudbi-white'],
+  ['PLATFORM ADMIN label', 'gudbi-navy', 'gudbi-orange'],
+  ['empty-state icon', 'gudbi-navy', 'gudbi-navy-surface'],
 ];
 
 describe('token contrast', () => {
@@ -60,6 +60,6 @@ describe('token contrast', () => {
   });
 
   it('white on orange stays forbidden (doc 02): it is below 3:1', () => {
-    expect(ratio('gaarsi-white', 'gaarsi-orange')).toBeLessThan(3);
+    expect(ratio('gudbi-white', 'gudbi-orange')).toBeLessThan(3);
   });
 });

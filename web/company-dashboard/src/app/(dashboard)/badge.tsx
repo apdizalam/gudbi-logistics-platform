@@ -1,4 +1,4 @@
-import { cn } from '@gaarsi/ui';
+import { cn } from '@gudbi/ui';
 import type { LucideIcon } from 'lucide-react';
 
 /** A small label: icon plus words, never colour alone (doc 02). */

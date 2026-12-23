@@ -127,7 +127,7 @@ const SELECT = `
          p.plate_number
   FROM deliveries d
   LEFT JOIN users cu ON cu.id = d.customer_id
-  LEFT JOIN LATERAL gaarsi_delivery_people(d.id) p ON true`;
+  LEFT JOIN LATERAL gudbi_delivery_people(d.id) p ON true`;
 
 interface Row {
   id: string;
@@ -337,7 +337,7 @@ export function createDeliveriesService(pool: pg.Pool) {
 
   async function pricing(db: Db, companyId: string) {
     const { rows } = await db.query<{ base_fee: string; per_km_fee: string; currency: string }>(
-      `SELECT base_fee::text, per_km_fee::text, currency FROM gaarsi_company_pricing($1)`,
+      `SELECT base_fee::text, per_km_fee::text, currency FROM gudbi_company_pricing($1)`,
       [companyId],
     );
     if (!rows[0])
@@ -356,7 +356,7 @@ export function createDeliveriesService(pool: pg.Pool) {
       throw new AppError(
         422,
         'OUTSIDE_SERVICE_AREA',
-        'GAARSI does not deliver to this place yet. Choose points inside the service area.',
+        'GUDBI does not deliver to this place yet. Choose points inside the service area.',
       );
     }
     const p = await pricing(db, companyId);
@@ -598,7 +598,7 @@ export function createDeliveriesService(pool: pg.Pool) {
     /** FR-CUS-01: the companies a customer may choose. */
     async availableCompanies() {
       const { rows } = await pool.query<{ id: string; name: string }>(
-        `SELECT id, name FROM gaarsi_available_companies()`,
+        `SELECT id, name FROM gudbi_available_companies()`,
       );
       return rows.map((r) => ({ id: r.id, name: r.name, serviceArea: null }));
     },
@@ -745,7 +745,7 @@ export function createDeliveriesService(pool: pg.Pool) {
                     e.actor_role !== 'CUSTOMER' &&
                     e.actor_role !== 'DRIVER'
                       ? (r.company_name ?? 'The company')
-                      : (e.full_name ?? 'GAARSI'),
+                      : (e.full_name ?? 'GUDBI'),
                   role: e.actor_role ?? 'SYSTEM',
                 },
           note: e.note,
@@ -1012,7 +1012,7 @@ export function createDeliveriesService(pool: pg.Pool) {
      */
     async expireAssignments(): Promise<number> {
       const { rows } = await pool.query<{ id: string; company_id: string }>(
-        `SELECT id, company_id FROM gaarsi_expired_assignments()`,
+        `SELECT id, company_id FROM gudbi_expired_assignments()`,
       );
       let expired = 0;
       for (const due of rows) {
@@ -1042,7 +1042,7 @@ export function createDeliveriesService(pool: pg.Pool) {
         );
         if (!rows[0]) throw notFound();
         const d = view((await loadRow(db, rows[0].id))!);
-        // What a partner needs to follow it; people's phone numbers stay in GAARSI.
+        // What a partner needs to follow it; people's phone numbers stay in GUDBI.
         return {
           id: d.id,
           trackingCode: d.trackingCode,

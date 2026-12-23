@@ -150,13 +150,13 @@ importers:
 
   web/company-dashboard:
     dependencies:
-      '@gaarsi/ui':
+      '@gudbi/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@gaarsi/ui-tokens':
+      '@gudbi/ui-tokens':
         specifier: workspace:*
         version: link:../../packages/ui-tokens
-      '@gaarsi/web-auth':
+      '@gudbi/web-auth':
         specifier: workspace:*
         version: link:../../packages/web-auth
       leaflet:
@@ -220,13 +220,13 @@ importers:
 
   web/super-admin-dashboard:
     dependencies:
-      '@gaarsi/ui':
+      '@gudbi/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@gaarsi/ui-tokens':
+      '@gudbi/ui-tokens':
         specifier: workspace:*
         version: link:../../packages/ui-tokens
-      '@gaarsi/web-auth':
+      '@gudbi/web-auth':
         specifier: workspace:*
         version: link:../../packages/web-auth
       lucide-react:

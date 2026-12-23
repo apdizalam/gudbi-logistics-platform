@@ -6,8 +6,8 @@ export const cookieNames = (policy: DashboardPolicy) => {
   // __Host- cookies are locked to this host, path / and HTTPS (production only).
   const prefix = process.env.NODE_ENV === 'production' ? '__Host-' : '';
   return {
-    access: `${prefix}gaarsi_${policy.id}_access`,
-    refresh: `${prefix}gaarsi_${policy.id}_refresh`,
+    access: `${prefix}gudbi_${policy.id}_access`,
+    refresh: `${prefix}gudbi_${policy.id}_refresh`,
   };
 };
 

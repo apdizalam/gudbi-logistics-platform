@@ -1,20 +1,24 @@
 # 14 · Testing & Quality Assurance
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Added test requirements: role tests proving customers cannot create deliveries; PIN brute-force and override audit tests; track-by-code second-factor and rate-limit tests; messaging room authorization; report metric fixtures and export content tests; payload tests proving no personal data reaches geocoders or external AI; AI fixture sets in Somali and English with measured accuracy; Playwright role-access matrix for the unified web app; smoke checklist on the hosted demo including Render cold start and socket reconnect; install test of the distributed APK on a real Android phone.
 
 > Rule: test evidence is recorded from actual runs (command, date, pass/fail counts, coverage). Results are never assumed or invented. A failing test keeps the task in Testing or Blocked.
 
 ## Test pyramid
 
-| Level                 | Tool                                                       | Scope                                                                          | Runs in CI               |
-| --------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------ |
-| Unit (backend)        | Vitest                                                     | Services, policies, state machine, fee calculation, validators                 | Every push               |
-| Integration (backend) | Vitest + Supertest + PostGIS test database (`gaarsi_test`) | Every endpoint against a real database, including authorization                | Every push               |
-| Realtime              | Vitest + socket.io-client                                  | Handshake auth, room authorization, location fan-out, disconnect on suspension | Every push               |
-| Unit/widget (mobile)  | flutter_test                                               | Providers, repositories, widgets, routing redirects                            | Every push               |
-| Integration (mobile)  | integration_test                                           | Login, create delivery, driver status flow (emulator)                          | Before merge to main     |
-| E2E (web)             | Playwright                                                 | Company and Super Admin core journeys                                          | Every PR to develop      |
-| Manual device         | Checklist                                                  | GPS, background behavior, push, poor network                                   | End of phases 07, 08, 09 |
+| Level                 | Tool                                                      | Scope                                                                          | Runs in CI               |
+| --------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------ |
+| Unit (backend)        | Vitest                                                    | Services, policies, state machine, fee calculation, validators                 | Every push               |
+| Integration (backend) | Vitest + Supertest + PostGIS test database (`gudbi_test`) | Every endpoint against a real database, including authorization                | Every push               |
+| Realtime              | Vitest + socket.io-client                                 | Handshake auth, room authorization, location fan-out, disconnect on suspension | Every push               |
+| Unit/widget (mobile)  | flutter_test                                              | Providers, repositories, widgets, routing redirects                            | Every push               |
+| Integration (mobile)  | integration_test                                          | Login, create delivery, driver status flow (emulator)                          | Before merge to main     |
+| E2E (web)             | Playwright                                                | Company and Super Admin core journeys                                          | Every PR to develop      |
+| Manual device         | Checklist                                                 | GPS, background behavior, push, poor network                                   | End of phases 07, 08, 09 |
 
 ## Mandatory test suites
 
@@ -76,7 +80,7 @@ Lint → format check → type check → unit → integration → build. A PR ca
 
 ## Bug tracking
 
-Bugs are tasks in GAARSI Tasks with Area set and a reproduction in the description. Severity maps to Priority: Critical (data leak, security, crash on core flow), High (core flow broken), Medium, Low.
+Bugs are tasks in GUDBI Tasks with Area set and a reproduction in the description. Severity maps to Priority: Critical (data leak, security, crash on core flow), High (core flow broken), Medium, Low.
 
 ## Evidence format (Test Evidence field)
 

@@ -1,8 +1,8 @@
 {
-  "name": "@gaarsi/ui-tokens",
+  "name": "@gudbi/ui-tokens",
   "version": "0.1.0",
   "private": true,
-  "description": "GAARSI design tokens for the web dashboards: CSS variables and a Tailwind CSS v4 theme.",
+  "description": "GUDBI design tokens for the web dashboards: CSS variables and a Tailwind CSS v4 theme.",
   "type": "module",
   "exports": {
     "./tokens.css": "./tokens.css",

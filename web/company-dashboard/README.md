@@ -1,6 +1,6 @@
 # company-dashboard
 
-GAARSI Company Management Dashboard: Next.js (App Router) + TypeScript + Tailwind CSS. Separate from the Super Admin Dashboard.
+GUDBI Company Management Dashboard: Next.js (App Router) + TypeScript + Tailwind CSS. Separate from the Super Admin Dashboard.
 
 Foundation only: one placeholder page. Dashboard features, authentication and the shared design tokens (task 45) come in later tasks.
 

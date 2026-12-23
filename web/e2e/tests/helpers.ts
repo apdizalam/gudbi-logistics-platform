@@ -36,11 +36,11 @@ export async function mockStats(request: APIRequestContext) {
 /** The session lives only in httpOnly cookies that page scripts cannot read. */
 export async function expectHttpOnlySession(page: Page) {
   const cookies = await page.context().cookies();
-  const session = cookies.filter((c) => c.name.includes('gaarsi_'));
+  const session = cookies.filter((c) => c.name.includes('gudbi_'));
   expect(session.map((c) => c.name).sort()).toHaveLength(2);
   for (const c of session) {
     expect(c.httpOnly, c.name).toBe(true);
     expect(c.sameSite, c.name).toBe('Strict');
   }
-  expect(await page.evaluate(() => document.cookie)).not.toContain('gaarsi_');
+  expect(await page.evaluate(() => document.cookie)).not.toContain('gudbi_');
 }

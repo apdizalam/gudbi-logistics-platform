@@ -87,7 +87,7 @@ class _NewDeliveryScreenState extends ConsumerState<NewDeliveryScreen> {
             Expanded(
               child: SingleChildScrollView(
                 controller: _scroll,
-                padding: const EdgeInsets.all(GaarsiSpacing.lg),
+                padding: const EdgeInsets.all(GudbiSpacing.lg),
                 child: body,
               ),
             ),
@@ -95,27 +95,27 @@ class _NewDeliveryScreenState extends ConsumerState<NewDeliveryScreen> {
               top: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  GaarsiSpacing.lg,
-                  GaarsiSpacing.sm,
-                  GaarsiSpacing.lg,
-                  GaarsiSpacing.lg,
+                  GudbiSpacing.lg,
+                  GudbiSpacing.sm,
+                  GudbiSpacing.lg,
+                  GudbiSpacing.lg,
                 ),
                 child: Row(
                   children: [
                     if (_step > 0) ...[
                       Expanded(
-                        child: GaarsiButton(
+                        child: GudbiButton(
                           key: const Key('step-back'),
                           label: l10n.back,
-                          variant: GaarsiButtonVariant.secondary,
+                          variant: GudbiButtonVariant.secondary,
                           onPressed: () => _go(_step - 1),
                         ),
                       ),
-                      const SizedBox(width: GaarsiSpacing.md),
+                      const SizedBox(width: GudbiSpacing.md),
                     ],
                     Expanded(
                       flex: 2,
-                      child: GaarsiButton(
+                      child: GudbiButton(
                         key: const Key('step-next'),
                         label: _step == _steps - 1
                             ? l10n.reviewAction
@@ -151,9 +151,9 @@ class _StepHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(
-      GaarsiSpacing.lg,
-      GaarsiSpacing.lg,
-      GaarsiSpacing.lg,
+      GudbiSpacing.lg,
+      GudbiSpacing.lg,
+      GudbiSpacing.lg,
       0,
     ),
     child: Column(
@@ -162,30 +162,28 @@ class _StepHeader extends StatelessWidget {
         Row(
           children: [
             for (var i = 0; i < total; i++) ...[
-              if (i > 0) const SizedBox(width: GaarsiSpacing.xs),
+              if (i > 0) const SizedBox(width: GudbiSpacing.xs),
               Expanded(
                 child: Container(
-                  height: GaarsiSpacing.xs,
+                  height: GudbiSpacing.xs,
                   decoration: BoxDecoration(
                     color: i <= step
-                        ? GaarsiColors.orange
-                        : GaarsiColors.slate200,
-                    borderRadius: BorderRadius.circular(GaarsiRadius.full),
+                        ? GudbiColors.orange
+                        : GudbiColors.slate200,
+                    borderRadius: BorderRadius.circular(GudbiRadius.full),
                   ),
                 ),
               ),
             ],
           ],
         ),
-        const SizedBox(height: GaarsiSpacing.md),
+        const SizedBox(height: GudbiSpacing.md),
         Text(
           context.l10n.stepOf(step + 1, total),
           key: const Key('step-label'),
-          style: GaarsiTypography.caption.copyWith(
-            color: GaarsiColors.slate600,
-          ),
+          style: GudbiTypography.caption.copyWith(color: GudbiColors.slate600),
         ),
-        Text(title, style: GaarsiTypography.h3),
+        Text(title, style: GudbiTypography.h3),
       ],
     ),
   );
@@ -206,11 +204,11 @@ class _CompanyStep extends ConsumerWidget {
     return switch (companies) {
       AsyncValue(isLoading: true, hasValue: false) => Padding(
         key: const Key('companies-loading'),
-        padding: const EdgeInsets.symmetric(vertical: GaarsiSpacing.xxl),
+        padding: const EdgeInsets.symmetric(vertical: GudbiSpacing.xxl),
         child: Column(
           children: [
             const CircularProgressIndicator(),
-            const SizedBox(height: GaarsiSpacing.md),
+            const SizedBox(height: GudbiSpacing.md),
             Text(l10n.companiesLoading),
           ],
         ),
@@ -218,14 +216,14 @@ class _CompanyStep extends ConsumerWidget {
       AsyncError(:final error) => ListMessage(
         key: const Key('companies-error'),
         icon: LucideIcons.cloudOff,
-        iconColor: GaarsiColors.errorText,
+        iconColor: GudbiColors.errorText,
         title: l10n.companiesLoadFailed,
         body: messageFor(l10n, error),
-        action: GaarsiButton(
+        action: GudbiButton(
           key: const Key('companies-retry'),
           label: l10n.tryAgain,
           icon: LucideIcons.refreshCw,
-          variant: GaarsiButtonVariant.secondary,
+          variant: GudbiButtonVariant.secondary,
           expand: false,
           onPressed: () => ref.invalidate(availableCompaniesProvider),
         ),
@@ -251,14 +249,14 @@ class _CompanyStep extends ConsumerWidget {
                 onChosen();
               },
             ),
-            const SizedBox(height: GaarsiSpacing.sm),
+            const SizedBox(height: GudbiSpacing.sm),
           ],
           if (missing)
             Text(
               l10n.companyRequired,
               key: const Key('company-required'),
-              style: GaarsiTypography.bodySmall.copyWith(
-                color: GaarsiColors.errorText,
+              style: GudbiTypography.bodySmall.copyWith(
+                color: GudbiColors.errorText,
               ),
             ),
         ],
@@ -286,32 +284,32 @@ class _CompanyOption extends StatelessWidget {
     inMutuallyExclusiveGroup: true,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(GaarsiRadius.lg),
+        borderRadius: BorderRadius.circular(GudbiRadius.lg),
         border: Border.all(
-          color: selected ? GaarsiColors.navy : GaarsiColors.slate200,
+          color: selected ? GudbiColors.navy : GudbiColors.slate200,
           width: selected ? 2 : 1,
         ),
       ),
-      child: GaarsiCard(
+      child: GudbiCard(
         onTap: onTap,
         semanticLabel: company.name,
         child: Row(
           children: [
             Icon(
               selected ? LucideIcons.circleCheck : LucideIcons.circle,
-              color: selected ? GaarsiColors.navy : GaarsiColors.slate500,
+              color: selected ? GudbiColors.navy : GudbiColors.slate500,
             ),
-            const SizedBox(width: GaarsiSpacing.md),
+            const SizedBox(width: GudbiSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(company.name, style: GaarsiTypography.h4),
+                  Text(company.name, style: GudbiTypography.h4),
                   if (company.area case final area?)
                     Text(
                       area,
-                      style: GaarsiTypography.bodySmall.copyWith(
-                        color: GaarsiColors.slate600,
+                      style: GudbiTypography.bodySmall.copyWith(
+                        color: GudbiColors.slate600,
                       ),
                     ),
                 ],
@@ -347,7 +345,7 @@ class _PlacesStep extends ConsumerWidget {
             other: draft.dropoff,
             onChanged: (p) => update((d) => d.copyWith(pickup: p)),
           ),
-          const SizedBox(height: GaarsiSpacing.xl),
+          const SizedBox(height: GudbiSpacing.xl),
           PlaceSection(
             id: 'dropoff',
             title: l10n.destination,
@@ -404,7 +402,7 @@ class _ParcelStepState extends ConsumerState<_ParcelStep> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          GaarsiTextField(
+          GudbiTextField(
             key: const Key('recipient-name'),
             label: l10n.recipientName,
             controller: _name,
@@ -413,8 +411,8 @@ class _ParcelStepState extends ConsumerState<_ParcelStep> {
             validator: requiredMax(DraftRules.nameMax),
             onChanged: (v) => _set((d) => d.copyWith(recipientName: v)),
           ),
-          const SizedBox(height: GaarsiSpacing.md),
-          GaarsiTextField(
+          const SizedBox(height: GudbiSpacing.md),
+          GudbiTextField(
             key: const Key('recipient-phone'),
             label: l10n.recipientPhone,
             controller: _phone,
@@ -428,8 +426,8 @@ class _ParcelStepState extends ConsumerState<_ParcelStep> {
             },
             onChanged: (v) => _set((d) => d.copyWith(recipientPhone: v)),
           ),
-          const SizedBox(height: GaarsiSpacing.md),
-          GaarsiTextField(
+          const SizedBox(height: GudbiSpacing.md),
+          GudbiTextField(
             key: const Key('parcel-description'),
             label: l10n.parcelDescription,
             hintText: l10n.parcelHint,
@@ -440,9 +438,9 @@ class _ParcelStepState extends ConsumerState<_ParcelStep> {
             validator: requiredMax(DraftRules.parcelMax),
             onChanged: (v) => _set((d) => d.copyWith(parcelDescription: v)),
           ),
-          const SizedBox(height: GaarsiSpacing.md),
-          Text(l10n.parcelSize, style: GaarsiTypography.h4),
-          const SizedBox(height: GaarsiSpacing.sm),
+          const SizedBox(height: GudbiSpacing.md),
+          Text(l10n.parcelSize, style: GudbiTypography.h4),
+          const SizedBox(height: GudbiSpacing.sm),
           FormField<ParcelSize>(
             key: const Key('parcel-size'),
             initialValue: size,
@@ -464,20 +462,20 @@ class _ParcelStepState extends ConsumerState<_ParcelStep> {
                   ),
                 if (field.errorText case final error?)
                   Padding(
-                    padding: const EdgeInsets.only(top: GaarsiSpacing.xs),
+                    padding: const EdgeInsets.only(top: GudbiSpacing.xs),
                     child: Text(
                       error,
                       key: const Key('size-required'),
-                      style: GaarsiTypography.bodySmall.copyWith(
-                        color: GaarsiColors.errorText,
+                      style: GudbiTypography.bodySmall.copyWith(
+                        color: GudbiColors.errorText,
                       ),
                     ),
                   ),
               ],
             ),
           ),
-          const SizedBox(height: GaarsiSpacing.lg),
-          GaarsiTextField(
+          const SizedBox(height: GudbiSpacing.lg),
+          GudbiTextField(
             key: const Key('delivery-notes'),
             label: l10n.notesLabel,
             controller: _notes,
@@ -530,29 +528,27 @@ class RadioListTileLike extends StatelessWidget {
     button: true,
     child: InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(GaarsiRadius.md),
+      borderRadius: BorderRadius.circular(GudbiRadius.md),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          minHeight: GaarsiSizes.minTouchTarget,
-        ),
+        constraints: const BoxConstraints(minHeight: GudbiSizes.minTouchTarget),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: GaarsiSpacing.sm),
+          padding: const EdgeInsets.symmetric(vertical: GudbiSpacing.sm),
           child: Row(
             children: [
               Icon(
                 selected ? LucideIcons.circleDot : LucideIcons.circle,
-                color: selected ? GaarsiColors.navy : GaarsiColors.slate500,
+                color: selected ? GudbiColors.navy : GudbiColors.slate500,
               ),
-              const SizedBox(width: GaarsiSpacing.md),
+              const SizedBox(width: GudbiSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: GaarsiTypography.bodyMedium),
+                    Text(title, style: GudbiTypography.bodyMedium),
                     Text(
                       subtitle,
-                      style: GaarsiTypography.caption.copyWith(
-                        color: GaarsiColors.slate600,
+                      style: GudbiTypography.caption.copyWith(
+                        color: GudbiColors.slate600,
                       ),
                     ),
                   ],

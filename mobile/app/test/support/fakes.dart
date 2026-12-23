@@ -3,22 +3,24 @@ import 'dart:async';
 import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:flutter_riverpod/misc.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:gaarsi/core/l10n/locale_controller.dart';
-import 'package:gaarsi/core/location/location_source.dart';
-import 'package:gaarsi/core/map/gaarsi_map.dart';
-import 'package:gaarsi/core/realtime/realtime.dart';
-import 'package:gaarsi/features/auth/data/auth_repository.dart';
-import 'package:gaarsi/features/auth/data/token_store.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
-import 'package:gaarsi/features/deliveries/data/deliveries_repository.dart';
-import 'package:gaarsi/features/deliveries/domain/delivery.dart';
-import 'package:gaarsi/features/driver/data/driver_repository.dart';
-import 'package:gaarsi/features/driver/domain/driver_profile.dart';
-import 'package:gaarsi/core/design/widgets/status_pill.dart';
-import 'package:gaarsi/features/health/data/health_repository.dart';
-import 'package:gaarsi/features/history/data/history_repository.dart';
-import 'package:gaarsi/features/new_delivery/data/new_delivery_repository.dart';
-import 'package:gaarsi/features/new_delivery/domain/delivery_draft.dart';
+import 'package:gudbi/core/l10n/locale_controller.dart';
+import 'package:gudbi/core/location/location_source.dart';
+import 'package:gudbi/core/design/ambient_motion.dart';
+import 'package:gudbi/core/map/gudbi_map.dart';
+import 'package:gudbi/core/realtime/realtime.dart';
+import 'package:gudbi/features/auth/data/auth_repository.dart';
+import 'package:gudbi/features/auth/data/token_store.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/features/deliveries/data/deliveries_repository.dart';
+import 'package:gudbi/features/deliveries/domain/delivery.dart';
+import 'package:gudbi/features/deliveries/domain/delivery_route.dart';
+import 'package:gudbi/features/driver/data/driver_repository.dart';
+import 'package:gudbi/features/driver/domain/driver_profile.dart';
+import 'package:gudbi/core/design/widgets/status_pill.dart';
+import 'package:gudbi/features/health/data/health_repository.dart';
+import 'package:gudbi/features/history/data/history_repository.dart';
+import 'package:gudbi/features/new_delivery/data/new_delivery_repository.dart';
+import 'package:gudbi/features/new_delivery/domain/delivery_draft.dart';
 
 AppUser customer({bool mustChange = false}) => AppUser(
   id: 'u-customer',
@@ -139,8 +141,12 @@ class FakeAuthRepository implements AuthRepository {
     return _tokensFor(user);
   }
 
+  /// How many times a token pair was renewed.
+  int refreshCalls = 0;
+
   @override
   Future<AuthTokens> refresh(String refreshToken) async {
+    refreshCalls++;
     if (revoked.contains(refreshToken)) {
       throw const ApiException(
         statusCode: 401,
@@ -285,6 +291,26 @@ class FakeDeliveriesRepository implements DeliveriesRepository {
   Future<DriverPosition?> location(String accessToken, String id) async {
     locationCalls++;
     return positions[id];
+  }
+
+  /// What GET /deliveries/{id}/route answers, by delivery id: a [DeliveryRoute], an
+  /// [ApiException] or a [Completer]. Missing means routing is not available.
+  final routes = <String, Object?>{};
+  int routeCalls = 0;
+
+  @override
+  Future<DeliveryRoute?> route(String accessToken, String id) async {
+    routeCalls++;
+    return switch (routes[id]) {
+      final DeliveryRoute r => r,
+      final ApiException e => throw e,
+      final Completer<DeliveryRoute?> c => c.future,
+      _ => NoEstimate(
+        leg: null,
+        position: positions[id],
+        reason: RouteUnavailable.routingUnavailable,
+      ),
+    };
   }
 
   @override
@@ -605,6 +631,8 @@ List<Override> appOverrides(
       newDelivery ?? FakeNewDeliveryRepository(),
     ),
     tileLayerProvider.overrideWithValue(const SizedBox.expand()),
+    // Looping decorations would keep pumpAndSettle waiting for ever.
+    ambientMotionProvider.overrideWithValue(false),
     realtimeProvider.overrideWithValue(realtime),
     locationSourceProvider.overrideWithValue(location ?? FakeLocationSource()),
     driverRepositoryProvider.overrideWithValue(drivers),
@@ -692,6 +720,9 @@ class FakeLocationSource implements LocationSource {
     requests++;
     return current = onRequest;
   }
+
+  /// Whether anything is subscribed to the GPS right now.
+  bool get listening => _fixes.hasListener;
 
   @override
   Stream<LocationFix> watch() {

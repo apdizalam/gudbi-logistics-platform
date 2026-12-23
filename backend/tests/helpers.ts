@@ -8,6 +8,7 @@ export const GENEROUS_LIMITS: RateLimits = {
   registerPerIp: 1000,
   authPerIp: 1000,
   apiPerIp: 10_000,
+  geocodePerUser: 1000,
 };
 
 /**
@@ -26,14 +27,14 @@ export function phoneFactory(prefix: string): () => string {
 export const newRunId = (): number => randomInt(1_000_000);
 
 /**
- * The runtime role's test URL. Integration tests run the services as gaarsi_app, like production,
+ * The runtime role's test URL. Integration tests run the services as gudbi_app, like production,
  * so Row-Level Security applies; the owner URL is only for fixtures. Fails instead of skipping.
  */
 export function testAppDatabaseUrl(): string {
   const url = process.env.TEST_APP_DATABASE_URL;
   if (!url) {
     throw new Error(
-      'TEST_APP_DATABASE_URL is not set. Run node scripts/setup-local-db.mjs to create gaarsi_app.',
+      'TEST_APP_DATABASE_URL is not set. Run node scripts/setup-local-db.mjs to create gudbi_app.',
     );
   }
   return url;

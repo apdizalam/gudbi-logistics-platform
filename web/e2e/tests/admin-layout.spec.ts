@@ -43,7 +43,7 @@ test('the platform sidebar is marked PLATFORM ADMIN, with an orange top border',
     'page',
   );
   await expect(page.getByRole('heading', { level: 1, name: 'Platform overview' })).toBeVisible();
-  await expect(page).toHaveTitle('Overview · GAARSI Super Admin');
+  await expect(page).toHaveTitle('Overview · GUDBI Super Admin');
 });
 
 test('it is visually distinct from the Company Dashboard', async ({ page, browser }) => {
@@ -76,7 +76,7 @@ test('every section opens from the sidebar and is marked as the current page', a
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
     await expect(nav(page).getByRole('link', { name })).toHaveAttribute('aria-current', 'page');
     await expect(nav(page).locator('[aria-current="page"]')).toHaveCount(1);
-    await expect(page).toHaveTitle(`${name} · GAARSI Super Admin`);
+    await expect(page).toHaveTitle(`${name} · GUDBI Super Admin`);
     await expect(page.getByTestId('signed-in-as')).toContainText('Platform Admin (Super Admin)');
   }
   await page.goto('/companies');

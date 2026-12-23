@@ -59,44 +59,61 @@ Delivery? sharedDelivery(List<Delivery> jobs) {
   return null;
 }
 
+/// The phone's positions, from one GPS subscription that lasts while anyone listens.
+/// [LocationSharing] listens only while sharing is due; because a rebuild listens again
+/// straight away, a status change or a refreshed token never stops and restarts the GPS
+/// (a quick stop-start could leave the platform's location updates stopped).
+final gpsFixesProvider = StreamProvider.autoDispose<LocationFix>(
+  (ref) => ref.watch(locationSourceProvider).watch(),
+);
+
 /// BR-07 / PRV-01 / FR-DRV-07: shares the driver's GPS only while they are online with an
 /// accepted, picked-up or in-transit delivery, and stops as soon as that is no longer true.
 class LocationSharing extends Notifier<SharingState> {
+  /// The last permission check; null until checked, and after the driver acts on it.
+  LocationAccess? _access;
+  DateTime? _lastSent;
+
   @override
   SharingState build() {
     final auth = ref.watch(authControllerProvider);
     if (auth is! SignedIn || auth.user.role != AppRole.driver) {
+      _access = null;
       return const SharingIdle();
     }
     final online = ref.watch(availabilityProvider.select((a) => a.online));
     final jobs = ref.watch(driverJobsProvider).value ?? const <Delivery>[];
     final delivery = online ? sharedDelivery(jobs) : null;
     if (delivery == null) return const SharingIdle();
-    Future.microtask(() => _start(auth.accessToken, delivery));
-    return SharingChecking(delivery);
+
+    final access = _access;
+    if (access == null) {
+      Future.microtask(_checkAccess);
+      return SharingChecking(delivery);
+    }
+    if (access != LocationAccess.granted) {
+      return SharingBlocked(access, delivery);
+    }
+    final token = auth.accessToken;
+    ref.listen(gpsFixesProvider, (_, next) {
+      switch (next) {
+        case AsyncData(:final value):
+          _send(token, delivery, value);
+        case AsyncError():
+          // Permission withdrawn or location switched off: check again and explain.
+          _access = null;
+          if (ref.mounted) ref.invalidateSelf();
+        default:
+      }
+    });
+    return SharingOn(delivery, lastSentAt: _lastSent);
   }
 
-  StreamSubscription<LocationFix>? _sub;
-  DateTime? _lastSent;
-
-  Future<void> _start(String token, Delivery delivery) async {
-    final source = ref.read(locationSourceProvider);
-    final access = await source.access();
+  Future<void> _checkAccess() async {
+    final access = await ref.read(locationSourceProvider).access();
     if (!ref.mounted) return;
-    if (access != LocationAccess.granted) {
-      state = SharingBlocked(access, delivery);
-      return;
-    }
-    state = SharingOn(delivery);
-    final sub = source.watch().listen(
-      (fix) => _send(token, delivery, fix),
-      onError: (_) {},
-    );
-    _sub = sub;
-    ref.onDispose(() {
-      sub.cancel();
-      if (identical(_sub, sub)) _sub = null;
-    });
+    _access = access;
+    ref.invalidateSelf();
   }
 
   Future<void> _send(String token, Delivery delivery, LocationFix fix) async {
@@ -127,8 +144,12 @@ class LocationSharing extends Notifier<SharingState> {
         // Offline for a moment: the next position tries again.
       }
     }
-    if (sent && ref.mounted && state is SharingOn) {
-      state = SharingOn(delivery, lastSentAt: now);
+    final current = state;
+    if (sent &&
+        ref.mounted &&
+        current is SharingOn &&
+        current.delivery.id == delivery.id) {
+      state = SharingOn(current.delivery, lastSentAt: now);
     }
   }
 
@@ -146,12 +167,15 @@ class LocationSharing extends Notifier<SharingState> {
       case LocationAccess.granted:
         await source.request();
     }
+    _access = null;
     if (ref.mounted) ref.invalidateSelf();
   }
 
   /// Checks again (after the driver returns from the system settings).
   void recheck() {
-    if (state is SharingBlocked) ref.invalidateSelf();
+    if (state is! SharingBlocked) return;
+    _access = null;
+    ref.invalidateSelf();
   }
 }
 

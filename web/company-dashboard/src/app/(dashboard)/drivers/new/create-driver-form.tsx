@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Select, TextField } from '@gaarsi/ui';
+import { Button, Card, Select, TextField } from '@gudbi/ui';
 import { UserPlus } from 'lucide-react';
 import Link from 'next/link';
 import { useActionState, useEffect, useState } from 'react';

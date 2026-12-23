@@ -10,9 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@gaarsi/ui": "workspace:*",
-    "@gaarsi/ui-tokens": "workspace:*",
-    "@gaarsi/web-auth": "workspace:*",
+    "@gudbi/ui": "workspace:*",
+    "@gudbi/ui-tokens": "workspace:*",
+    "@gudbi/web-auth": "workspace:*",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.93.0",
     "next": "16.5.1",

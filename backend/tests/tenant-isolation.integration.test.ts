@@ -167,7 +167,7 @@ const ROLES: Role[] = ['admin', 'staff', 'driver'];
 
 describe.skipIf(!url)('tenant isolation suite (REST, integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
   let a: Company;
   let b: Company;

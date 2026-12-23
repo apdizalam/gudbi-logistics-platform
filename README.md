@@ -1,8 +1,8 @@
-# GAARSI
+# GUDBI
 
 **Smart Deliveries. Real-Time Tracking.**
 
-GAARSI is a multi-company logistics and parcel delivery platform with real-time GPS tracking, initially focused on Borama, Somaliland. Customers request deliveries, drivers run them with live GPS, companies manage operations, and a platform Super Admin oversees everything.
+GUDBI is a multi-company logistics and parcel delivery platform with real-time GPS tracking, initially focused on Borama, Somaliland. Customers request deliveries, drivers run them with live GPS, companies manage operations, and a platform Super Admin oversees everything.
 
 > Status: project foundation in progress. Only the repository structure exists so far; no application has been initialised. Planning documents live in Notion and will be exported to `docs/`.
 

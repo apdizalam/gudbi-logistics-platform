@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Modal } from '@gaarsi/ui';
+import { Button, Card, Modal } from '@gudbi/ui';
 import { Ban, LogOut, RotateCcw, type LucideIcon } from 'lucide-react';
 import { useState, useTransition } from 'react';
 import { manageUser } from '../actions';

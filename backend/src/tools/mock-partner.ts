@@ -1,5 +1,5 @@
-// FR-INT-03: a mock partner system, the only "external company" GAARSI is integrated with.
-// It stands in for a shop's own software: it receives GAARSI's signed webhooks and checks them,
+// FR-INT-03: a mock partner system, the only "external company" GUDBI is integrated with.
+// It stands in for a shop's own software: it receives GUDBI's signed webhooks and checks them,
 // and it can send a delivery through the partner API.
 //
 //   pnpm mock:partner                 listen for webhooks on http://localhost:4800/webhooks
@@ -7,13 +7,13 @@
 //   pnpm mock:partner status <code>   read a delivery's status
 //
 // Environment (never printed): PARTNER_API_KEY (gk_…) for create/status, PARTNER_WEBHOOK_SECRET
-// (whsec_…) to verify webhooks, GAARSI_API_URL (default http://localhost:4000),
+// (whsec_…) to verify webhooks, GUDBI_API_URL (default http://localhost:4000),
 // MOCK_PARTNER_PORT (default 4800).
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { verifyWebhook } from '../modules/integrations/crypto.js';
 
-const api = process.env.GAARSI_API_URL ?? 'http://localhost:4000';
+const api = process.env.GUDBI_API_URL ?? 'http://localhost:4000';
 const port = Number(process.env.MOCK_PARTNER_PORT ?? 4800);
 const [command, arg] = process.argv.slice(2);
 
@@ -38,7 +38,7 @@ async function call(method: string, path: string, body?: unknown) {
   });
   const json = (await res.json()) as Record<string, unknown>;
   if (!res.ok) {
-    console.error(`GAARSI answered ${res.status}:`, JSON.stringify(json.error ?? json));
+    console.error(`GUDBI answered ${res.status}:`, JSON.stringify(json.error ?? json));
     process.exit(1);
   }
   return json;
@@ -54,7 +54,7 @@ if (command === 'create') {
     recipientPhone: '+252634000511',
     parcelDescription: 'Demo order: two textbooks',
     sizeCategory: 'SMALL',
-    notes: 'Created by the GAARSI mock partner (demonstration only)',
+    notes: 'Created by the GUDBI mock partner (demonstration only)',
   });
   console.log(JSON.stringify(delivery, null, 2));
 } else if (command === 'status') {
@@ -75,7 +75,7 @@ if (command === 'create') {
     req.on('data', (c: Buffer) => chunks.push(c));
     req.on('end', () => {
       const body = Buffer.concat(chunks).toString('utf8');
-      const signature = req.headers['x-gaarsi-signature'];
+      const signature = req.headers['x-gudbi-signature'];
       const valid =
         Boolean(secret) &&
         verifyWebhook(secret!, body, typeof signature === 'string' ? signature : undefined);
@@ -87,7 +87,7 @@ if (command === 'create') {
         summary = 'unreadable body';
       }
       console.log(`${new Date().toISOString()}  ${valid ? 'VALID  ' : 'INVALID'}  ${summary}`);
-      // A real partner rejects what it cannot verify, so GAARSI retries later.
+      // A real partner rejects what it cannot verify, so GUDBI retries later.
       res.writeHead(valid ? 200 : 401).end();
     });
   }).listen(port, () => {

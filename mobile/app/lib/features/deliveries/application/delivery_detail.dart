@@ -28,8 +28,12 @@ final deliveryDetailProvider = FutureProvider.autoDispose
       final delivery = await ref
           .watch(deliveriesRepositoryProvider)
           .get(token, id);
-      if (delivery.isActive) {
-        final timer = Timer(detailRefreshEvery, ref.invalidateSelf);
+      // A rebuild may have replaced this one while the request was in flight: arm the
+      // refresh only on a live provider, and never fire it on a disposed one.
+      if (delivery.isActive && ref.mounted) {
+        final timer = Timer(detailRefreshEvery, () {
+          if (ref.mounted) ref.invalidateSelf();
+        });
         ref.onDispose(timer.cancel);
       }
       return delivery;

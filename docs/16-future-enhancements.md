@@ -1,8 +1,12 @@
 # 16 · Future Enhancements
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
 
-> Not in the MVP. Each item also exists as a task with Phase = Future Enhancement in GAARSI Tasks (see the Future Enhancements view). Items move into a phase only by updating 06 · MVP Scope first.
+## Update 2026-12-20
+
+Proof of delivery (task 16) moved into the MVP. Marketplace features (product listings, carts, inventory, checkout, in-app purchasing) are permanently out of scope, not future enhancements. SMS and push (FCM) stay future items that need owner approval.
+
+> Not in the MVP. Each item also exists as a task with Phase = Future Enhancement in GUDBI Tasks (see the Future Enhancements view). Items move into a phase only by updating 06 · MVP Scope first.
 
 ## Excluded from MVP (explicitly)
 

@@ -1,5 +1,5 @@
 // Company integrations (Order 66: FR-INT-01 to FR-INT-03, FR-CMP-09) through the real HTTP
-// endpoints against gaarsi_test: hashed API keys, the partner API, signed webhooks and retries,
+// endpoints against gudbi_test: hashed API keys, the partner API, signed webhooks and retries,
 // with a local HTTP server standing in for the partner (no external company is involved).
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -94,6 +94,7 @@ describe.skipIf(!url)('company integrations (integration)', () => {
   let appPool: pg.Pool;
   let app: Express;
   let integrations: IntegrationsService;
+  const listening = new Set<Promise<unknown>>();
   let receiver: Server;
   let receiverUrl: string;
   /** What the receiver answers next, and what it got. */
@@ -108,7 +109,12 @@ describe.skipIf(!url)('company integrations (integration)', () => {
     appPool = createPool(testAppDatabaseUrl());
     const deliveries = createDeliveriesService(appPool);
     integrations = createIntegrationsService(appPool, { secretBox: box });
-    deliveries.onChange((c) => void integrations.onDeliveryChange(c));
+    // The listener queues after the commit, outside the request; tests wait for it to finish
+    // instead of guessing a delay (a fixed 100 ms was too short on a busy machine).
+    deliveries.onChange((c) => {
+      const queuing = integrations.onDeliveryChange(c).finally(() => listening.delete(queuing));
+      listening.add(queuing);
+    });
     app = createApp({
       auth: createAuthService(appPool, tokens),
       deliveries,
@@ -122,8 +128,8 @@ describe.skipIf(!url)('company integrations (integration)', () => {
       req.on('end', () => {
         inbox.push({
           body: Buffer.concat(chunks).toString('utf8'),
-          signature: req.headers['x-gaarsi-signature'] as string | undefined,
-          event: req.headers['x-gaarsi-event'] as string | undefined,
+          signature: req.headers['x-gudbi-signature'] as string | undefined,
+          event: req.headers['x-gudbi-event'] as string | undefined,
         });
         res.writeHead(answer).end();
       });
@@ -346,8 +352,7 @@ describe.skipIf(!url)('company integrations (integration)', () => {
         .set('Authorization', await bearer(c.staff))
         .send(order);
       expect(res.status).toBe(201);
-      // The listener queues after the commit, outside the request.
-      await new Promise((r) => setTimeout(r, 100));
+      await Promise.all([...listening]);
       return res.body.delivery as { id: string; trackingCode: string };
     }
 

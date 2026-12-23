@@ -13,6 +13,13 @@ import { createSecretBox } from './modules/integrations/crypto.js';
 import { createIntegrationsService } from './modules/integrations/integrations.service.js';
 import { createOnboardingService } from './modules/onboarding/onboarding.service.js';
 import { createTrackingService } from './modules/tracking/tracking.service.js';
+import { createRoutingProvider } from './modules/routing/provider.js';
+import { createNominatimGeocoder } from './modules/geocoding/nominatim.js';
+import {
+  createGeocodingService,
+  createPgGeocodeCache,
+} from './modules/geocoding/geocoding.service.js';
+import { createDeliveryRouteService } from './modules/routing/delivery-route.js';
 import { createRealtime } from './sockets/realtime.js';
 import { createTokenService } from './modules/auth/tokens.js';
 import { createPool } from './db/pool.js';
@@ -35,7 +42,7 @@ if (config.LOG_LEVEL) logger.level = config.LOG_LEVEL;
 
 const { PORT: port, NODE_ENV: env } = config;
 
-// SEC-05: the API runs as gaarsi_app (APP_DATABASE_URL), which Row-Level Security applies to.
+// SEC-05: the API runs as gudbi_app (APP_DATABASE_URL), which Row-Level Security applies to.
 // Required in production; in development it falls back to the owner with a warning.
 const databaseUrl = config.APP_DATABASE_URL ?? config.DATABASE_URL;
 if (!config.APP_DATABASE_URL && config.DATABASE_URL) {
@@ -60,7 +67,45 @@ const tokens = createTokenService({
 });
 
 const deliveries = pool ? createDeliveriesService(pool) : undefined;
-const tracking = pool ? createTrackingService(pool) : undefined;
+const tracking = pool
+  ? createTrackingService(pool, {
+      historyIntervalS: config.LOCATION_HISTORY_INTERVAL_S,
+      retentionHours: config.LOCATION_RETENTION_HOURS,
+    })
+  : undefined;
+// Task 135: the routing and geocoding providers are chosen by configuration.
+const routing = createRoutingProvider(config.ROUTING_PROVIDER, {
+  pool,
+  osrmUrl: config.ROUTING_OSRM_URL,
+});
+logger.info(
+  {
+    routing: config.ROUTING_PROVIDER,
+    geocoder: config.GEOCODER,
+    gpsHistoryEveryS: config.LOCATION_HISTORY_INTERVAL_S,
+    gpsRetentionHours: config.LOCATION_RETENTION_HOURS,
+  },
+  'Map services',
+);
+const routes = pool ? createDeliveryRouteService(routing) : undefined;
+const geocoding = pool
+  ? createGeocodingService({
+      geocoder:
+        config.GEOCODER === 'nominatim' && config.GEOCODER_USER_AGENT
+          ? createNominatimGeocoder({
+              userAgent: config.GEOCODER_USER_AGENT,
+              baseUrl: config.GEOCODER_URL,
+            })
+          : null,
+      cache: createPgGeocodeCache(pool),
+    })
+  : undefined;
+// A finished, cancelled or reassigned delivery has no route to keep.
+if (deliveries && routes)
+  deliveries.onChange((change) => {
+    if (!['ACCEPTED', 'PICKED_UP', 'IN_TRANSIT'].includes(change.status))
+      routes.forget(change.deliveryId);
+  });
 const auth = pool ? createAuthService(pool, tokens) : undefined;
 if (!config.WEBHOOK_ENCRYPTION_KEY)
   logger.warn('WEBHOOK_ENCRYPTION_KEY is not set: companies cannot set up webhooks');
@@ -93,6 +138,8 @@ const app = createApp({
   reports: pool ? createReportsService(pool) : undefined,
   integrations,
   tracking,
+  routes,
+  geocoding,
   onboarding: pool ? createOnboardingService(pool) : undefined,
   adminPool: pool,
 });
@@ -100,7 +147,7 @@ const app = createApp({
 const server = app.listen(port, () => {
   logger.info(
     { port, env, version: APP_VERSION, database: Boolean(pool) },
-    'GAARSI backend listening',
+    'GUDBI backend listening',
   );
 });
 
@@ -110,17 +157,17 @@ const realtime =
     ? createRealtime(server, { auth, deliveries, tracking, corsOrigins: [...config.CORS_ORIGINS] })
     : undefined;
 
-// PRV-03: raw location points older than 30 days are removed, hourly.
-const retention = tracking
-  ? setInterval(() => {
-      tracking
-        .purge()
-        .then((n) => {
-          if (n) logger.info({ removed: n }, 'Old location points removed');
-        })
-        .catch((err: Error) => logger.error({ err: err.message }, 'Location retention failed'));
-    }, 3_600_000)
-  : undefined;
+// PRV-03: location history older than LOCATION_RETENTION_HOURS is removed at startup and then
+// every 15 minutes.
+const purgeLocations = () =>
+  tracking
+    ?.purge()
+    .then((n) => {
+      if (n) logger.info({ removed: n }, 'Old location points removed');
+    })
+    .catch((err: Error) => logger.error({ err: err.message }, 'Location retention failed'));
+void purgeLocations();
+const retention = tracking ? setInterval(() => void purgeLocations(), 15 * 60_000) : undefined;
 retention?.unref();
 
 // BR-05: assignments not accepted in time go back to the queue. Checked every 30 seconds.

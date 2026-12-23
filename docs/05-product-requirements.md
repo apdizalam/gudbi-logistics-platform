@@ -1,6 +1,18 @@
 # 05 · Product Requirements Document
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+These changes override the requirements below where they conflict.
+
+- **Retired:** FR-CUS-01 (customer creates a delivery request) and customer company selection. Creation is FR-CMP-03 only (Company Admin, authorized Staff, partner API). Migration: tasks 136, 139.
+- **Customer, new:** incoming deliveries; track by code with a second factor; ETA and remaining road distance from real routing only; driver info; call driver; per-delivery messaging; delivery PIN and receipt confirmation; saved addresses with city/district/neighbourhood/landmark; profile photo (tasks 141, 145, 146, 140).
+- **Driver, new:** decline; pickup confirmation; navigation to pickup and destination; PIN verification; proof of delivery; customer contact (tasks 147, 140, 16, 145).
+- **Company, new:** staff permissions; customer management; reassign; delayed deliveries; ETA per delivery; confirmation and proof view; Reports with daily/weekly/monthly/yearly/custom ranges and PDF/Excel export computed in PostgreSQL (tasks 86, 142, 143, 144).
+- **Web:** one Next.js app with role-based areas; backend-enforced permissions (task 137).
+- **AI (FR-AI rewritten):** FR-AI-01 Smart Address Assistant; FR-AI-02 AI Delivery Creation Agent (text, then voice and images); staff confirmation required; never invents coordinates, statuses or values; works with AI off (tasks 84, 91, 90, 148, 94). The customer chat assistant is no longer in scope.
+- **Maps:** OpenStreetMap, flutter_map, Nominatim through a backend proxy, Geolocator, PostGIS, Socket.IO, replaceable routing provider (pgRouting now; OSRM/GraphHopper evaluated) (task 135).
 
 > Version 1.0 · 2026-12-14 · Status: Draft for review. Requirement IDs (FR-, NFR-, BR-, SEC-, PRV-) are referenced from tasks and tests.
 
@@ -21,7 +33,7 @@ Make every delivery in Borama visible, coordinated and trustworthy, for the cust
 
 ## 3. Target users
 
-Customers sending or receiving parcels in Borama; drivers employed by or contracted to delivery companies; delivery company owners and dispatchers; the GAARSI platform operator (Super Admin).
+Customers sending or receiving parcels in Borama; drivers employed by or contracted to delivery companies; delivery company owners and dispatchers; the GUDBI platform operator (Super Admin).
 
 ## 4. User personas
 
@@ -32,8 +44,8 @@ Customers sending or receiving parcels in Borama; drivers employed by or contrac
 | **Hodan**, 29, shop owner                   | Customer                   | Sends goods to customers across town several times a week; uses her phone for everything      | Quick request, know when it is picked up and delivered, a record of past deliveries          | Calling the driver repeatedly to ask where they are             |
 | **Abdirahman**, 34, delivery rider          | Driver                     | Rides a motorbike for one company; often in areas he doesn't know well                        | Clear list of today's jobs, exact location, one-tap status updates, low data and battery use | Vague directions; instructions scattered across calls and chats |
 | **Fadumo**, 41, operations manager          | Company Admin              | Runs a small delivery company with about ten drivers; currently uses a notebook and messaging | See all deliveries and drivers at once, assign quickly, simple daily report                  | Not knowing who is free; no record when something goes wrong    |
-| **Yusuf**, 38, IT lead at a larger operator | Company Admin (integrated) | Company already has an order system                                                           | Send orders to GAARSI by API and get status back by webhook, without changing systems        | Platforms that require full migration                           |
-| **Platform operator**                       | Super Admin                | Runs GAARSI itself                                                                            | Approve trustworthy companies, suspend abuse, see platform health, audit sensitive actions   | Lack of oversight across tenants                                |
+| **Yusuf**, 38, IT lead at a larger operator | Company Admin (integrated) | Company already has an order system                                                           | Send orders to GUDBI by API and get status back by webhook, without changing systems         | Platforms that require full migration                           |
+| **Platform operator**                       | Super Admin                | Runs GUDBI itself                                                                             | Approve trustworthy companies, suspend abuse, see platform health, audit sensitive actions   | Lack of oversight across tenants                                |
 
 ## 5. Problem statement
 
@@ -204,15 +216,15 @@ Priority: **M** = MVP must-have, **V2** = Version 2, **F** = future.
 
 ## 12. Privacy requirements
 
-| ID     | Requirement                                                                                                                     |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| PRV-01 | Location is collected only from drivers during active deliveries, with clear in-app explanation and OS permission               |
-| PRV-02 | Customers see only the driver location for their own active delivery; access ends when the delivery ends                        |
-| PRV-03 | Raw location points are kept for 30 days, then reduced to the delivery summary                                                  |
-| PRV-04 | Recipient phone numbers are visible only to the assigned driver and company staff                                               |
-| PRV-05 | No personal data (names, phone numbers) is sent to the AI provider; delivery context is passed as minimal, redacted facts       |
-| PRV-06 | Users can request account deletion; personal fields are anonymized while delivery records needed for company reporting are kept |
-| PRV-07 | A plain-language privacy notice in Somali and English                                                                           |
+| ID     | Requirement                                                                                                                                                               |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PRV-01 | Location is collected only from drivers during active deliveries, with clear in-app explanation and OS permission                                                         |
+| PRV-02 | Customers see only the driver location for their own active delivery; access ends when the delivery ends                                                                  |
+| PRV-03 | Raw location points are kept for 30 days at most, then reduced to the delivery summary. Demo: one history point a minute, kept 24 h (`LOCATION_RETENTION_HOURS`, 1–720 h) |
+| PRV-04 | Recipient phone numbers are visible only to the assigned driver and company staff                                                                                         |
+| PRV-05 | No personal data (names, phone numbers) is sent to the AI provider; delivery context is passed as minimal, redacted facts                                                 |
+| PRV-06 | Users can request account deletion; personal fields are anonymized while delivery records needed for company reporting are kept                                           |
+| PRV-07 | A plain-language privacy notice in Somali and English                                                                                                                     |
 
 ## 13. Performance requirements
 

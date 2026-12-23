@@ -1,16 +1,16 @@
 /*
- * Tailwind CSS v4 theme for GAARSI (the v4 replacement for a JS preset).
+ * Tailwind CSS v4 theme for GUDBI (the v4 replacement for a JS preset).
  * Usage in an app's global CSS:
  *   @import 'tailwindcss';
- *   @import '@gaarsi/ui-tokens/theme.css';
+ *   @import '@gudbi/ui-tokens/theme.css';
  * Then use classes such as bg-background, text-foreground, bg-accent, text-accent-foreground,
  * border-border, font-display, rounded-md. Spacing keeps Tailwind's 4 px base scale.
  */
 @import './tokens.css';
 
 @theme inline {
-  --color-navy: var(--gaarsi-navy);
-  --color-orange: var(--gaarsi-orange);
+  --color-navy: var(--gudbi-navy);
+  --color-orange: var(--gudbi-orange);
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
@@ -21,22 +21,22 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-text: var(--accent-text);
-  --color-success: var(--gaarsi-success);
-  --color-error: var(--gaarsi-error);
-  --color-warning: var(--gaarsi-warning);
-  --color-info: var(--gaarsi-info);
-  --color-muted: var(--gaarsi-slate-100);
-  --color-success-text: var(--gaarsi-success-text);
-  --color-success-surface: var(--gaarsi-success-surface);
-  --color-error-text: var(--gaarsi-error-text);
-  --color-error-surface: var(--gaarsi-error-surface);
-  --color-warning-text: var(--gaarsi-warning-text);
-  --color-warning-surface: var(--gaarsi-warning-surface);
-  --color-info-text: var(--gaarsi-info-text);
-  --color-info-surface: var(--gaarsi-info-surface);
-  --color-navy-surface: var(--gaarsi-navy-surface);
-  --color-orange-surface: var(--gaarsi-orange-surface);
-  --color-white: var(--gaarsi-white);
+  --color-success: var(--gudbi-success);
+  --color-error: var(--gudbi-error);
+  --color-warning: var(--gudbi-warning);
+  --color-info: var(--gudbi-info);
+  --color-muted: var(--gudbi-slate-100);
+  --color-success-text: var(--gudbi-success-text);
+  --color-success-surface: var(--gudbi-success-surface);
+  --color-error-text: var(--gudbi-error-text);
+  --color-error-surface: var(--gudbi-error-surface);
+  --color-warning-text: var(--gudbi-warning-text);
+  --color-warning-surface: var(--gudbi-warning-surface);
+  --color-info-text: var(--gudbi-info-text);
+  --color-info-surface: var(--gudbi-info-surface);
+  --color-navy-surface: var(--gudbi-navy-surface);
+  --color-orange-surface: var(--gudbi-orange-surface);
+  --color-white: var(--gudbi-white);
 
   --font-display: var(--font-display);
   --font-sans: var(--font-body);

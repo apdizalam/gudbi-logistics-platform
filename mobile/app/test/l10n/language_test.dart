@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/core/design/design_system.dart';
-import 'package:gaarsi/core/l10n/l10n.dart';
-import 'package:gaarsi/core/l10n/locale_controller.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/core/design/design_system.dart';
+import 'package:gudbi/core/l10n/l10n.dart';
+import 'package:gudbi/core/l10n/locale_controller.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
@@ -22,7 +22,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: appOverrides(repo, MemoryTokenStore(), language: language),
-        child: const GaarsiApp(),
+        child: const GudbiApp(),
       ),
     );
     await tester.pumpAndSettle();
@@ -50,22 +50,40 @@ void main() {
     (tester) async {
       final saved = MemoryLocaleStore();
       await start(tester, language: saved);
-      expect(find.text(en.welcomeLogin), findsOneWidget);
+      expect(find.text(en.onboardingSendTitle), findsOneWidget);
+      // Welcome has exactly one language control: the menu in its header.
+      expect(find.byKey(const Key('language-switch')), findsNothing);
 
-      await tester.tap(find.byKey(const Key('language-so')));
+      await tester.tap(find.byKey(const Key('language-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('language-menu-so')));
       await tester.pumpAndSettle();
 
-      expect(find.text(so.welcomeLogin), findsOneWidget);
+      expect(find.text(so.onboardingSendTitle), findsOneWidget);
+      expect(find.text(so.onboardingSendBody), findsOneWidget);
+      expect(
+        find.textContaining(so.welcomeHaveAccount, findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.text(so.continueAction), findsOneWidget);
+      expect(find.text(en.onboardingSendTitle), findsNothing);
+      // Every page and the last page's actions are translated too.
+      await tester.tap(find.byKey(const Key('welcome-skip')));
+      await tester.pumpAndSettle();
+      expect(find.text(so.onboardingArrivalTitle), findsOneWidget);
       expect(find.text(so.welcomeRegister), findsOneWidget);
+      await tester.tap(find.byKey(const Key('welcome-info')));
+      await tester.pumpAndSettle();
       expect(find.text(so.tagline), findsOneWidget);
-      expect(find.text(en.welcomeRegister), findsNothing);
+      expect(find.text(so.welcomeDriverHint), findsOneWidget);
       expect(saved.saved, 'so');
     },
   );
 
   testWidgets('the app opens in the saved language', (tester) async {
     await start(tester, language: MemoryLocaleStore('so'));
-    expect(find.text(so.welcomeDriverHint), findsOneWidget);
+    expect(find.text(so.onboardingSendTitle), findsOneWidget);
+    expect(find.text(so.onboardingSkip), findsOneWidget);
   });
 
   testWidgets(
@@ -118,6 +136,8 @@ void main() {
     tester,
   ) async {
     final repo = await start(tester, language: MemoryLocaleStore('so'));
+    await tester.tap(find.byKey(const Key('welcome-skip')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('welcome-register')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('register-name')), 'Hodan Ali');

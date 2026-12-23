@@ -6,7 +6,7 @@ import {
   deliveryStatuses,
   statusLabels,
   type Column,
-} from '@gaarsi/ui';
+} from '@gudbi/ui';
 import { CircleAlert, Package, PackagePlus, Search } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -146,7 +146,7 @@ async function Deliveries({
         <EmptyState
           icon={Package}
           title="Deliveries are not available yet"
-          description="This page is ready; it starts showing your deliveries once GAARSI switches on delivery tracking."
+          description="This page is ready; it starts showing your deliveries once GUDBI switches on delivery tracking."
         />
       </Card>
     ) : (

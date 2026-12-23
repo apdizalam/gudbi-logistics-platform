@@ -8,7 +8,7 @@ export default function NewDeliveryPage() {
     <>
       <PageHeading
         title="New delivery"
-        description="For a customer who called or came in. GAARSI calculates the fee; payment is cash on delivery."
+        description="For a customer who called or came in. GUDBI calculates the fee; payment is cash on delivery."
       />
       <CreateDeliveryForm />
     </>

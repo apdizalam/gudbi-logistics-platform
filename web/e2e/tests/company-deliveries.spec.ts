@@ -81,7 +81,7 @@ test('filters by status and search, kept in the address', async ({ page }) => {
 test('the detail shows the route, people, fee and the timeline in order', async ({ page }) => {
   await openDeliveries(page);
   await page.goto(`/deliveries/${id(6)}`); // seeded as DELIVERED
-  await expect(page).toHaveTitle('Delivery · GAARSI Company Dashboard');
+  await expect(page).toHaveTitle('Delivery · GUDBI Company Dashboard');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Delivery');
   await expect(page.getByRole('main')).toContainText('Delivered');
   await expect(page.getByRole('main')).toContainText('Landmark: Near the big mosque');

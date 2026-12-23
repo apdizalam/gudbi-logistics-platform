@@ -29,32 +29,36 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
     // Real-time pushes keep the lists and open deliveries current.
     ref.watch(realtimeSyncProvider);
     final body = switch (_tab) {
-      0 => const CustomerHomeScreen(),
+      0 => CustomerHomeScreen(onAll: () => setState(() => _tab = 1)),
       1 => const HistoryScreen(role: HistoryRole.customer),
       _ => const ProfileScreen(),
     };
     return Scaffold(
       key: const Key('customer-shell'),
-      appBar: AppBar(
-        title: Text(l10n.appTitle),
-        actions: const [LanguageMenuButton()],
-      ),
+      // Home draws its own header over the brand scene. One language control per screen:
+      // Profile has its own switch, so the menu is only on Deliveries.
+      appBar: _tab == 0
+          ? null
+          : AppBar(
+              title: Text(l10n.appTitle),
+              actions: [if (_tab == 1) const LanguageMenuButton()],
+            ),
       body: body,
-      bottomNavigationBar: GaarsiBottomNav(
+      bottomNavigationBar: GudbiBottomNav(
         selectedIndex: _tab,
         onSelected: (i) => setState(() => _tab = i),
         items: [
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-home'),
             icon: LucideIcons.house,
             label: l10n.navHome,
           ),
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-deliveries'),
             icon: LucideIcons.package,
             label: l10n.navDeliveries,
           ),
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-profile'),
             icon: LucideIcons.user,
             label: l10n.navProfile,

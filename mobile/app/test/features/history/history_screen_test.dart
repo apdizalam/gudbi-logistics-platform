@@ -4,13 +4,13 @@ import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/core/design/widgets/status_pill.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
-import 'package:gaarsi/features/deliveries/domain/delivery.dart';
-import 'package:gaarsi/features/history/data/history_repository.dart';
-import 'package:gaarsi/l10n/app_localizations_en.dart';
-import 'package:gaarsi/l10n/app_localizations_so.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/core/design/widgets/status_pill.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/features/deliveries/domain/delivery.dart';
+import 'package:gudbi/features/history/data/history_repository.dart';
+import 'package:gudbi/l10n/app_localizations_en.dart';
+import 'package:gudbi/l10n/app_localizations_so.dart';
 
 import '../../support/fakes.dart';
 
@@ -48,7 +48,7 @@ Future<void> openHistory(
         language: MemoryLocaleStore(language),
         history: history,
       ),
-      child: const GaarsiApp(),
+      child: const GudbiApp(),
     ),
   );
   await tester.pumpAndSettle();

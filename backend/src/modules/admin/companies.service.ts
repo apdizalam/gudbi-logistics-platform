@@ -137,7 +137,7 @@ export function createAdminCompaniesService(pool: pg.Pool) {
     /** FR-ADM-02: every company, applications first (oldest first), then by name. */
     async list(filter: { status?: CompanyStatus; q?: string }): Promise<CompanyListItem[]> {
       const { rows } = await pool.query<{ list: CompanyListItem[] }>(
-        'SELECT gaarsi_admin_companies($1, $2) AS list',
+        'SELECT gudbi_admin_companies($1, $2) AS list',
         [filter.status ?? null, filter.q ? literal(filter.q) : null],
       );
       return rows[0]!.list;

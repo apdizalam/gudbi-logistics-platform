@@ -1,4 +1,4 @@
-// Server-side calls to the GAARSI backend. Tokens never reach browser JavaScript.
+// Server-side calls to the GUDBI backend. Tokens never reach browser JavaScript.
 import type { Me } from './policy';
 
 export interface Tokens {
@@ -17,7 +17,7 @@ export interface ApiError {
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; error: ApiError };
 
 export const apiBaseUrl = (): string =>
-  (process.env.GAARSI_API_URL ?? 'http://localhost:4000').replace(/\/+$/, '');
+  (process.env.GUDBI_API_URL ?? 'http://localhost:4000').replace(/\/+$/, '');
 
 async function call<T>(path: string, init: RequestInit): Promise<ApiResult<T>> {
   let res: Response;
@@ -31,7 +31,7 @@ async function call<T>(path: string, init: RequestInit): Promise<ApiResult<T>> {
   } catch {
     return {
       ok: false,
-      error: { status: 503, code: 'UNAVAILABLE', message: 'GAARSI is not reachable. Try again.' },
+      error: { status: 503, code: 'UNAVAILABLE', message: 'GUDBI is not reachable. Try again.' },
     };
   }
   if (res.status === 204) return { ok: true, data: undefined as T };
@@ -91,7 +91,7 @@ export const api = {
     } catch {
       return {
         ok: false,
-        error: { status: 503, code: 'UNAVAILABLE', message: 'GAARSI is not reachable. Try again.' },
+        error: { status: 503, code: 'UNAVAILABLE', message: 'GUDBI is not reachable. Try again.' },
       };
     }
     if (!res.ok) {

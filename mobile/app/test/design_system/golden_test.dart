@@ -5,8 +5,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/core/design/design_system.dart';
-import 'package:gaarsi/core/l10n/l10n.dart';
+import 'package:gudbi/core/design/design_system.dart';
+import 'package:gudbi/core/l10n/l10n.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,7 +54,7 @@ void main() {
         home: Scaffold(
           body: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(GaarsiSpacing.lg),
+              padding: const EdgeInsets.all(GudbiSpacing.lg),
               child: child,
             ),
           ),
@@ -69,13 +69,13 @@ void main() {
     await pumpPhone(
       tester,
       const ComponentSheet(),
-      bottom: GaarsiBottomNav(
+      bottom: GudbiBottomNav(
         selectedIndex: 1,
         onSelected: (_) {},
         items: const [
-          GaarsiNavItem(icon: LucideIcons.house, label: 'Home'),
-          GaarsiNavItem(icon: LucideIcons.package, label: 'Deliveries'),
-          GaarsiNavItem(icon: LucideIcons.user, label: 'Profile'),
+          GudbiNavItem(icon: LucideIcons.house, label: 'Home'),
+          GudbiNavItem(icon: LucideIcons.package, label: 'Deliveries'),
+          GudbiNavItem(icon: LucideIcons.user, label: 'Profile'),
         ],
       ),
     );
@@ -93,15 +93,15 @@ void main() {
         key: form,
         child: Column(
           children: [
-            const GaarsiTextField(key: Key('focused'), label: 'Recipient name'),
-            const SizedBox(height: GaarsiSpacing.lg),
-            GaarsiTextField(
+            const GudbiTextField(key: Key('focused'), label: 'Recipient name'),
+            const SizedBox(height: GudbiSpacing.lg),
+            GudbiTextField(
               label: 'Phone number',
               prefixIcon: LucideIcons.phone,
               validator: (_) => 'Enter a Somaliland phone number',
             ),
-            const SizedBox(height: GaarsiSpacing.lg),
-            const GaarsiTextField(label: 'Notes', enabled: false),
+            const SizedBox(height: GudbiSpacing.lg),
+            const GudbiTextField(label: 'Notes', enabled: false),
           ],
         ),
       ),

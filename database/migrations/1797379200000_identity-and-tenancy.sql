@@ -1,13 +1,13 @@
--- GAARSI migration 002: identity and tenancy (task 50).
+-- GUDBI migration 002: identity and tenancy (task 50).
 -- Tables: users, companies, company_members, company_settings, drivers, refresh_tokens, audit_logs.
 -- Follows "11 · Database Design": UUID keys, timestamptz, created_at/updated_at, SRID 4326,
 -- ON DELETE RESTRICT for business data and CASCADE only for tokens.
--- Row-level security and the gaarsi_app runtime role come with the tenant isolation task.
+-- Row-level security and the gudbi_app runtime role come with the tenant isolation task.
 
 -- Up Migration
 
 -- Keeps updated_at current on every UPDATE.
-CREATE FUNCTION gaarsi_set_updated_at() RETURNS trigger
+CREATE FUNCTION gudbi_set_updated_at() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
   NEW.updated_at := now();
@@ -16,7 +16,7 @@ END
 $$;
 
 -- Rejects UPDATE and DELETE on append-only tables.
-CREATE FUNCTION gaarsi_append_only() RETURNS trigger
+CREATE FUNCTION gudbi_append_only() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
   RAISE EXCEPTION '% is append-only: % is not allowed', TG_TABLE_NAME, TG_OP
@@ -148,24 +148,24 @@ CREATE INDEX audit_logs_actor_created_idx ON audit_logs (actor_user_id, created_
 
 CREATE TRIGGER audit_logs_append_only
   BEFORE UPDATE OR DELETE ON audit_logs
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_append_only();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_append_only();
 -- TRUNCATE bypasses row triggers, so block it with a statement trigger.
 CREATE TRIGGER audit_logs_no_truncate
   BEFORE TRUNCATE ON audit_logs
-  FOR EACH STATEMENT EXECUTE FUNCTION gaarsi_append_only();
+  FOR EACH STATEMENT EXECUTE FUNCTION gudbi_append_only();
 
 CREATE TRIGGER users_set_updated_at BEFORE UPDATE ON users
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_set_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_set_updated_at();
 CREATE TRIGGER companies_set_updated_at BEFORE UPDATE ON companies
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_set_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_set_updated_at();
 CREATE TRIGGER company_members_set_updated_at BEFORE UPDATE ON company_members
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_set_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_set_updated_at();
 CREATE TRIGGER company_settings_set_updated_at BEFORE UPDATE ON company_settings
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_set_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_set_updated_at();
 CREATE TRIGGER drivers_set_updated_at BEFORE UPDATE ON drivers
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_set_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_set_updated_at();
 CREATE TRIGGER refresh_tokens_set_updated_at BEFORE UPDATE ON refresh_tokens
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_set_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_set_updated_at();
 
 -- Down Migration
 
@@ -176,5 +176,5 @@ DROP TABLE company_settings;
 DROP TABLE company_members;
 DROP TABLE companies;
 DROP TABLE users;
-DROP FUNCTION gaarsi_append_only();
-DROP FUNCTION gaarsi_set_updated_at();
+DROP FUNCTION gudbi_append_only();
+DROP FUNCTION gudbi_set_updated_at();

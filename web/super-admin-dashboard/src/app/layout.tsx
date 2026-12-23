@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'GAARSI Super Admin', template: '%s · GAARSI Super Admin' },
-  description: 'GAARSI - Smart Deliveries. Real-Time Tracking.',
+  title: { default: 'GUDBI Super Admin', template: '%s · GUDBI Super Admin' },
+  description: 'GUDBI - Smart Deliveries. Real-Time Tracking.',
   // Internal platform console: keep it out of search engines.
   robots: { index: false, follow: false },
 };

@@ -36,7 +36,7 @@ export function createAdminRouter(auth: AuthService, pool: pg.Pool): Router {
         drivers: number;
         drivers_online: number;
       };
-    }>('SELECT gaarsi_platform_stats() AS stats');
+    }>('SELECT gudbi_platform_stats() AS stats');
     const r = rows[0]!.stats;
     res.json({
       companies: { PENDING: 0, ACTIVE: 0, SUSPENDED: 0, REJECTED: 0, ...r.companies },

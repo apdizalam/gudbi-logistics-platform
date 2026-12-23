@@ -1,8 +1,8 @@
 {
-  "name": "@gaarsi/ui",
+  "name": "@gudbi/ui",
   "version": "0.1.0",
   "private": true,
-  "description": "Shared GAARSI React components for both web dashboards, built only on @gaarsi/ui-tokens.",
+  "description": "Shared GUDBI React components for both web dashboards, built only on @gudbi/ui-tokens.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

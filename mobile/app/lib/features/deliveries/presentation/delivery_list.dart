@@ -28,7 +28,7 @@ class DeliveryCard extends ConsumerWidget {
     final date = MaterialLocalizations.of(context)
         .formatMediumDate(d.createdAt);
     final meta = [?d.companyName, date].join(' · ');
-    return GaarsiCard(
+    return GudbiCard(
       onTap: () => context.push(
         isDriver ? Routes.driverDelivery(d.id) : Routes.customerDelivery(d.id),
       ),
@@ -47,35 +47,35 @@ class DeliveryCard extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     d.trackingCode,
-                    style: GaarsiTypography.codeText.copyWith(
-                      color: GaarsiColors.navy,
+                    style: GudbiTypography.codeText.copyWith(
+                      color: GudbiColors.navy,
                     ),
                   ),
                 ),
                 if (d.isDemo) ...[
                   const _DemoBadge(),
-                  const SizedBox(width: GaarsiSpacing.xs),
+                  const SizedBox(width: GudbiSpacing.xs),
                 ],
                 StatusPill(d.status),
               ],
             ),
-            const SizedBox(height: GaarsiSpacing.md),
+            const SizedBox(height: GudbiSpacing.md),
             _Place(
               icon: LucideIcons.mapPin,
               label: l10n.deliveryFrom,
               text: d.pickupText,
             ),
-            const SizedBox(height: GaarsiSpacing.sm),
+            const SizedBox(height: GudbiSpacing.sm),
             _Place(
               icon: LucideIcons.flag,
               label: l10n.deliveryTo,
               text: d.dropoffText,
             ),
-            const SizedBox(height: GaarsiSpacing.md),
+            const SizedBox(height: GudbiSpacing.md),
             Text(
               meta,
-              style: GaarsiTypography.caption.copyWith(
-                color: GaarsiColors.slate600,
+              style: GudbiTypography.caption.copyWith(
+                color: GudbiColors.slate600,
               ),
             ),
           ],
@@ -92,18 +92,18 @@ class _DemoBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: GaarsiColors.warningSurface,
-      borderRadius: BorderRadius.circular(GaarsiRadius.full),
+      color: GudbiColors.warningSurface,
+      borderRadius: BorderRadius.circular(GudbiRadius.full),
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: GaarsiSpacing.sm,
-        vertical: GaarsiSpacing.xxs,
+        horizontal: GudbiSpacing.sm,
+        vertical: GudbiSpacing.xxs,
       ),
       child: Text(
         context.l10n.demoBadge,
-        style: GaarsiTypography.caption.copyWith(
-          color: GaarsiColors.warningText,
+        style: GudbiTypography.caption.copyWith(
+          color: GudbiColors.warningText,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -122,19 +122,19 @@ class _Place extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Icon(icon, size: GaarsiSizes.iconMedium, color: GaarsiColors.slate500),
-      const SizedBox(width: GaarsiSpacing.sm),
+      Icon(icon, size: GudbiSizes.iconMedium, color: GudbiColors.slate500),
+      const SizedBox(width: GudbiSpacing.sm),
       Expanded(
         child: Text.rich(
           TextSpan(
             children: [
               TextSpan(
                 text: '$label  ',
-                style: GaarsiTypography.caption.copyWith(
-                  color: GaarsiColors.slate600,
+                style: GudbiTypography.caption.copyWith(
+                  color: GudbiColors.slate600,
                 ),
               ),
-              TextSpan(text: text, style: GaarsiTypography.bodySmall),
+              TextSpan(text: text, style: GudbiTypography.bodySmall),
             ],
           ),
           maxLines: 2,
@@ -153,7 +153,7 @@ class ListMessage extends StatelessWidget {
     required this.title,
     this.body,
     this.action,
-    this.iconColor = GaarsiColors.slate500,
+    this.iconColor = GudbiColors.slate500,
   });
 
   final IconData icon;
@@ -165,26 +165,26 @@ class ListMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(
-      horizontal: GaarsiSpacing.lg,
-      vertical: GaarsiSpacing.xxl,
+      horizontal: GudbiSpacing.lg,
+      vertical: GudbiSpacing.xxl,
     ),
     child: Column(
       children: [
-        Icon(icon, size: GaarsiSpacing.xxxl, color: iconColor),
-        const SizedBox(height: GaarsiSpacing.md),
-        Text(title, style: GaarsiTypography.h4, textAlign: TextAlign.center),
+        Icon(icon, size: GudbiSpacing.xxxl, color: iconColor),
+        const SizedBox(height: GudbiSpacing.md),
+        Text(title, style: GudbiTypography.h4, textAlign: TextAlign.center),
         if (body != null) ...[
-          const SizedBox(height: GaarsiSpacing.xs),
+          const SizedBox(height: GudbiSpacing.xs),
           Text(
             body!,
-            style: GaarsiTypography.bodySmall.copyWith(
-              color: GaarsiColors.slate600,
+            style: GudbiTypography.bodySmall.copyWith(
+              color: GudbiColors.slate600,
             ),
             textAlign: TextAlign.center,
           ),
         ],
         if (action != null) ...[
-          const SizedBox(height: GaarsiSpacing.lg),
+          const SizedBox(height: GudbiSpacing.lg),
           action!,
         ],
       ],
@@ -235,7 +235,7 @@ class DeliveryListSlivers extends ConsumerWidget {
       ),
       AsyncData(:final value) => SliverList.separated(
         itemCount: value.length,
-        separatorBuilder: (_, _) => const SizedBox(height: GaarsiSpacing.sm),
+        separatorBuilder: (_, _) => const SizedBox(height: GudbiSpacing.sm),
         itemBuilder: (_, i) =>
             DeliveryCard(value[i], key: Key('delivery-${value[i].id}')),
       ),
@@ -243,14 +243,14 @@ class DeliveryListSlivers extends ConsumerWidget {
         ListMessage(
           key: const Key('deliveries-error'),
           icon: LucideIcons.cloudOff,
-          iconColor: GaarsiColors.errorText,
+          iconColor: GudbiColors.errorText,
           title: errorTitle ?? l10n.deliveriesLoadFailed,
           body: messageFor(l10n, error),
-          action: GaarsiButton(
+          action: GudbiButton(
             key: const Key('deliveries-retry'),
             label: l10n.tryAgain,
             icon: LucideIcons.refreshCw,
-            variant: GaarsiButtonVariant.secondary,
+            variant: GudbiButtonVariant.secondary,
             expand: false,
             onPressed: onRetry ?? () => ref.invalidate(myDeliveriesProvider),
           ),
@@ -262,15 +262,15 @@ class DeliveryListSlivers extends ConsumerWidget {
 
   Widget _loading(AppLocalizations l10n) => Padding(
     key: const Key('deliveries-loading'),
-    padding: const EdgeInsets.symmetric(vertical: GaarsiSpacing.xxl),
+    padding: const EdgeInsets.symmetric(vertical: GudbiSpacing.xxl),
     child: Column(
       children: [
         const CircularProgressIndicator(),
-        const SizedBox(height: GaarsiSpacing.md),
+        const SizedBox(height: GudbiSpacing.md),
         Text(
           loadingText ?? l10n.deliveriesLoading,
-          style: GaarsiTypography.bodySmall.copyWith(
-            color: GaarsiColors.slate600,
+          style: GudbiTypography.bodySmall.copyWith(
+            color: GudbiColors.slate600,
           ),
         ),
       ],

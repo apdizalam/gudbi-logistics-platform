@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../tokens.dart';
 import '../typography.dart';
 
-/// "GAARSI" as text. The logo is not approved yet, so no symbol is drawn (brand doc §5).
-class GaarsiWordmark extends StatelessWidget {
-  const GaarsiWordmark({super.key, this.onDark = false, this.size = 28});
+/// "GUDBI" as text. The logo is not approved yet, so no symbol is drawn (brand doc §5).
+class GudbiWordmark extends StatelessWidget {
+  const GudbiWordmark({super.key, this.onDark = false, this.size = 28});
 
   /// White on navy or dark backgrounds; navy otherwise.
   final bool onDark;
@@ -15,14 +15,14 @@ class GaarsiWordmark extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       header: true,
-      label: 'GAARSI',
+      label: 'GUDBI',
       excludeSemantics: true,
       child: Text(
-        'GAARSI',
-        style: GaarsiTypography.wordmark.copyWith(
+        'GUDBI',
+        style: GudbiTypography.wordmark.copyWith(
           fontSize: size,
           height: 1.15,
-          color: onDark ? GaarsiColors.white : GaarsiColors.navy,
+          color: onDark ? GudbiColors.white : GudbiColors.navy,
         ),
       ),
     );

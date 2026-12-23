@@ -59,15 +59,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              GaarsiTextField(
+              GudbiTextField(
                 key: const Key('login-phone'),
                 controller: _phone,
                 keyboardType: TextInputType.phone,
                 label: l10n.phoneLabel,
                 validator: requireText(l10n),
               ),
-              const SizedBox(height: GaarsiSpacing.lg),
-              GaarsiTextField(
+              const SizedBox(height: GudbiSpacing.lg),
+              GudbiTextField(
                 key: const Key('login-password'),
                 controller: _password,
                 password: true,
@@ -75,15 +75,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 validator: requireText(l10n),
                 onSubmitted: (_) => _submit(),
               ),
-              const SizedBox(height: GaarsiSpacing.xl),
+              const SizedBox(height: GudbiSpacing.xl),
               FormErrorText(_error),
-              GaarsiButton(
+              GudbiButton(
                 key: const Key('login-submit'),
                 label: l10n.loginSubmit,
                 loading: _busy,
                 onPressed: _submit,
               ),
-              const SizedBox(height: GaarsiSpacing.sm),
+              const SizedBox(height: GudbiSpacing.sm),
               TextButton(
                 onPressed: () => context.go(Routes.register),
                 child: Text(l10n.loginToRegister),

@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// Brand name, not translated
   ///
   /// In en, this message translates to:
-  /// **'GAARSI'**
+  /// **'GUDBI'**
   String get appTitle;
 
   /// Brand tagline
@@ -296,13 +296,13 @@ abstract class AppLocalizations {
   /// Title for company and platform accounts
   ///
   /// In en, this message translates to:
-  /// **'Use the GAARSI web dashboard'**
+  /// **'Use the GUDBI web dashboard'**
   String get notSupportedTitle;
 
   /// Explanation for company and platform accounts
   ///
   /// In en, this message translates to:
-  /// **'This app is for customers and drivers. Company and platform accounts sign in to the GAARSI web dashboard instead.'**
+  /// **'This app is for customers and drivers. Company and platform accounts sign in to the GUDBI web dashboard instead.'**
   String get notSupportedBody;
 
   /// Validation: empty field
@@ -344,7 +344,7 @@ abstract class AppLocalizations {
   /// No connection
   ///
   /// In en, this message translates to:
-  /// **'Could not reach GAARSI. Check your connection and try again.'**
+  /// **'Could not reach GUDBI. Check your connection and try again.'**
   String get errorNetwork;
 
   /// Wrong login
@@ -476,7 +476,7 @@ abstract class AppLocalizations {
   /// App bar title of the driver shell
   ///
   /// In en, this message translates to:
-  /// **'GAARSI Driver'**
+  /// **'GUDBI Driver'**
   String get driverAppBar;
 
   /// Greeting at the top of the customer and driver home screens
@@ -767,12 +767,6 @@ abstract class AppLocalizations {
   /// **'For example: behind the central market, blue gate'**
   String get landmarkHint;
 
-  /// Validation: no pin and no description
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a spot on the map, choose a saved place or describe the place.'**
-  String get placeRequired;
-
   /// Validation: description too short
   ///
   /// In en, this message translates to:
@@ -970,12 +964,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get reviewNotes;
-
-  /// Note on the review screen while sending is not built
-  ///
-  /// In en, this message translates to:
-  /// **'The fee from the company and sending your request arrive in the next update.'**
-  String get reviewNextUpdate;
 
   /// Button on the review screen
   ///
@@ -1202,7 +1190,7 @@ abstract class AppLocalizations {
   /// Shown for a delivered delivery
   ///
   /// In en, this message translates to:
-  /// **'Delivered. Thank you for using GAARSI.'**
+  /// **'Delivered. Thank you for using GUDBI.'**
   String get deliveredBody;
 
   /// Driver card title
@@ -1265,7 +1253,7 @@ abstract class AppLocalizations {
   /// **'by {name}'**
   String timelineBy(String name);
 
-  /// A change made by GAARSI itself
+  /// A change made by GUDBI itself
   ///
   /// In en, this message translates to:
   /// **'automatically'**
@@ -1346,7 +1334,7 @@ abstract class AppLocalizations {
   /// Driver: delivered
   ///
   /// In en, this message translates to:
-  /// **'Delivered'**
+  /// **'Mark as delivered'**
   String get markDelivered;
 
   /// Driver: failed
@@ -1430,7 +1418,7 @@ abstract class AppLocalizations {
   /// Outside service area
   ///
   /// In en, this message translates to:
-  /// **'One of the places is outside the area GAARSI serves.'**
+  /// **'One of the places is outside the area GUDBI serves.'**
   String get errorOutsideArea;
 
   /// Company not available
@@ -1475,18 +1463,6 @@ abstract class AppLocalizations {
   /// **'Put a pin on the map or choose a saved place, so the fee can be worked out.'**
   String get placePinRequired;
 
-  /// Tracking code label
-  ///
-  /// In en, this message translates to:
-  /// **'Tracking code'**
-  String get trackingCodeLabel;
-
-  /// Phone label
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get callLabel;
-
   /// Small note that the screen refreshes
   ///
   /// In en, this message translates to:
@@ -1514,13 +1490,13 @@ abstract class AppLocalizations {
   /// Under the map before the first driver position arrives
   ///
   /// In en, this message translates to:
-  /// **'Waiting for the driver\'s position'**
+  /// **'Waiting for the driver’s first position'**
   String get waitingForDriverPosition;
 
   /// Under the map while the socket is down and the app polls
   ///
   /// In en, this message translates to:
-  /// **'Live connection lost. Checking every 10 seconds.'**
+  /// **'Live connection lost. Checking for updates every 10 seconds.'**
   String get liveConnectionLost;
 
   /// Accessibility label of the driver's marker on the map
@@ -1556,7 +1532,7 @@ abstract class AppLocalizations {
   /// Driver home card: why location is needed (PRV-01)
   ///
   /// In en, this message translates to:
-  /// **'GAARSI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.'**
+  /// **'GUDBI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.'**
   String get sharingPermissionBody;
 
   /// Button: asks for the location permission
@@ -1568,7 +1544,7 @@ abstract class AppLocalizations {
   /// Driver home card when the permission was denied for good
   ///
   /// In en, this message translates to:
-  /// **'Location is blocked for GAARSI. Turn it on in Settings to share your trip.'**
+  /// **'Location is blocked for GUDBI. Turn it on in Settings to share your trip.'**
   String get sharingBlockedBody;
 
   /// Button: opens the system settings
@@ -1588,6 +1564,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on location'**
   String get turnOnLocation;
+
+  /// Accessible name of the wordmark on onboarding, which opens the about sheet
+  ///
+  /// In en, this message translates to:
+  /// **'About GUDBI'**
+  String get aboutGudbi;
+
+  /// What GUDBI is, in the about sheet on onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'GUDBI is a delivery and logistics platform: customers request deliveries from registered delivery companies, and the companies’ drivers carry them out.'**
+  String get aboutBody;
+
+  /// Skips to the last onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Onboarding page 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Request a delivery'**
+  String get onboardingSendTitle;
+
+  /// Onboarding page 1 text: what requesting involves
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a delivery company, mark the pickup and the destination on the map, and send your request.'**
+  String get onboardingSendBody;
+
+  /// Onboarding page 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Follow it on the map'**
+  String get onboardingTrackTitle;
+
+  /// Onboarding page 2 text: live tracking, only while the driver shares their location
+  ///
+  /// In en, this message translates to:
+  /// **'Once a driver accepts, see where they are whenever their location is shared, with the road distance left and an estimated arrival time.'**
+  String get onboardingTrackBody;
+
+  /// Onboarding page 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Know when it’s delivered'**
+  String get onboardingArrivalTitle;
+
+  /// Onboarding page 3 text: the delivered status is confirmed by the driver (no PIN or signature)
+  ///
+  /// In en, this message translates to:
+  /// **'When the driver confirms the handover in the app, your delivery shows as Delivered straight away.'**
+  String get onboardingArrivalBody;
+
+  /// Before the Log in link on onboarding; drivers log in with the account their company created
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get welcomeHaveAccount;
+
+  /// Screen-reader text for the page dots
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String pageOf(int current, int total);
+
+  /// Customer home greeting when the name is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get greetingNoName;
+
+  /// Main action on the customer home: starts a delivery request
+  ///
+  /// In en, this message translates to:
+  /// **'Send a parcel'**
+  String get sendParcel;
+
+  /// Opens the Deliveries tab from the customer home
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// Action on a home card when the driver position can be followed
+  ///
+  /// In en, this message translates to:
+  /// **'Track parcel'**
+  String get trackParcel;
+
+  /// Action on a home card before tracking starts
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get viewDetails;
+
+  /// What happens next, status Assigned
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to a driver. Waiting for them to accept.'**
+  String get nextAssigned;
+
+  /// What happens next, status Accepted
+  ///
+  /// In en, this message translates to:
+  /// **'The driver accepted and is heading to the pickup.'**
+  String get nextAccepted;
+
+  /// What happens next, status Picked up
+  ///
+  /// In en, this message translates to:
+  /// **'The driver has collected your parcel.'**
+  String get nextPickedUp;
+
+  /// What happens next, status In transit
+  ///
+  /// In en, this message translates to:
+  /// **'Your parcel is on its way to the recipient.'**
+  String get nextInTransit;
+
+  /// Tracking panel heading before the parcel is collected
+  ///
+  /// In en, this message translates to:
+  /// **'Driver heading to the pickup'**
+  String get legToPickup;
+
+  /// Tracking panel heading after the parcel is collected
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel on its way to the recipient'**
+  String get legToRecipient;
+
+  /// Estimated time left, less than one minute
+  ///
+  /// In en, this message translates to:
+  /// **'Under a minute'**
+  String get etaUnderMinute;
+
+  /// Estimated time left in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String etaMinutes(int minutes);
+
+  /// Estimated time left over an hour
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String etaHoursMinutes(int hours, int minutes);
+
+  /// Road distance left, kilometres with one decimal
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km left by road'**
+  String remainingKm(String km);
+
+  /// Road distance left under 1 km
+  ///
+  /// In en, this message translates to:
+  /// **'{metres} m left by road'**
+  String remainingM(int metres);
+
+  /// Clock time the driver should reach the stop
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated arrival {time}'**
+  String arrivesAround(String time);
+
+  /// Explains that the arrival time is an estimate
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from the road distance and typical speeds. Traffic and stops can change it.'**
+  String get estimateNote;
+
+  /// Screen-reader text for the progress bar of the current leg
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of this leg driven'**
+  String legProgress(int percent);
+
+  /// Freshness of the driver position, under 10 seconds
+  ///
+  /// In en, this message translates to:
+  /// **'Driver position updated just now'**
+  String get updatedJustNow;
+
+  /// Freshness of the driver position, in seconds
+  ///
+  /// In en, this message translates to:
+  /// **'Driver position updated {seconds} s ago'**
+  String updatedSecondsAgo(int seconds);
+
+  /// Freshness of the driver position, in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Driver position updated {minutes} min ago'**
+  String updatedMinutesAgo(int minutes);
+
+  /// Shown when the last position is over two minutes old
+  ///
+  /// In en, this message translates to:
+  /// **'No recent update from the driver'**
+  String get staleTitle;
+
+  /// Explains that no estimate is shown from an old position
+  ///
+  /// In en, this message translates to:
+  /// **'Last known position at {time}. The estimate returns when a new position arrives.'**
+  String staleBody(String time);
+
+  /// Road routing is not available on the server
+  ///
+  /// In en, this message translates to:
+  /// **'An arrival estimate is not available right now. The driver’s position is still shown.'**
+  String get routingUnavailable;
+
+  /// The driver or the stop is off the mapped roads
+  ///
+  /// In en, this message translates to:
+  /// **'No road route was found from the driver’s position, so there is no estimate.'**
+  String get noRoadRoute;
+
+  /// The route was recalculated after the driver left it
+  ///
+  /// In en, this message translates to:
+  /// **'The driver took a different road. Route updated.'**
+  String get rerouted;
+
+  /// A refresh of the estimate failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh the estimate. Showing the last one.'**
+  String get estimateRefreshFailed;
+
+  /// Map button: keep the driver in the centre
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the driver'**
+  String get cameraFollow;
+
+  /// Map button: fit the driver, the route and the stop
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole route'**
+  String get cameraOverview;
+
+  /// Title of the delivered receipt
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel delivered'**
+  String get parcelDelivered;
+
+  /// Delivered receipt: the destination
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to {place}'**
+  String deliveredTo(String place);
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Motorcycle'**
+  String get vehicleMotorcycle;
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Bicycle'**
+  String get vehicleBicycle;
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Car'**
+  String get vehicleCar;
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Van'**
+  String get vehicleVan;
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Truck'**
+  String get vehicleTruck;
+
+  /// Vehicle kind the app does not recognise
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicleOther;
+
+  /// Note on the map while the first tiles load
+  ///
+  /// In en, this message translates to:
+  /// **'Loading map…'**
+  String get mapLoading;
+
+  /// Map tiles failed and none loaded
+  ///
+  /// In en, this message translates to:
+  /// **'The map could not load. Check the internet connection.'**
+  String get mapTilesFailed;
+
+  /// Some map tiles failed
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the map did not load'**
+  String get mapTilesPartial;
+
+  /// Map button
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomIn;
+
+  /// Map button
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOut;
+
+  /// Map button: open the map full screen
+  ///
+  /// In en, this message translates to:
+  /// **'Full-screen map'**
+  String get mapFullScreen;
+
+  /// Map button: leave full screen
+  ///
+  /// In en, this message translates to:
+  /// **'Close the full-screen map'**
+  String get mapCloseFullScreen;
+
+  /// Map button on the driver's map: keep me in the centre
+  ///
+  /// In en, this message translates to:
+  /// **'Follow my position'**
+  String get cameraFollowMe;
+
+  /// Button: phone the driver or customer
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callAction;
+
+  /// Button: text the driver or customer
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get messageAction;
+
+  /// The dialer or messages app could not open
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot open calls or messages.'**
+  String get contactFailed;
+
+  /// Accessibility label of the tracking sheet's handle
+  ///
+  /// In en, this message translates to:
+  /// **'Drag up for details'**
+  String get sheetHandle;
+
+  /// Timeline note: the delivery went back to pending and was assigned again
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned again to a driver'**
+  String get stepReassigned;
+
+  /// Timeline: a step the delivery never reached because it ended
+  ///
+  /// In en, this message translates to:
+  /// **'Not reached'**
+  String get stepNotReached;
+
+  /// Driver map: GUDBI does not have turn instructions
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the highlighted road. Turn-by-turn directions are not available yet.'**
+  String get noTurnGuidance;
+
+  /// Expandable list of every recorded event of the delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Full history'**
+  String get timelineAllEvents;
 }
 
 class _AppLocalizationsDelegate

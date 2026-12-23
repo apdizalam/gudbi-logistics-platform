@@ -1,13 +1,16 @@
-// One-time local database setup for GAARSI (native PostgreSQL 16 + PostGIS on Windows).
+// One-time local database setup for GUDBI (native PostgreSQL 16 + PostGIS on Windows).
 //
 //   node scripts/setup-local-db.mjs
 //
 // - Asks for the `postgres` superuser password (hidden input; used only for this run).
-// - Creates or updates the role gaarsi_owner with a newly generated random password.
-// - Creates the databases gaarsi_dev and gaarsi_test (owned by gaarsi_owner) and enables PostGIS.
+// - Renames an existing GAARSI setup in place (roles gaarsi_owner/gaarsi_app, databases
+//   gaarsi_dev/gaarsi_test become gudbi_*; data, ownership and grants are kept).
+// - Creates or updates the role gudbi_owner with a newly generated random password.
+// - Creates the databases gudbi_dev and gudbi_test (owned by gudbi_owner) and enables PostGIS
+//   and pgRouting (road routing for delivery ETAs).
 // - Writes DATABASE_URL and TEST_DATABASE_URL into the repo-root .env (gitignored).
 // No password is printed or passed on a command line. Safe to run again: it rotates the
-// gaarsi_owner password and rewrites the two .env lines.
+// gudbi_owner password and rewrites the two .env lines.
 import { spawnSync } from 'node:child_process';
 import { randomInt } from 'node:crypto';
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -102,33 +105,55 @@ async function main() {
   const ownerPassword = generatePassword();
   const appPassword = generatePassword();
   const sql = `
+-- Rename from GAARSI: an existing setup keeps its roles, grants, databases and data, renamed in
+-- place. Renaming a database needs nobody connected to it (stop the backend first).
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gaarsi_owner') THEN
-    CREATE ROLE gaarsi_owner LOGIN PASSWORD '${ownerPassword}';
-  ELSE
-    ALTER ROLE gaarsi_owner WITH LOGIN PASSWORD '${ownerPassword}';
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gaarsi_owner')
+     AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gudbi_owner') THEN
+    ALTER ROLE gaarsi_owner RENAME TO gudbi_owner;
   END IF;
-  -- The backend's runtime role: owns nothing, gets table privileges from the migrations.
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gaarsi_app') THEN
-    CREATE ROLE gaarsi_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '${appPassword}';
-  ELSE
-    ALTER ROLE gaarsi_app WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '${appPassword}';
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gaarsi_app')
+     AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gudbi_app') THEN
+    ALTER ROLE gaarsi_app RENAME TO gudbi_app;
   END IF;
 END
 $$;
-SELECT 'CREATE DATABASE gaarsi_dev OWNER gaarsi_owner'
-  WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'gaarsi_dev')\\gexec
-SELECT 'CREATE DATABASE gaarsi_test OWNER gaarsi_owner'
-  WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'gaarsi_test')\\gexec
-\\c gaarsi_dev
+SELECT 'ALTER DATABASE gaarsi_dev RENAME TO gudbi_dev'
+  WHERE EXISTS (SELECT FROM pg_database WHERE datname = 'gaarsi_dev')
+    AND NOT EXISTS (SELECT FROM pg_database WHERE datname = 'gudbi_dev')\\gexec
+SELECT 'ALTER DATABASE gaarsi_test RENAME TO gudbi_test'
+  WHERE EXISTS (SELECT FROM pg_database WHERE datname = 'gaarsi_test')
+    AND NOT EXISTS (SELECT FROM pg_database WHERE datname = 'gudbi_test')\\gexec
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gudbi_owner') THEN
+    CREATE ROLE gudbi_owner LOGIN PASSWORD '${ownerPassword}';
+  ELSE
+    ALTER ROLE gudbi_owner WITH LOGIN PASSWORD '${ownerPassword}';
+  END IF;
+  -- The backend's runtime role: owns nothing, gets table privileges from the migrations.
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gudbi_app') THEN
+    CREATE ROLE gudbi_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '${appPassword}';
+  ELSE
+    ALTER ROLE gudbi_app WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '${appPassword}';
+  END IF;
+END
+$$;
+SELECT 'CREATE DATABASE gudbi_dev OWNER gudbi_owner'
+  WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'gudbi_dev')\\gexec
+SELECT 'CREATE DATABASE gudbi_test OWNER gudbi_owner'
+  WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'gudbi_test')\\gexec
+\\c gudbi_dev
 CREATE EXTENSION IF NOT EXISTS postgis;
-\\c gaarsi_test
+CREATE EXTENSION IF NOT EXISTS pgrouting;
+\\c gudbi_test
 CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgrouting;
 `;
   runPsql(superPassword, sql, [ownerPassword, appPassword]);
   console.log(
-    'Roles gaarsi_owner and gaarsi_app ready; databases gaarsi_dev and gaarsi_test ready with PostGIS.',
+    'Roles gudbi_owner and gudbi_app ready; databases gudbi_dev and gudbi_test ready with PostGIS and pgRouting.',
   );
 
   if (!existsSync(envPath)) {
@@ -136,12 +161,12 @@ CREATE EXTENSION IF NOT EXISTS postgis;
     console.log('Created .env from .env.example.');
   }
   const lines = readFileSync(envPath, 'utf8').replace(/\r\n/g, '\n').split('\n');
-  const base = `postgresql://gaarsi_owner:${ownerPassword}@${HOST}:${PORT}`;
-  setEnvLine(lines, 'DATABASE_URL', `${base}/gaarsi_dev`);
-  setEnvLine(lines, 'TEST_DATABASE_URL', `${base}/gaarsi_test`);
-  const appBase = `postgresql://gaarsi_app:${appPassword}@${HOST}:${PORT}`;
-  setEnvLine(lines, 'APP_DATABASE_URL', `${appBase}/gaarsi_dev`);
-  setEnvLine(lines, 'TEST_APP_DATABASE_URL', `${appBase}/gaarsi_test`);
+  const base = `postgresql://gudbi_owner:${ownerPassword}@${HOST}:${PORT}`;
+  setEnvLine(lines, 'DATABASE_URL', `${base}/gudbi_dev`);
+  setEnvLine(lines, 'TEST_DATABASE_URL', `${base}/gudbi_test`);
+  const appBase = `postgresql://gudbi_app:${appPassword}@${HOST}:${PORT}`;
+  setEnvLine(lines, 'APP_DATABASE_URL', `${appBase}/gudbi_dev`);
+  setEnvLine(lines, 'TEST_APP_DATABASE_URL', `${appBase}/gudbi_test`);
   writeFileSync(envPath, lines.join('\n'));
   console.log(
     'Wrote DATABASE_URL, TEST_DATABASE_URL, APP_DATABASE_URL and TEST_APP_DATABASE_URL to .env (passwords not shown).',

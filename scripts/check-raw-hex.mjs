@@ -1,5 +1,5 @@
 // Fails if a dashboard source file contains a raw hex colour. Colours must come from
-// @gaarsi/ui-tokens (packages/ui-tokens), the only place raw values are allowed.
+// @gudbi/ui-tokens (packages/ui-tokens), the only place raw values are allowed.
 // Usage: node scripts/check-raw-hex.mjs [dir ...]   (default: web)
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
@@ -31,7 +31,7 @@ for (const root of roots) {
 }
 
 if (hits.length) {
-  console.error(`Raw hex colours found (use @gaarsi/ui-tokens instead):\n${hits.join('\n')}`);
+  console.error(`Raw hex colours found (use @gudbi/ui-tokens instead):\n${hits.join('\n')}`);
   process.exit(1);
 }
 console.log(`No raw hex colours in ${roots.join(', ')}.`);

@@ -13,6 +13,10 @@ import 'my_deliveries.dart';
 /// (NFR-04). Connected, positions arrive within a second or two (PERF-02).
 const livePollEvery = Duration(seconds: 10);
 
+/// While the live connection is down, the delivery itself (its status) is reloaded every
+/// this many position polls.
+const statusPollEveryTicks = 3;
+
 /// FR-CUS-04: the driver's latest position for a delivery on screen. Follows the delivery's
 /// room while watched; falls back to polling when the socket is down; reloads after a
 /// reconnect. Null until the first position, and outside the active statuses (PRV-02).
@@ -35,7 +39,14 @@ class LiveTracking extends Notifier<DriverPosition?> {
     Future<void> load() async {
       try {
         final position = await repo.location(token, id);
-        if (ref.mounted) state = position;
+        if (!ref.mounted) return;
+        // The REST answer may be older than a position pushed meanwhile. A null answer
+        // means the delivery is no longer shared (PRV-02): the position goes.
+        if (position == null && state != null) {
+          // Sharing ended: the delivery was most likely delivered, failed or cancelled.
+          ref.invalidate(deliveryDetailProvider(id));
+        }
+        if (position == null || position.isNewerThan(state)) state = position;
       } catch (_) {
         // Keep the last position; the next poll or push tries again.
       }
@@ -46,7 +57,7 @@ class LiveTracking extends Notifier<DriverPosition?> {
       final sub = realtime.events.listen((event) {
         switch (event) {
           case DeliveryLocationChanged(:final deliveryId, :final position)
-              when deliveryId == id:
+              when deliveryId == id && position.isNewerThan(state):
             state = position;
           case RealtimeReconnected():
             unawaited(load());
@@ -59,8 +70,14 @@ class LiveTracking extends Notifier<DriverPosition?> {
         realtime.leaveDelivery(id);
       });
     }
+    var ticks = 0;
     final poll = Timer.periodic(livePollEvery, (_) {
-      if (realtime == null || !realtime.isConnected) unawaited(load());
+      if (realtime != null && realtime.isConnected) return;
+      unawaited(load());
+      // Without the socket no status change is pushed either: check the delivery too.
+      if (++ticks % statusPollEveryTicks == 0) {
+        ref.invalidate(deliveryDetailProvider(id));
+      }
     });
     ref.onDispose(poll.cancel);
     Future.microtask(load);

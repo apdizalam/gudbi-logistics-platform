@@ -3,7 +3,7 @@
 --
 -- Drivers send their position only while one of their deliveries is ACCEPTED, PICKED_UP or
 -- IN_TRANSIT (checked by the service). Raw points are kept for 30 days (PRV-03), then removed by
--- gaarsi_purge_location_points(); the delivery keeps its distance and timeline.
+-- gudbi_purge_location_points(); the delivery keeps its distance and timeline.
 
 CREATE TABLE location_points (
   id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -25,15 +25,15 @@ CREATE TABLE location_points (
 CREATE INDEX location_points_delivery_recorded_idx ON location_points (delivery_id, recorded_at DESC);
 CREATE INDEX location_points_created_idx ON location_points (created_at);
 
-GRANT SELECT, INSERT ON location_points TO gaarsi_app;
+GRANT SELECT, INSERT ON location_points TO gudbi_app;
 ALTER TABLE location_points ENABLE ROW LEVEL SECURITY;
 CREATE POLICY tenant_all ON location_points
-  USING (company_id = gaarsi_current_company_id())
-  WITH CHECK (company_id = gaarsi_current_company_id());
+  USING (company_id = gudbi_current_company_id())
+  WITH CHECK (company_id = gudbi_current_company_id());
 
 -- FR-CUS-04 / PRV-02: the latest driver position of one delivery, for its customer (who has no
 -- company scope) or its company, and only while the delivery is active.
-CREATE FUNCTION gaarsi_delivery_location(p_delivery uuid)
+CREATE FUNCTION gudbi_delivery_location(p_delivery uuid)
   RETURNS TABLE (status text, lat double precision, lng double precision,
                  heading real, recorded_at timestamptz)
   LANGUAGE sql STABLE SECURITY DEFINER
@@ -50,13 +50,13 @@ CREATE FUNCTION gaarsi_delivery_location(p_delivery uuid)
       WHERE delivery_id = d.id ORDER BY recorded_at DESC LIMIT 1
     ) lp ON true
     WHERE d.id = p_delivery
-      AND (d.customer_id = gaarsi_current_user_id() OR d.company_id = gaarsi_current_company_id())
+      AND (d.customer_id = gudbi_current_user_id() OR d.company_id = gudbi_current_company_id())
   $$;
-REVOKE EXECUTE ON FUNCTION gaarsi_delivery_location(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION gaarsi_delivery_location(uuid) TO gaarsi_app;
+REVOKE EXECUTE ON FUNCTION gudbi_delivery_location(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION gudbi_delivery_location(uuid) TO gudbi_app;
 
 -- PRV-03: removes raw points older than 30 days, in batches. Returns how many went.
-CREATE FUNCTION gaarsi_purge_location_points(p_limit integer DEFAULT 5000)
+CREATE FUNCTION gudbi_purge_location_points(p_limit integer DEFAULT 5000)
   RETURNS integer
   LANGUAGE sql VOLATILE SECURITY DEFINER
   SET search_path = public, pg_temp
@@ -72,10 +72,10 @@ CREATE FUNCTION gaarsi_purge_location_points(p_limit integer DEFAULT 5000)
     )
     SELECT count(*)::integer FROM gone
   $$;
-REVOKE EXECUTE ON FUNCTION gaarsi_purge_location_points(integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION gaarsi_purge_location_points(integer) TO gaarsi_app;
+REVOKE EXECUTE ON FUNCTION gudbi_purge_location_points(integer) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION gudbi_purge_location_points(integer) TO gudbi_app;
 
 -- Down Migration
-DROP FUNCTION gaarsi_purge_location_points(integer);
-DROP FUNCTION gaarsi_delivery_location(uuid);
+DROP FUNCTION gudbi_purge_location_points(integer);
+DROP FUNCTION gudbi_delivery_location(uuid);
 DROP TABLE location_points;

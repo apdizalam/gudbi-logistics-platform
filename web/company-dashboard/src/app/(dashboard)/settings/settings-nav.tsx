@@ -1,4 +1,4 @@
-import { cn, focusRing } from '@gaarsi/ui';
+import { cn, focusRing } from '@gudbi/ui';
 import Link from 'next/link';
 
 const SECTIONS = [

@@ -3,12 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../tokens.dart';
 
 /// White card with a slate border; tappable when [onTap] is set (whole card is the target).
-class GaarsiCard extends StatelessWidget {
-  const GaarsiCard({
+class GudbiCard extends StatelessWidget {
+  const GudbiCard({
     super.key,
     required this.child,
     this.onTap,
-    this.padding = const EdgeInsets.all(GaarsiSpacing.lg),
+    this.padding = const EdgeInsets.all(GudbiSpacing.lg),
     this.semanticLabel,
   });
 
@@ -32,7 +32,7 @@ class GaarsiCard extends StatelessWidget {
                 onTap: onTap,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
-                    minHeight: GaarsiSizes.minTouchTarget,
+                    minHeight: GudbiSizes.minTouchTarget,
                   ),
                   child: body,
                 ),

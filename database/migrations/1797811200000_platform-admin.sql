@@ -10,12 +10,12 @@ CREATE TABLE platform_config (
   updated_by uuid REFERENCES users (id) ON DELETE RESTRICT,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
-GRANT SELECT, INSERT, UPDATE ON platform_config TO gaarsi_app;
+GRANT SELECT, INSERT, UPDATE ON platform_config TO gudbi_app;
 
--- FR-ADM-05: platform users with their company memberships. Like gaarsi_admin_companies(), a
+-- FR-ADM-05: platform users with their company memberships. Like gudbi_admin_companies(), a
 -- read-only SECURITY DEFINER function, so the app role gets no general way around the
 -- membership and company policies. Called only behind the SUPER_ADMIN guard.
-CREATE FUNCTION gaarsi_admin_users(p_id uuid, p_query text, p_role text, p_status text)
+CREATE FUNCTION gudbi_admin_users(p_id uuid, p_query text, p_role text, p_status text)
   RETURNS json
   LANGUAGE sql STABLE SECURITY DEFINER
   SET search_path = public, pg_temp
@@ -51,12 +51,12 @@ CREATE FUNCTION gaarsi_admin_users(p_id uuid, p_query text, p_role text, p_statu
       LIMIT 200
     ) r
   $$;
-REVOKE EXECUTE ON FUNCTION gaarsi_admin_users(uuid, text, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION gaarsi_admin_users(uuid, text, text, text) TO gaarsi_app;
+REVOKE EXECUTE ON FUNCTION gudbi_admin_users(uuid, text, text, text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION gudbi_admin_users(uuid, text, text, text) TO gudbi_app;
 
 -- FR-ADM-08: the whole audit log with filters, newest first, a page at a time (keyset on
 -- created_at, id). Read-only, like the functions above; tenants still see only their own entries.
-CREATE FUNCTION gaarsi_admin_audit_logs(
+CREATE FUNCTION gudbi_admin_audit_logs(
   p_action text, p_actor text, p_company uuid, p_from timestamptz, p_to timestamptz,
   p_before_at timestamptz, p_before_id uuid, p_limit integer)
   RETURNS json
@@ -88,13 +88,13 @@ CREATE FUNCTION gaarsi_admin_audit_logs(
       LIMIT least(greatest(p_limit, 1), 100)
     ) r
   $$;
-REVOKE EXECUTE ON FUNCTION gaarsi_admin_audit_logs(text, text, uuid, timestamptz, timestamptz,
+REVOKE EXECUTE ON FUNCTION gudbi_admin_audit_logs(text, text, uuid, timestamptz, timestamptz,
   timestamptz, uuid, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION gaarsi_admin_audit_logs(text, text, uuid, timestamptz, timestamptz,
-  timestamptz, uuid, integer) TO gaarsi_app;
+GRANT EXECUTE ON FUNCTION gudbi_admin_audit_logs(text, text, uuid, timestamptz, timestamptz,
+  timestamptz, uuid, integer) TO gudbi_app;
 
 -- Down Migration
-DROP FUNCTION gaarsi_admin_audit_logs(text, text, uuid, timestamptz, timestamptz, timestamptz,
+DROP FUNCTION gudbi_admin_audit_logs(text, text, uuid, timestamptz, timestamptz, timestamptz,
   uuid, integer);
-DROP FUNCTION gaarsi_admin_users(uuid, text, text, text);
+DROP FUNCTION gudbi_admin_users(uuid, text, text, text);
 DROP TABLE platform_config;

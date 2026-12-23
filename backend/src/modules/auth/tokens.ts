@@ -4,8 +4,8 @@ import { jwtVerify, SignJWT } from 'jose';
 export const ACCESS_TOKEN_TTL_SECONDS = 15 * 60; // FR-AUTH-02: 15 minutes
 export const REFRESH_TOKEN_TTL_DAYS = 30; // FR-AUTH-02: 30 days
 
-const ISSUER = 'gaarsi-api';
-const AUDIENCE = 'gaarsi';
+const ISSUER = 'gudbi-api';
+const AUDIENCE = 'gudbi';
 
 export interface TokenSecrets {
   accessSecret: string;

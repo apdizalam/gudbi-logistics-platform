@@ -3,131 +3,126 @@ import 'package:material_ui/material_ui.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
-/// Material 3 light theme from the GAARSI tokens (the MVP is light only; dark tokens later).
+/// Material 3 light theme from the GUDBI tokens (the MVP is light only; dark tokens later).
 abstract final class AppTheme {
   static ThemeData get light {
     const scheme = ColorScheme.light(
-      primary: GaarsiColors.navy,
-      onPrimary: GaarsiColors.white,
-      primaryContainer: GaarsiColors.navySurface,
-      onPrimaryContainer: GaarsiColors.navy,
-      secondary: GaarsiColors.orange,
-      onSecondary: GaarsiColors.navy, // never white on orange
-      secondaryContainer: GaarsiColors.orangeSurface,
-      onSecondaryContainer: GaarsiColors.navy,
-      surface: GaarsiColors.white,
-      onSurface: GaarsiColors.slate900,
-      onSurfaceVariant: GaarsiColors.slate600,
-      surfaceContainerHighest: GaarsiColors.slate100,
-      error: GaarsiColors.errorText,
-      onError: GaarsiColors.white,
-      outline: GaarsiColors.slate200,
-      outlineVariant: GaarsiColors.slate200,
+      primary: GudbiColors.navy,
+      onPrimary: GudbiColors.white,
+      primaryContainer: GudbiColors.navySurface,
+      onPrimaryContainer: GudbiColors.navy,
+      secondary: GudbiColors.orange,
+      onSecondary: GudbiColors.navy, // never white on orange
+      secondaryContainer: GudbiColors.orangeSurface,
+      onSecondaryContainer: GudbiColors.navy,
+      surface: GudbiColors.white,
+      onSurface: GudbiColors.slate900,
+      onSurfaceVariant: GudbiColors.slate600,
+      surfaceContainerHighest: GudbiColors.slate100,
+      error: GudbiColors.errorText,
+      onError: GudbiColors.white,
+      outline: GudbiColors.slate200,
+      outlineVariant: GudbiColors.slate200,
     );
     const roundedMd = RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(GaarsiRadius.md)),
+      borderRadius: BorderRadius.all(Radius.circular(GudbiRadius.md)),
     );
-    const minButton = Size(
-      GaarsiSizes.minTouchTarget,
-      GaarsiSizes.controlLarge,
-    );
-    const buttonPadding = EdgeInsets.symmetric(horizontal: GaarsiSpacing.xl);
+    const minButton = Size(GudbiSizes.minTouchTarget, GudbiSizes.controlLarge);
+    const buttonPadding = EdgeInsets.symmetric(horizontal: GudbiSpacing.xl);
 
     OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
         OutlineInputBorder(
-          borderRadius: const BorderRadius.all(
-            Radius.circular(GaarsiRadius.sm),
-          ),
+          borderRadius: const BorderRadius.all(Radius.circular(GudbiRadius.sm)),
           borderSide: BorderSide(color: color, width: width),
         );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamily: GaarsiTypography.body,
-      textTheme: GaarsiTypography.textTheme,
-      scaffoldBackgroundColor: GaarsiColors.slate50,
+      fontFamily: GudbiTypography.body,
+      textTheme: GudbiTypography.textTheme,
+      scaffoldBackgroundColor: GudbiColors.slate50,
       materialTapTargetSize: MaterialTapTargetSize.padded,
       appBarTheme: AppBarTheme(
-        backgroundColor: GaarsiColors.navy,
-        foregroundColor: GaarsiColors.white,
+        backgroundColor: GudbiColors.navy,
+        foregroundColor: GudbiColors.white,
         elevation: 0,
-        titleTextStyle: GaarsiTypography.h4.copyWith(color: GaarsiColors.white),
+        titleTextStyle: GudbiTypography.h4.copyWith(color: GudbiColors.white),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: GaarsiColors.orange,
-          foregroundColor: GaarsiColors.navy, // never white on orange
-          disabledBackgroundColor: GaarsiColors.slate200,
-          disabledForegroundColor: GaarsiColors.slate600,
+          backgroundColor: GudbiColors.orange,
+          foregroundColor: GudbiColors.navy, // never white on orange
+          disabledBackgroundColor: GudbiColors.slate200,
+          disabledForegroundColor: GudbiColors.slate600,
           minimumSize: minButton,
           padding: buttonPadding,
-          textStyle: GaarsiTypography.button,
+          textStyle: GudbiTypography.button,
           shape: roundedMd,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: GaarsiColors.navy,
-          side: const BorderSide(color: GaarsiColors.navy),
+          foregroundColor: GudbiColors.navy,
+          side: const BorderSide(color: GudbiColors.navy),
           minimumSize: minButton,
           padding: buttonPadding,
-          textStyle: GaarsiTypography.button,
+          textStyle: GudbiTypography.button,
           shape: roundedMd,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: GaarsiColors.navy,
+          foregroundColor: GudbiColors.navy,
           minimumSize: minButton,
-          textStyle: GaarsiTypography.button,
+          textStyle: GudbiTypography.button,
           shape: roundedMd,
         ),
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: GaarsiColors.white,
+        fillColor: GudbiColors.white,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: GaarsiSpacing.lg,
-          vertical: GaarsiSpacing.md,
+          horizontal: GudbiSpacing.lg,
+          vertical: GudbiSpacing.md,
         ),
-        labelStyle: GaarsiTypography.bodyMedium.copyWith(
-          color: GaarsiColors.slate500,
+        labelStyle: GudbiTypography.bodyMedium.copyWith(
+          color: GudbiColors.slate500,
         ),
-        floatingLabelStyle: GaarsiTypography.bodySmall.copyWith(
-          color: GaarsiColors.navy,
+        floatingLabelStyle: GudbiTypography.bodySmall.copyWith(
+          color: GudbiColors.navy,
         ),
-        helperStyle: GaarsiTypography.caption.copyWith(
-          color: GaarsiColors.slate500,
+        helperStyle: GudbiTypography.caption.copyWith(
+          color: GudbiColors.slate500,
         ),
-        errorStyle: GaarsiTypography.caption.copyWith(
-          color: GaarsiColors.errorText,
+        errorStyle: GudbiTypography.caption.copyWith(
+          color: GudbiColors.errorText,
         ),
-        border: inputBorder(GaarsiColors.slate200),
-        enabledBorder: inputBorder(GaarsiColors.slate200),
-        disabledBorder: inputBorder(GaarsiColors.slate200),
-        focusedBorder: inputBorder(GaarsiColors.navy, 2),
-        errorBorder: inputBorder(GaarsiColors.errorText),
-        focusedErrorBorder: inputBorder(GaarsiColors.errorText, 2),
+        border: inputBorder(GudbiColors.slate200),
+        enabledBorder: inputBorder(GudbiColors.slate200),
+        disabledBorder: inputBorder(GudbiColors.slate200),
+        focusedBorder: inputBorder(GudbiColors.navy, 2),
+        errorBorder: inputBorder(GudbiColors.errorText),
+        focusedErrorBorder: inputBorder(GudbiColors.errorText, 2),
       ),
       cardTheme: const CardThemeData(
-        color: GaarsiColors.white,
+        color: GudbiColors.white,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(GaarsiRadius.md)),
-          side: BorderSide(color: GaarsiColors.slate200),
+          borderRadius: BorderRadius.all(Radius.circular(GudbiRadius.md)),
+          side: BorderSide(color: GudbiColors.slate200),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: GaarsiColors.white,
-        indicatorColor: GaarsiColors.navySurface,
+        backgroundColor: GudbiColors.white,
+        indicatorColor: GudbiColors.navySurface,
         height: 64,
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => GaarsiTypography.caption.copyWith(
+          (states) => GudbiTypography.caption.copyWith(
             color: states.contains(WidgetState.selected)
-                ? GaarsiColors.navy
-                : GaarsiColors.slate500,
+                ? GudbiColors.navy
+                : GudbiColors.slate500,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w600
                 : FontWeight.w400,
@@ -135,19 +130,19 @@ abstract final class AppTheme {
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
-            size: GaarsiSizes.iconLarge,
+            size: GudbiSizes.iconLarge,
             color: states.contains(WidgetState.selected)
-                ? GaarsiColors.navy
-                : GaarsiColors.slate500,
+                ? GudbiColors.navy
+                : GudbiColors.slate500,
           ),
         ),
       ),
       dividerTheme: const DividerThemeData(
-        color: GaarsiColors.slate200,
+        color: GudbiColors.slate200,
         thickness: 1,
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: GaarsiColors.orange,
+        color: GudbiColors.orange,
       ),
     );
   }
