@@ -1,4 +1,4 @@
-import 'package:gaarsi/core/design/design_system.dart';
+import 'package:gudbi/core/design/design_system.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,48 +12,48 @@ class ComponentSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const GaarsiWordmark(),
-          const SizedBox(height: GaarsiSpacing.lg),
-          GaarsiButton(label: 'Create delivery', onPressed: () {}),
-          const SizedBox(height: GaarsiSpacing.sm),
-          GaarsiButton(
+          const GudbiWordmark(),
+          const SizedBox(height: GudbiSpacing.lg),
+          GudbiButton(label: 'Create delivery', onPressed: () {}),
+          const SizedBox(height: GudbiSpacing.sm),
+          GudbiButton(
             label: 'Track parcel',
             icon: LucideIcons.mapPin,
-            variant: GaarsiButtonVariant.secondary,
+            variant: GudbiButtonVariant.secondary,
             onPressed: () {},
           ),
-          const SizedBox(height: GaarsiSpacing.sm),
+          const SizedBox(height: GudbiSpacing.sm),
           Row(
             children: [
               Expanded(
-                child: GaarsiButton(
+                child: GudbiButton(
                   label: 'Details',
-                  variant: GaarsiButtonVariant.tertiary,
+                  variant: GudbiButtonVariant.tertiary,
                   onPressed: () {},
                 ),
               ),
-              const SizedBox(width: GaarsiSpacing.sm),
+              const SizedBox(width: GudbiSpacing.sm),
               Expanded(
-                child: GaarsiButton(
+                child: GudbiButton(
                   label: 'Cancel',
-                  variant: GaarsiButtonVariant.danger,
+                  variant: GudbiButtonVariant.danger,
                   onPressed: () {},
                 ),
               ),
             ],
           ),
-          const SizedBox(height: GaarsiSpacing.sm),
-          GaarsiButton(label: 'Saving', loading: true, onPressed: () {}),
-          const SizedBox(height: GaarsiSpacing.lg),
-          const GaarsiTextField(
+          const SizedBox(height: GudbiSpacing.sm),
+          GudbiButton(label: 'Saving', loading: true, onPressed: () {}),
+          const SizedBox(height: GudbiSpacing.lg),
+          const GudbiTextField(
             label: 'Phone number',
             helperText: 'Start with +252',
             prefixIcon: LucideIcons.phone,
           ),
-          const SizedBox(height: GaarsiSpacing.sm),
-          const GaarsiTextField(label: 'Password', password: true),
-          const SizedBox(height: GaarsiSpacing.lg),
-          GaarsiCard(
+          const SizedBox(height: GudbiSpacing.sm),
+          const GudbiTextField(label: 'Password', password: true),
+          const SizedBox(height: GudbiSpacing.lg),
+          GudbiCard(
             onTap: () {},
             semanticLabel: 'Delivery GAR-1042',
             child: Row(
@@ -62,11 +62,11 @@ class ComponentSheet extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('GAR-1042', style: GaarsiTypography.codeText),
-                      const SizedBox(height: GaarsiSpacing.xs),
+                      Text('GAR-1042', style: GudbiTypography.codeText),
+                      const SizedBox(height: GudbiSpacing.xs),
                       Text(
                         'To Hargeisa Road',
-                        style: GaarsiTypography.bodyMedium,
+                        style: GudbiTypography.bodyMedium,
                       ),
                     ],
                   ),
@@ -75,10 +75,10 @@ class ComponentSheet extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: GaarsiSpacing.lg),
+          const SizedBox(height: GudbiSpacing.lg),
           Wrap(
-            spacing: GaarsiSpacing.sm,
-            runSpacing: GaarsiSpacing.sm,
+            spacing: GudbiSpacing.sm,
+            runSpacing: GudbiSpacing.sm,
             children: [for (final s in DeliveryStatus.values) StatusPill(s)],
           ),
         ],

@@ -20,9 +20,9 @@ final tileLayerProvider = Provider<Widget>(
   ),
 );
 
-/// A map with GAARSI's tiles and the OSM attribution always visible.
-class GaarsiMap extends ConsumerWidget {
-  const GaarsiMap({
+/// A map with GUDBI's tiles and the OSM attribution always visible.
+class GudbiMap extends ConsumerWidget {
+  const GudbiMap({
     super.key,
     required this.options,
     this.mapController,
@@ -45,8 +45,8 @@ class GaarsiMap extends ConsumerWidget {
       SimpleAttributionLayer.singleLink(
         key: const Key('osm-attribution'),
         text: osmAttribution,
-        backgroundColor: GaarsiColors.white,
-        foregroundColor: GaarsiColors.slate900,
+        backgroundColor: GudbiColors.white,
+        foregroundColor: GudbiColors.slate900,
       ),
     ],
   );

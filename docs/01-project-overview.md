@@ -2,20 +2,20 @@
 
 > Source of truth: Notion. Exported 2026-12-14.
 
-> 🚚 **GAARSI — Smart Logistics & Delivery Platform.** Smart Deliveries. Real-Time Tracking.
+> 🚚 **GUDBI — Smart Logistics & Delivery Platform.** Smart Deliveries. Real-Time Tracking.
 
 ## Identity
 
-| Item                 | Value                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------- |
-| Project name         | GAARSI                                                                                                  |
-| Product name         | GAARSI — Smart Logistics & Delivery Platform                                                            |
-| Tagline              | Smart Deliveries. Real-Time Tracking.                                                                   |
-| Marketing headline   | Your Delivery, Always in Motion.                                                                        |
-| Initial geography    | Borama, Somaliland                                                                                      |
-| Project type         | Software engineering portfolio project                                                                  |
-| Repository (planned) | [github.com/apdizalam/gaarsi-logistics-platform](http://github.com/apdizalam/gaarsi-logistics-platform) |
-| Started              | 2026-12-14                                                                                              |
+| Item                 | Value                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------- |
+| Project name         | GUDBI                                                                                                 |
+| Product name         | GUDBI — Smart Logistics & Delivery Platform                                                           |
+| Tagline              | Smart Deliveries. Real-Time Tracking.                                                                 |
+| Marketing headline   | Your Delivery, Always in Motion.                                                                      |
+| Initial geography    | Borama, Somaliland                                                                                    |
+| Project type         | Software engineering portfolio project                                                                |
+| Repository (planned) | [github.com/apdizalam/gudbi-logistics-platform](http://github.com/apdizalam/gudbi-logistics-platform) |
+| Started              | 2026-12-14                                                                                            |
 
 ## Category
 
@@ -27,10 +27,10 @@
 
 ## Purpose
 
-Build a modern logistics platform where customers request deliveries, drivers manage their assignments, and logistics companies run their operations digitally. GAARSI serves two kinds of company:
+Build a modern logistics platform where customers request deliveries, drivers manage their assignments, and logistics companies run their operations digitally. GUDBI serves two kinds of company:
 
-1. **Companies with their own systems** that want to connect to GAARSI through an integration layer (API keys and webhooks) without replacing what they use.
-2. **Companies without software** that use GAARSI's built-in Company Management Dashboard as their operations system.
+1. **Companies with their own systems** that want to connect to GUDBI through an integration layer (API keys and webhooks) without replacing what they use.
+2. **Companies without software** that use GUDBI's built-in Company Management Dashboard as their operations system.
 
 ## Platform components
 

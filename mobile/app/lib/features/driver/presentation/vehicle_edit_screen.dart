@@ -87,9 +87,9 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
       body: Form(
         key: _form,
         child: ListView(
-          padding: const EdgeInsets.all(GaarsiSpacing.xl),
+          padding: const EdgeInsets.all(GudbiSpacing.xl),
           children: [
-            GaarsiTextField(
+            GudbiTextField(
               key: const Key('vehicle-type-field'),
               controller: _type,
               label: l10n.vehicleTypeLabel,
@@ -98,8 +98,8 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
               textInputAction: TextInputAction.next,
               validator: _checkType,
             ),
-            const SizedBox(height: GaarsiSpacing.lg),
-            GaarsiTextField(
+            const SizedBox(height: GudbiSpacing.lg),
+            GudbiTextField(
               key: const Key('vehicle-plate-field'),
               controller: _plate,
               label: l10n.plateLabel,
@@ -109,9 +109,9 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
               validator: _checkPlate,
               onSubmitted: (_) => _save(),
             ),
-            const SizedBox(height: GaarsiSpacing.xl),
+            const SizedBox(height: GudbiSpacing.xl),
             FormErrorText(_error),
-            GaarsiButton(
+            GudbiButton(
               key: const Key('vehicle-save'),
               label: l10n.save,
               icon: LucideIcons.check,

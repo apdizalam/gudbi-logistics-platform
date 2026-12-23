@@ -2,7 +2,7 @@
   "name": "backend",
   "version": "0.1.0",
   "private": true,
-  "description": "GAARSI REST API (Express + TypeScript)",
+  "description": "GUDBI REST API (Express + TypeScript)",
   "type": "module",
   "engines": {
     "node": ">=20"

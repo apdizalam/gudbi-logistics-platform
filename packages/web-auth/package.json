@@ -1,8 +1,8 @@
 {
-  "name": "@gaarsi/web-auth",
+  "name": "@gudbi/web-auth",
   "version": "0.1.0",
   "private": true,
-  "description": "Sign-in, sessions and role checks shared by the GAARSI web dashboards (server-side only).",
+  "description": "Sign-in, sessions and role checks shared by the GUDBI web dashboards (server-side only).",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

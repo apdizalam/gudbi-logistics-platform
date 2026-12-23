@@ -1,6 +1,6 @@
 # super-admin-dashboard
 
-GAARSI Super Admin Dashboard: Next.js (App Router) + TypeScript + Tailwind CSS. A separate app from the Company Dashboard, on its own port. Super Admin accounts are never publicly registered.
+GUDBI Super Admin Dashboard: Next.js (App Router) + TypeScript + Tailwind CSS. A separate app from the Company Dashboard, on its own port. Super Admin accounts are never publicly registered.
 
 Foundation only: one placeholder page, marked `noindex`. Platform administration features, authentication and the shared design tokens (task 45) come in later tasks.
 

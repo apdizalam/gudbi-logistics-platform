@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@import '@gaarsi/ui-tokens/theme.css';
-@import '@gaarsi/ui/styles.css';
+@import '@gudbi/ui-tokens/theme.css';
+@import '@gudbi/ui/styles.css';
 
 body {
   background: var(--background);

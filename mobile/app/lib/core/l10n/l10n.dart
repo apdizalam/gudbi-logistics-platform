@@ -13,7 +13,7 @@ extension L10nContext on BuildContext {
 const supportedLocales = [Locale('so'), Locale('en')];
 
 /// Flutter ships no Somali text for its own widgets (tooltips, date pickers). For Somali those
-/// widgets use English; every GAARSI string still comes from app_so.arb.
+/// widgets use English; every GUDBI string still comes from app_so.arb.
 final localizationsDelegates = <LocalizationsDelegate<dynamic>>[
   AppLocalizations.delegate,
   for (final delegate in GlobalMaterialLocalizations.delegates)

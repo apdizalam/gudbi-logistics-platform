@@ -30,7 +30,7 @@ const schema = z
         .regex(/^postgres(ql)?:\/\//, 'must be a postgres:// or postgresql:// URL')
         .optional(),
     ),
-    // The runtime role gaarsi_app (not the table owner, so Row-Level Security applies to it).
+    // The runtime role gudbi_app (not the table owner, so Row-Level Security applies to it).
     // DATABASE_URL (the owner) is for migrations and the seed.
     APP_DATABASE_URL: optionalString.pipe(
       z

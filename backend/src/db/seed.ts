@@ -55,7 +55,7 @@ export async function seedSuperAdmin(pool: pg.Pool, raw: SuperAdminInput): Promi
   try {
     await client.query('BEGIN');
     // Serialise concurrent seeds so two runs cannot both create a "first" admin.
-    await client.query(`SELECT pg_advisory_xact_lock(hashtext('gaarsi.seed.super_admin'))`);
+    await client.query(`SELECT pg_advisory_xact_lock(hashtext('gudbi.seed.super_admin'))`);
     const existing = await client.query<{ id: string }>(
       `SELECT id FROM users WHERE platform_role = 'SUPER_ADMIN' ORDER BY created_at LIMIT 1`,
     );

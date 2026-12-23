@@ -91,7 +91,7 @@ erDiagram
 
 ## Row-Level Security
 
-Enabled on every tenant-owned table. The app connects as role `gaarsi_app` (not the table owner). Each transaction runs `SET LOCAL app.company_id` and `SET LOCAL app.user_id`. Policies allow rows where `company_id = current_setting('app.company_id')::uuid`. Customer-facing queries use a separate policy on `customer_id = app.user_id`. Admin reads use a dedicated read role behind audited endpoints.
+Enabled on every tenant-owned table. The app connects as role `gudbi_app` (not the table owner). Each transaction runs `SET LOCAL app.company_id` and `SET LOCAL app.user_id`. Policies allow rows where `company_id = current_setting('app.company_id')::uuid`. Customer-facing queries use a separate policy on `customer_id = app.user_id`. Admin reads use a dedicated read role behind audited endpoints.
 
 ## Migrations and seeds
 

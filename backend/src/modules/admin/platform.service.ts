@@ -66,7 +66,7 @@ export function createPlatformService(pool: pg.Pool) {
     filter: { id?: string; q?: string; role?: string; status?: string },
   ): Promise<PlatformUser[]> {
     const { rows } = await db.query<{ list: PlatformUser[] }>(
-      'SELECT gaarsi_admin_users($1, $2, $3, $4) AS list',
+      'SELECT gudbi_admin_users($1, $2, $3, $4) AS list',
       [filter.id ?? null, literal(filter.q), filter.role ?? null, filter.status ?? null],
     );
     return rows[0]!.list;
@@ -253,7 +253,7 @@ export function createPlatformService(pool: pg.Pool) {
       cursor?: { at: string; id: string };
     }) {
       const { rows } = await pool.query<{ list: AuditEntryView[] }>(
-        'SELECT gaarsi_admin_audit_logs($1, $2, $3, $4, $5, $6, $7, $8) AS list',
+        'SELECT gudbi_admin_audit_logs($1, $2, $3, $4, $5, $6, $7, $8) AS list',
         [
           filter.action ?? null,
           literal(filter.actor),

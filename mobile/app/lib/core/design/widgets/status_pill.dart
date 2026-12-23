@@ -48,44 +48,44 @@ class StatusPillStyle {
 
   static StatusPillStyle of(DeliveryStatus status) => switch (status) {
     DeliveryStatus.pending => const StatusPillStyle(
-      GaarsiColors.slate600,
-      GaarsiColors.slate100,
+      GudbiColors.slate600,
+      GudbiColors.slate100,
       LucideIcons.clock,
     ),
     DeliveryStatus.assigned => const StatusPillStyle(
-      GaarsiColors.infoText,
-      GaarsiColors.infoSurface,
+      GudbiColors.infoText,
+      GudbiColors.infoSurface,
       LucideIcons.userCheck,
     ),
     DeliveryStatus.accepted => const StatusPillStyle(
-      GaarsiColors.navy,
-      GaarsiColors.navySurface,
+      GudbiColors.navy,
+      GudbiColors.navySurface,
       LucideIcons.circleCheck,
     ),
     // Active movement uses the brand orange (as a fill); words stay dark for contrast.
     DeliveryStatus.pickedUp => const StatusPillStyle(
-      GaarsiColors.orangeText,
-      GaarsiColors.orangeSurface,
+      GudbiColors.orangeText,
+      GudbiColors.orangeSurface,
       LucideIcons.package,
     ),
     DeliveryStatus.inTransit => const StatusPillStyle(
-      GaarsiColors.orangeText,
-      GaarsiColors.orangeSurface,
+      GudbiColors.orangeText,
+      GudbiColors.orangeSurface,
       LucideIcons.truck,
     ),
     DeliveryStatus.delivered => const StatusPillStyle(
-      GaarsiColors.successText,
-      GaarsiColors.successSurface,
+      GudbiColors.successText,
+      GudbiColors.successSurface,
       LucideIcons.packageCheck,
     ),
     DeliveryStatus.failed => const StatusPillStyle(
-      GaarsiColors.errorText,
-      GaarsiColors.errorSurface,
+      GudbiColors.errorText,
+      GudbiColors.errorSurface,
       LucideIcons.circleAlert,
     ),
     DeliveryStatus.cancelled => const StatusPillStyle(
-      GaarsiColors.slate600,
-      GaarsiColors.slate100,
+      GudbiColors.slate600,
+      GudbiColors.slate100,
       LucideIcons.circleX,
     ),
   };
@@ -108,25 +108,25 @@ class StatusPill extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: style.background,
-          borderRadius: BorderRadius.circular(GaarsiRadius.full),
+          borderRadius: BorderRadius.circular(GudbiRadius.full),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: GaarsiSpacing.sm + GaarsiSpacing.xxs,
-            vertical: GaarsiSpacing.xs,
+            horizontal: GudbiSpacing.sm + GudbiSpacing.xxs,
+            vertical: GudbiSpacing.xs,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 style.icon,
-                size: GaarsiSizes.iconSmall,
+                size: GudbiSizes.iconSmall,
                 color: style.foreground,
               ),
-              const SizedBox(width: GaarsiSpacing.xs),
+              const SizedBox(width: GudbiSpacing.xs),
               Text(
                 label,
-                style: GaarsiTypography.caption.copyWith(
+                style: GudbiTypography.caption.copyWith(
                   color: style.foreground,
                   fontWeight: FontWeight.w600,
                 ),

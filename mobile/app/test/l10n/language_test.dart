@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/core/design/design_system.dart';
-import 'package:gaarsi/core/l10n/l10n.dart';
-import 'package:gaarsi/core/l10n/locale_controller.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/core/design/design_system.dart';
+import 'package:gudbi/core/l10n/l10n.dart';
+import 'package:gudbi/core/l10n/locale_controller.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
@@ -22,7 +22,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: appOverrides(repo, MemoryTokenStore(), language: language),
-        child: const GaarsiApp(),
+        child: const GudbiApp(),
       ),
     );
     await tester.pumpAndSettle();

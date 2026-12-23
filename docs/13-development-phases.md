@@ -2,7 +2,7 @@
 
 > Source of truth: Notion. Exported 2026-12-14.
 
-> Phases run in order. A phase starts only when the previous phase's exit criteria are met. Within a phase, tasks run one at a time in the **Order** shown in GAARSI Tasks, respecting **Dependencies**.
+> Phases run in order. A phase starts only when the previous phase's exit criteria are met. Within a phase, tasks run one at a time in the **Order** shown in GUDBI Tasks, respecting **Dependencies**.
 
 ## Task workflow (every task)
 

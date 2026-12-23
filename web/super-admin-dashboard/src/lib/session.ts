@@ -1,6 +1,6 @@
 // Server only: reads the session cookies through next/headers.
-import { superAdminPolicy, type Me } from '@gaarsi/web-auth';
-import { requireSession } from '@gaarsi/web-auth/next';
+import { superAdminPolicy, type Me } from '@gudbi/web-auth';
+import { requireSession } from '@gudbi/web-auth/next';
 import { cache } from 'react';
 
 /**

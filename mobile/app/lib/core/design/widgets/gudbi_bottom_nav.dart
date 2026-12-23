@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// One destination in [GaarsiBottomNav].
-class GaarsiNavItem {
-  const GaarsiNavItem({
+/// One destination in [GudbiBottomNav].
+class GudbiNavItem {
+  const GudbiNavItem({
     required this.icon,
     required this.label,
     this.selectedIcon,
@@ -17,15 +17,15 @@ class GaarsiNavItem {
 
 /// Bottom navigation for the app shells: navy when selected, slate otherwise, labels always
 /// visible, each destination at least 48 dp.
-class GaarsiBottomNav extends StatelessWidget {
-  const GaarsiBottomNav({
+class GudbiBottomNav extends StatelessWidget {
+  const GudbiBottomNav({
     super.key,
     required this.items,
     required this.selectedIndex,
     required this.onSelected,
   }) : assert(items.length >= 2 && items.length <= 5);
 
-  final List<GaarsiNavItem> items;
+  final List<GudbiNavItem> items;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 

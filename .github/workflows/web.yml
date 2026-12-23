@@ -34,12 +34,12 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm format:check
       - name: Shared UI components (unit and axe accessibility tests)
-        run: pnpm --filter @gaarsi/ui test
+        run: pnpm --filter @gudbi/ui test
       - name: Build Company Dashboard
         run: pnpm --filter company-dashboard build
       - name: Build Super Admin Dashboard
         run: pnpm --filter super-admin-dashboard build
-      # Route protection end to end (task 61): both dashboards against a mock GAARSI API.
+      # Route protection end to end (task 61): both dashboards against a mock GUDBI API.
       - name: Install Playwright Chromium
         run: pnpm --filter e2e exec playwright install --with-deps chromium
       - name: Playwright tests (sign-in and protected routes)

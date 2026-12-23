@@ -58,7 +58,7 @@ export function Sidebar({
       )}
     >
       <div className="px-5 pt-6 pb-4">
-        <p className="font-display text-xl font-extrabold tracking-wide">GAARSI</p>
+        <p className="font-display text-xl font-extrabold tracking-wide">GUDBI</p>
         {variant === 'platform' && (
           <p className="mt-2 inline-block rounded-xs bg-orange px-2 py-0.5 text-xs font-bold tracking-widest text-navy">
             PLATFORM ADMIN

@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
-import 'package:gaarsi/features/new_delivery/data/new_delivery_repository.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/features/new_delivery/data/new_delivery_repository.dart';
 import 'package:latlong2/latlong.dart';
 
 /// Dio that answers every request itself with [status] and [body]; [seen] records requests.

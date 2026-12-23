@@ -1,4 +1,4 @@
-// Constraint tests for migration 002 (identity and tenancy) against gaarsi_test.
+// Constraint tests for migration 002 (identity and tenancy) against gudbi_test.
 // Every test runs in a transaction that is rolled back, so no rows are left behind.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -61,7 +61,7 @@ async function member(c: Client, companyId: string, userId: string, role = 'DRIV
   ]);
 }
 
-describe.skipIf(!url)('identity and tenancy schema (integration, gaarsi_test)', () => {
+describe.skipIf(!url)('identity and tenancy schema (integration, gudbi_test)', () => {
   let pool: pg.Pool;
 
   beforeAll(async () => {

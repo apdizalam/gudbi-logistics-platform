@@ -58,21 +58,21 @@ class _DriverShellState extends ConsumerState<DriverShell> {
         actions: const [LanguageMenuButton()],
       ),
       body: body,
-      bottomNavigationBar: GaarsiBottomNav(
+      bottomNavigationBar: GudbiBottomNav(
         selectedIndex: _tab,
         onSelected: (i) => setState(() => _tab = i),
         items: [
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-jobs'),
             icon: LucideIcons.truck,
             label: l10n.navAssignments,
           ),
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-history'),
             icon: LucideIcons.history,
             label: l10n.navHistory,
           ),
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-profile'),
             icon: LucideIcons.user,
             label: l10n.navProfile,

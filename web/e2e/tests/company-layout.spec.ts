@@ -43,7 +43,7 @@ test('the navy sidebar lists every section, with the company name and the curren
   await expect(page.locator('aside[data-variant="company"]')).not.toContainText('PLATFORM ADMIN');
   await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible();
   await expect(page.getByText('Welcome back, Hodan.')).toBeVisible();
-  await expect(page).toHaveTitle('Overview · GAARSI Company Dashboard');
+  await expect(page).toHaveTitle('Overview · GUDBI Company Dashboard');
 });
 
 test('every section opens from the sidebar and is marked as the current page', async ({ page }) => {
@@ -54,7 +54,7 @@ test('every section opens from the sidebar and is marked as the current page', a
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
     await expect(nav(page).getByRole('link', { name })).toHaveAttribute('aria-current', 'page');
     await expect(nav(page).locator('[aria-current="page"]')).toHaveCount(1);
-    await expect(page).toHaveTitle(`${name} · GAARSI Company Dashboard`);
+    await expect(page).toHaveTitle(`${name} · GUDBI Company Dashboard`);
     // The header stays on every page.
     await expect(page.getByTestId('signed-in-as')).toContainText('Hodan Admin (Company Admin)');
   }

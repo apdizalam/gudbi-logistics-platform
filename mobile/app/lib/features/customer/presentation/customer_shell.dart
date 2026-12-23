@@ -40,21 +40,21 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
         actions: const [LanguageMenuButton()],
       ),
       body: body,
-      bottomNavigationBar: GaarsiBottomNav(
+      bottomNavigationBar: GudbiBottomNav(
         selectedIndex: _tab,
         onSelected: (i) => setState(() => _tab = i),
         items: [
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-home'),
             icon: LucideIcons.house,
             label: l10n.navHome,
           ),
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-deliveries'),
             icon: LucideIcons.package,
             label: l10n.navDeliveries,
           ),
-          GaarsiNavItem(
+          GudbiNavItem(
             key: const Key('nav-profile'),
             icon: LucideIcons.user,
             label: l10n.navProfile,

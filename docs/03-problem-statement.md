@@ -2,7 +2,7 @@
 
 > Source of truth: Notion. Exported 2026-12-14.
 
-> ℹ️ These are the problems GAARSI is designed to address. They are stated as design assumptions for a portfolio project, not as measured findings: no statistics are claimed, and no specific company is said to have these problems. Validating them with real local businesses is listed as a future step.
+> ℹ️ These are the problems GUDBI is designed to address. They are stated as design assumptions for a portfolio project, not as measured findings: no statistics are claimed, and no specific company is said to have these problems. Validating them with real local businesses is listed as a future step.
 
 ## Problems
 

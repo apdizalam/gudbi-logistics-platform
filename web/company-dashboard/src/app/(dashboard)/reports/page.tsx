@@ -1,4 +1,4 @@
-import { Card, DataTable, EmptyState, type Column } from '@gaarsi/ui';
+import { Card, DataTable, EmptyState, type Column } from '@gudbi/ui';
 import { BarChart3, CircleAlert, Download, Search } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense, type ReactNode } from 'react';

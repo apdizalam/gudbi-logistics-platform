@@ -1,4 +1,4 @@
-import { Button, Card, DataTable, EmptyState, Select, TextField, type Column } from '@gaarsi/ui';
+import { Button, Card, DataTable, EmptyState, Select, TextField, type Column } from '@gudbi/ui';
 import { CircleAlert, Filter, ScrollText } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';

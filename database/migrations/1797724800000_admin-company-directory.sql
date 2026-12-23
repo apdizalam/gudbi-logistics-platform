@@ -1,10 +1,10 @@
 -- Up Migration
--- FR-ADM-02: the Super Admin's list of companies. Like gaarsi_platform_stats(), a SECURITY
+-- FR-ADM-02: the Super Admin's list of companies. Like gudbi_platform_stats(), a SECURITY
 -- DEFINER function returns exactly what the list needs, so the app role never gets a general
 -- way around Row-Level Security. One company's details and status changes run in that company's
 -- own scope (app.company_id), under the ordinary tenant policies. The backend calls this only
 -- behind the SUPER_ADMIN guard on /api/v1/admin.
-CREATE FUNCTION gaarsi_admin_companies(p_status text, p_query text) RETURNS json
+CREATE FUNCTION gudbi_admin_companies(p_status text, p_query text) RETURNS json
   LANGUAGE sql STABLE SECURITY DEFINER
   SET search_path = public, pg_temp
   AS $$
@@ -40,8 +40,8 @@ CREATE FUNCTION gaarsi_admin_companies(p_status text, p_query text) RETURNS json
       LIMIT 500
     ) r
   $$;
-REVOKE EXECUTE ON FUNCTION gaarsi_admin_companies(text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION gaarsi_admin_companies(text, text) TO gaarsi_app;
+REVOKE EXECUTE ON FUNCTION gudbi_admin_companies(text, text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION gudbi_admin_companies(text, text) TO gudbi_app;
 
 -- Down Migration
-DROP FUNCTION gaarsi_admin_companies(text, text);
+DROP FUNCTION gudbi_admin_companies(text, text);

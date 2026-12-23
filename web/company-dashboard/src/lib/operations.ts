@@ -1,5 +1,5 @@
 // Server only: the company's dashboard counts (FR-CMP-02), reports (FR-CMP-07) and audit log.
-import type { DeliveryStatus } from '@gaarsi/ui';
+import type { DeliveryStatus } from '@gudbi/ui';
 import { backend, backendDownload } from './backend';
 
 export interface Dashboard {

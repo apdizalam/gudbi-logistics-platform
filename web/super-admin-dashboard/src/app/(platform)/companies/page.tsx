@@ -7,7 +7,7 @@ import {
   cn,
   focusRing,
   type Column,
-} from '@gaarsi/ui';
+} from '@gudbi/ui';
 import { Building2, CircleAlert, Search } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -194,7 +194,7 @@ export default function CompaniesPage({ searchParams }: PageProps<'/companies'>)
     <>
       <PageHeading
         title="Companies"
-        description="Every delivery company on GAARSI. Applications wait here for your decision."
+        description="Every delivery company on GUDBI. Applications wait here for your decision."
       />
       <Suspense fallback={<p className="text-muted-foreground">Loading companies…</p>}>
         <Companies searchParams={searchParams} />

@@ -27,9 +27,9 @@ test('company staff land on the company dashboard as staff', async ({ page }) =>
 });
 
 for (const [who, phone, message] of [
-  ['a Super Admin', PHONES.superAdmin, 'Super Admins use the GAARSI Super Admin dashboard.'],
-  ['a driver', PHONES.driver, 'Drivers use the GAARSI mobile app.'],
-  ['a customer', PHONES.customer, 'Customers use the GAARSI mobile app.'],
+  ['a Super Admin', PHONES.superAdmin, 'Super Admins use the GUDBI Super Admin dashboard.'],
+  ['a driver', PHONES.driver, 'Drivers use the GUDBI mobile app.'],
+  ['a customer', PHONES.customer, 'Customers use the GUDBI mobile app.'],
 ] as const) {
   test(`${who} is refused and their new session is ended`, async ({ page, request }) => {
     await logIn(page, phone);
@@ -37,7 +37,7 @@ for (const [who, phone, message] of [
       new RegExp(message.replace(/\./g, '\\.')),
     );
     await expect(page).toHaveURL(/\/login$/);
-    expect((await page.context().cookies()).filter((c) => c.name.includes('gaarsi_'))).toEqual([]);
+    expect((await page.context().cookies()).filter((c) => c.name.includes('gudbi_'))).toEqual([]);
     expect((await mockStats(request)).logouts).toBe(1);
     await page.goto('/');
     await expect(page).toHaveURL(/\/login$/);
@@ -47,7 +47,7 @@ for (const [who, phone, message] of [
 test("a pending company's admin sees the backend's reason", async ({ page }) => {
   await logIn(page, PHONES.pendingCompany);
   await expect(page.getByTestId('login-error')).toHaveText(
-    'Your company is waiting for approval by GAARSI',
+    'Your company is waiting for approval by GUDBI',
   );
 });
 
@@ -87,7 +87,7 @@ test('when the company is suspended mid-session, the next page is refused', asyn
   await page.goto('/');
   await expect(page).toHaveURL(/\/login\?reason=refused$/);
   await expect(page.getByRole('status')).toHaveText('This account cannot use this dashboard.');
-  expect((await page.context().cookies()).filter((c) => c.name.includes('gaarsi_'))).toEqual([]);
+  expect((await page.context().cookies()).filter((c) => c.name.includes('gudbi_'))).toEqual([]);
 });
 
 test('log out ends the session and closes the dashboard again', async ({ page, request }) => {

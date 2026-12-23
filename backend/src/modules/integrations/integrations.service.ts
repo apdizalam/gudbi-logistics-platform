@@ -188,7 +188,7 @@ export function createIntegrationsService(pool: pg.Pool, options: IntegrationsOp
           key_id: string;
           company_id: string;
           created_by: string;
-        }>(`SELECT key_id, company_id, created_by FROM gaarsi_api_key_company($1)`, [
+        }>(`SELECT key_id, company_id, created_by FROM gudbi_api_key_company($1)`, [
           hashApiKey(raw),
         ]);
         const r = rows[0];
@@ -318,7 +318,7 @@ export function createIntegrationsService(pool: pg.Pool, options: IntegrationsOp
     async processDue(limit = 50): Promise<{ sent: number; failed: number; retried: number }> {
       const result = { sent: 0, failed: 0, retried: 0 };
       const { rows: due } = await pool.query<{ id: string; company_id: string }>(
-        `SELECT id, company_id FROM gaarsi_due_webhooks($1)`,
+        `SELECT id, company_id FROM gudbi_due_webhooks($1)`,
         [limit],
       );
       for (const item of due) {
@@ -374,10 +374,10 @@ export function createIntegrationsService(pool: pg.Pool, options: IntegrationsOp
               signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
               headers: {
                 'Content-Type': 'application/json',
-                'User-Agent': 'GAARSI-Webhooks/1.0',
-                'X-Gaarsi-Event': w.event_type,
-                'X-Gaarsi-Webhook-Id': w.id,
-                'X-Gaarsi-Signature': signWebhook(secret, body, timestamp),
+                'User-Agent': 'GUDBI-Webhooks/1.0',
+                'X-Gudbi-Event': w.event_type,
+                'X-Gudbi-Webhook-Id': w.id,
+                'X-Gudbi-Signature': signWebhook(secret, body, timestamp),
               },
               body,
             });

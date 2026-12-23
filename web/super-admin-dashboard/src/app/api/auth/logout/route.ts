@@ -1,4 +1,4 @@
-import { superAdminPolicy } from '@gaarsi/web-auth';
-import { createLogoutRoute } from '@gaarsi/web-auth/next';
+import { superAdminPolicy } from '@gudbi/web-auth';
+import { createLogoutRoute } from '@gudbi/web-auth/next';
 
 export const POST = createLogoutRoute(superAdminPolicy);

@@ -1,12 +1,12 @@
-# GAARSI — Brand Identity & Design System
+# GUDBI — Brand Identity & Design System
 
 > Source of truth: Notion. Exported 2026-12-14.
 
-> 🎨 **Status 2026-12-14:** colours, typography, icons, tokens and 16 core components are ready for review. **The logo is not final**: three concepts await your choice (section 5). Live previews: [GAARSI brand identity](https://claude.ai/artifact/7wzWbFtXxFPYcEdZHd3w9x) · [GAARSI — Logo Exploration](https://claude.ai/artifact/TLZ4Ts74FqS2YQKzatvKnp) · [GAARSI Design System](https://claude.ai/artifact/EgZyXA5W7DYYP7F4ZEZYDu). Work is tracked in GAARSI Tasks, view "GAARSI — Brand Identity & Design System".
+> 🎨 **Status 2026-12-14:** colours, typography, icons, tokens and 16 core components are ready for review. **The logo is not final**: three concepts await your choice (section 5). Live previews: [GUDBI brand identity](https://claude.ai/artifact/7wzWbFtXxFPYcEdZHd3w9x) · [GUDBI — Logo Exploration](https://claude.ai/artifact/TLZ4Ts74FqS2YQKzatvKnp) · [GUDBI Design System](https://claude.ai/artifact/EgZyXA5W7DYYP7F4ZEZYDu). Work is tracked in GUDBI Tasks, view "GUDBI — Brand Identity & Design System".
 
 ## 1. Brand Overview
 
-GAARSI is a multi-company logistics and parcel delivery platform, starting in Borama, Somaliland. One identity covers the Flutter app (customer and driver), the Company Dashboard, the separate Super Admin Dashboard, the landing page, social media, marketing, presentations and future products.
+GUDBI is a multi-company logistics and parcel delivery platform, starting in Borama, Somaliland. One identity covers the Flutter app (customer and driver), the Company Dashboard, the separate Super Admin Dashboard, the landing page, social media, marketing, presentations and future products.
 
 |                |                                                                        |
 | -------------- | ---------------------------------------------------------------------- |
@@ -18,11 +18,11 @@ GAARSI is a multi-company logistics and parcel delivery platform, starting in Bo
 
 ## 2. Brand Story
 
-A delivery is a promise in motion, and most of the time nobody can see it: the customer calls to ask where the parcel is, the driver searches for an address described by landmarks, the company coordinates by phone. GAARSI makes that motion visible, from request to pickup to the door, and gives every company the same professional tools. The name GAARSI is the brand's own; this guide does not assign it a translated meaning.
+A delivery is a promise in motion, and most of the time nobody can see it: the customer calls to ask where the parcel is, the driver searches for an address described by landmarks, the company coordinates by phone. GUDBI makes that motion visible, from request to pickup to the door, and gives every company the same professional tools. The name GUDBI is the brand's own; this guide does not assign it a translated meaning.
 
 ## 3. Brand Positioning
 
-A modern logistics technology platform that makes deliveries more transparent, efficient, connected and accessible, for customers, drivers and delivery companies, including companies that keep their own systems and connect through GAARSI's integration layer.
+A modern logistics technology platform that makes deliveries more transparent, efficient, connected and accessible, for customers, drivers and delivery companies, including companies that keep their own systems and connect through GUDBI's integration layer.
 
 Attributes: technology-driven · customer-focused · logistics-oriented · simple and intuitive · scalable and future-ready.
 
@@ -34,7 +34,7 @@ Voice: say what happened and what happens next, in short plain sentences. Somali
 
 ## 5. Official Logo
 
-> ⏳ **Decision needed.** Three original concepts are presented for review. Until one is approved, use the wordmark "GAARSI" in Plus Jakarta Sans ExtraBold with no symbol.
+> ⏳ **Decision needed.** Three original concepts are presented for review. Until one is approved, use the wordmark "GUDBI" in Plus Jakarta Sans ExtraBold with no symbol.
 
 _(image not exported from Notion)_ — embedded file `gaarsi-logo-concepts.html` (logo concepts preview).
 
@@ -146,7 +146,7 @@ Planned after logo approval: social post, feature announcement, product launch, 
 | Icons + licence           | `brand/icons/interface/`                                                                                              | Ready                      |
 | Tokens + generators       | `design-system/tokens/`, `design-system/tools/`                                                                       | Ready                      |
 | Web / Flutter foundations | `design-system/web/`, `design-system/flutter/`                                                                        | Generated                  |
-| Live previews             | Logo Exploration canvas; GAARSI Design System                                                                         | Published (private to you) |
+| Live previews             | Logo Exploration canvas; GUDBI Design System                                                                          | Published (private to you) |
 
 The repository files are delivered as `gaarsi-brand-identity-v0.1.zip` in the Claude conversation. They will be committed to `feature/brand-identity` once GitHub is connected.
 

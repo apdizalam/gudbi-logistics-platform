@@ -1,6 +1,6 @@
 # brand
 
-GAARSI brand assets.
+GUDBI brand assets.
 
 | Item                | Value                                 |
 | ------------------- | ------------------------------------- |

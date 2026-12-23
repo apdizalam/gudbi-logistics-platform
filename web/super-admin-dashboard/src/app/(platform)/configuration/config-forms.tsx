@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, TextField } from '@gaarsi/ui';
+import { Button, Card, TextField } from '@gudbi/ui';
 import { Save } from 'lucide-react';
 import { useActionState, type ReactNode } from 'react';
 import { saveConfig, type ConfigSection } from './actions';
@@ -152,7 +152,7 @@ export function ConfigForms({ config }: { config: ConfigView }) {
       <SectionForm
         section="area"
         title="Service area"
-        description="Where GAARSI takes deliveries: a rectangle from its south-west to its north-east corner, in decimal degrees."
+        description="Where GUDBI takes deliveries: a rectangle from its south-west to its north-east corner, in decimal degrees."
         saved={{
           south: String(config.serviceArea.south),
           west: String(config.serviceArea.west),

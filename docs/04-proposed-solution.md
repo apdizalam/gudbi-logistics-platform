@@ -4,9 +4,9 @@
 
 ## Summary
 
-GAARSI is one connected platform with four role-specific experiences on a shared, secure, multi-tenant backend.
+GUDBI is one connected platform with four role-specific experiences on a shared, secure, multi-tenant backend.
 
-| Problem                     | GAARSI response                                                                              |
+| Problem                     | GUDBI response                                                                               |
 | --------------------------- | -------------------------------------------------------------------------------------------- |
 | Limited delivery visibility | Delivery record with a defined status lifecycle, visible to the customer, driver and company |
 | No real-time tracking       | Driver GPS shared over Socket.IO during active deliveries, shown on a live map               |
@@ -35,8 +35,8 @@ GAARSI is one connected platform with four role-specific experiences on a shared
 |                               | Built-in model              | Integrated model                                                                                    |
 | ----------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------- |
 | Who                           | Companies without software  | Companies with their own system                                                                     |
-| Orders enter via              | Customer app and dashboard  | Their system calls the GAARSI API                                                                   |
-| Operations run in             | GAARSI Company Dashboard    | Their own system, dashboard optional                                                                |
+| Orders enter via              | Customer app and dashboard  | Their system calls the GUDBI API                                                                    |
+| Operations run in             | GUDBI Company Dashboard     | Their own system, dashboard optional                                                                |
 | Status updates reach them via | Dashboard and notifications | Signed webhooks                                                                                     |
 | MVP status                    | Full                        | API keys and webhooks with a mock partner only; no real external integrations without authorization |
 

@@ -33,7 +33,7 @@ export const newWebhookSecret = (): string => `whsec_${randomBytes(32).toString(
  * WEBHOOK_ENCRYPTION_KEY, which never leaves the server's environment.
  */
 export function createSecretBox(encryptionKey: string) {
-  const key = createHash('sha256').update(`gaarsi-webhook-secret:${encryptionKey}`).digest();
+  const key = createHash('sha256').update(`gudbi-webhook-secret:${encryptionKey}`).digest();
   return {
     seal(plain: string): string {
       const iv = randomBytes(12);
@@ -58,7 +58,7 @@ export function createSecretBox(encryptionKey: string) {
 export type SecretBox = ReturnType<typeof createSecretBox>;
 
 /**
- * FR-INT-02: `X-Gaarsi-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`.
+ * FR-INT-02: `X-Gudbi-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`.
  * Receivers recompute it with their secret and reject old timestamps (replays).
  */
 export function signWebhook(secret: string, body: string, timestamp: number): string {

@@ -2,7 +2,7 @@
 
 > Source of truth: Notion. Exported 2026-12-14.
 
-> Not in the MVP. Each item also exists as a task with Phase = Future Enhancement in GAARSI Tasks (see the Future Enhancements view). Items move into a phase only by updating 06 · MVP Scope first.
+> Not in the MVP. Each item also exists as a task with Phase = Future Enhancement in GUDBI Tasks (see the Future Enhancements view). Items move into a phase only by updating 06 · MVP Scope first.
 
 ## Excluded from MVP (explicitly)
 

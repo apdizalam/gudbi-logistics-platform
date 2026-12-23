@@ -1,4 +1,4 @@
-import { Card, EmptyState } from '@gaarsi/ui';
+import { Card, EmptyState } from '@gudbi/ui';
 import { CloudOff } from 'lucide-react';
 import { Suspense } from 'react';
 import { getLive } from '../../../lib/live';

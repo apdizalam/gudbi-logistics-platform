@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'GAARSI';
+  String get appTitle => 'GUDBI';
 
   @override
   String get tagline => 'Smart Deliveries. Real-Time Tracking.';
@@ -116,11 +116,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logOut => 'Log out';
 
   @override
-  String get notSupportedTitle => 'Use the GAARSI web dashboard';
+  String get notSupportedTitle => 'Use the GUDBI web dashboard';
 
   @override
   String get notSupportedBody =>
-      'This app is for customers and drivers. Company and platform accounts sign in to the GAARSI web dashboard instead.';
+      'This app is for customers and drivers. Company and platform accounts sign in to the GUDBI web dashboard instead.';
 
   @override
   String get required => 'Required';
@@ -144,7 +144,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorNetwork =>
-      'Could not reach GAARSI. Check your connection and try again.';
+      'Could not reach GUDBI. Check your connection and try again.';
 
   @override
   String get errorInvalidCredentials =>
@@ -220,7 +220,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusCancelled => 'Cancelled';
 
   @override
-  String get driverAppBar => 'GAARSI Driver';
+  String get driverAppBar => 'GUDBI Driver';
 
   @override
   String greeting(String name) {
@@ -615,7 +615,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deliveredBody => 'Delivered. Thank you for using GAARSI.';
+  String get deliveredBody => 'Delivered. Thank you for using GUDBI.';
 
   @override
   String get driverTitle => 'Driver';
@@ -737,7 +737,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorOutsideArea =>
-      'One of the places is outside the area GAARSI serves.';
+      'One of the places is outside the area GUDBI serves.';
 
   @override
   String get errorCompanyUnavailable =>
@@ -813,14 +813,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharingPermissionBody =>
-      'GAARSI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.';
+      'GUDBI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.';
 
   @override
   String get allowLocation => 'Allow location';
 
   @override
   String get sharingBlockedBody =>
-      'Location is blocked for GAARSI. Turn it on in Settings to share your trip.';
+      'Location is blocked for GUDBI. Turn it on in Settings to share your trip.';
 
   @override
   String get openSettings => 'Open settings';

@@ -1,5 +1,5 @@
 // Refresh token rotation, reuse detection and logout (task 52: SEC-02, FR-AUTH-06)
-// through the real HTTP endpoints against gaarsi_test.
+// through the real HTTP endpoints against gudbi_test.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Express } from 'express';
@@ -27,7 +27,7 @@ const PASSWORD = 'refresh test passphrase';
 
 describe.skipIf(!url)('auth: refresh rotation, reuse detection and logout (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
 
   beforeAll(async () => {

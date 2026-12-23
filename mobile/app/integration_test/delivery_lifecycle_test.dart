@@ -9,8 +9,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/core/config/env.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/core/config/env.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart' show AppBar;
 
@@ -112,7 +112,7 @@ void main() {
       isNotEmpty,
       reason: 'pass --dart-define=DEMO_PASSWORD=...',
     );
-    await tester.pumpWidget(const ProviderScope(child: GaarsiApp()));
+    await tester.pumpWidget(const ProviderScope(child: GudbiApp()));
 
     // 1. Customer: a new request from the saved Home to the saved Work.
     await signIn(tester, customerPhone);

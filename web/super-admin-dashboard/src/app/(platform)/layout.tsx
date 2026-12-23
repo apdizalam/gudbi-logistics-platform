@@ -1,4 +1,4 @@
-import { Button } from '@gaarsi/ui';
+import { Button } from '@gudbi/ui';
 import { LogOut, ShieldCheck } from 'lucide-react';
 import { Suspense } from 'react';
 import { currentAdmin } from '../../lib/session';
@@ -12,7 +12,7 @@ async function AdminHeader() {
       <div className="flex min-w-0 items-center gap-3">
         <ShieldCheck aria-hidden size={24} strokeWidth={1.75} className="shrink-0 text-navy" />
         <div className="min-w-0">
-          <p className="font-display text-lg font-bold text-navy">GAARSI platform</p>
+          <p className="font-display text-lg font-bold text-navy">GUDBI platform</p>
           <p data-testid="signed-in-as" className="text-sm text-muted-foreground">
             Signed in as {me.user.fullName} (Super Admin)
           </p>
@@ -37,7 +37,7 @@ function SidebarPlaceholder() {
       aria-hidden
       className="border-t-4 border-orange bg-navy px-5 pt-6 text-white md:h-screen md:w-64 md:shrink-0"
     >
-      <p className="font-display text-xl font-extrabold tracking-wide">GAARSI</p>
+      <p className="font-display text-xl font-extrabold tracking-wide">GUDBI</p>
     </div>
   );
 }

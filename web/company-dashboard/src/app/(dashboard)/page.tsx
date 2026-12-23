@@ -1,4 +1,4 @@
-import { Card, EmptyState, StatusPill, deliveryStatuses, statusLabels } from '@gaarsi/ui';
+import { Card, EmptyState, StatusPill, deliveryStatuses, statusLabels } from '@gudbi/ui';
 import {
   CircleAlert,
   Clock,

@@ -127,7 +127,7 @@ export function createOnboardingService(pool: pg.Pool) {
         return {
           company,
           admin: { id: adminId, fullName: input.admin.fullName, phone: input.admin.phone },
-          message: 'Your application has been received. You can log in once GAARSI approves it.',
+          message: 'Your application has been received. You can log in once GUDBI approves it.',
         };
       } catch (err) {
         await client.query('ROLLBACK');

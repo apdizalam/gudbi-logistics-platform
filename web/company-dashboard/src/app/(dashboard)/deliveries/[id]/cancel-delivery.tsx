@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Modal, TextField } from '@gaarsi/ui';
+import { Button, Card, Modal, TextField } from '@gudbi/ui';
 import { CircleX } from 'lucide-react';
 import { useState, useTransition } from 'react';
 import { cancelDelivery } from '../actions';

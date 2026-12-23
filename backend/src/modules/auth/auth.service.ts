@@ -67,7 +67,7 @@ const toPublicUser = (u: UserRow): PublicUser => ({
 });
 
 const BLOCKED_MESSAGES: Record<string, string> = {
-  PENDING: 'Your company is waiting for approval by GAARSI',
+  PENDING: 'Your company is waiting for approval by GUDBI',
   SUSPENDED: 'Your company account has been suspended',
   REJECTED: 'Your company application was not approved',
 };

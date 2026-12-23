@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, TextField } from '@gaarsi/ui';
+import { Button, TextField } from '@gudbi/ui';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 
@@ -29,7 +29,7 @@ export function LoginForm() {
       const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
       setError(body?.error?.message ?? 'Login failed. Please try again.');
     } catch {
-      setError('GAARSI is not reachable right now. Please try again.');
+      setError('GUDBI is not reachable right now. Please try again.');
     }
     setBusy(false);
   }

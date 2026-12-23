@@ -7,7 +7,7 @@ import type { ApiKey } from '../../../../lib/integrations';
 export type KeyResult = { key?: string; name?: string; message?: string };
 export type WebhookResult = { secret?: string; message?: string };
 
-/** FR-INT-01: the key comes back once, here; GAARSI keeps only a hash. */
+/** FR-INT-01: the key comes back once, here; GUDBI keeps only a hash. */
 export async function createApiKey(name: string): Promise<KeyResult> {
   const clean = name.trim();
   if (clean.length < 2 || clean.length > 60)
@@ -40,7 +40,7 @@ export async function saveWebhook(url: string): Promise<WebhookResult> {
   if (!result.ok) {
     const detail =
       result.error.code === 'VALIDATION_ERROR'
-        ? 'Enter an https:// address that GAARSI can reach.'
+        ? 'Enter an https:// address that GUDBI can reach.'
         : result.error.message;
     return { message: detail };
   }

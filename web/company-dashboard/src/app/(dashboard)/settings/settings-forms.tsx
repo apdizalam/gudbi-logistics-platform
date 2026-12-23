@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, TextField } from '@gaarsi/ui';
+import { Button, Card, TextField } from '@gudbi/ui';
 import { Save } from 'lucide-react';
 import { useActionState, type ReactNode } from 'react';
 import type { CompanySettings } from '../../../lib/settings';
@@ -84,7 +84,7 @@ export function SettingsForms({ data }: { data: CompanySettings }) {
               type="tel"
               inputMode="tel"
               placeholder="+252634000000"
-              hint="Customers and GAARSI use it to reach your company."
+              hint="Customers and GUDBI use it to reach your company."
               defaultValue={v.contactPhone}
               error={e.contactPhone}
             />
@@ -114,7 +114,7 @@ export function SettingsForms({ data }: { data: CompanySettings }) {
           <>
             <p className="text-sm text-muted-foreground">
               Each delivery costs the base fee plus the per-km fee times the distance from pickup to
-              drop-off. GAARSI calculates it; nobody can set a fee by hand.
+              drop-off. GUDBI calculates it; nobody can set a fee by hand.
             </p>
             <div className="grid gap-5 sm:grid-cols-2">
               <TextField

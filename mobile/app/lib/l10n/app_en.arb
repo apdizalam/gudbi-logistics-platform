@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "GAARSI",
+  "appTitle": "GUDBI",
   "@appTitle": {
     "description": "Brand name, not translated"
   },
@@ -142,11 +142,11 @@
   "@logOut": {
     "description": "Log-out button"
   },
-  "notSupportedTitle": "Use the GAARSI web dashboard",
+  "notSupportedTitle": "Use the GUDBI web dashboard",
   "@notSupportedTitle": {
     "description": "Title for company and platform accounts"
   },
-  "notSupportedBody": "This app is for customers and drivers. Company and platform accounts sign in to the GAARSI web dashboard instead.",
+  "notSupportedBody": "This app is for customers and drivers. Company and platform accounts sign in to the GUDBI web dashboard instead.",
   "@notSupportedBody": {
     "description": "Explanation for company and platform accounts"
   },
@@ -179,7 +179,7 @@
   "@errorGeneric": {
     "description": "Unknown error"
   },
-  "errorNetwork": "Could not reach GAARSI. Check your connection and try again.",
+  "errorNetwork": "Could not reach GUDBI. Check your connection and try again.",
   "@errorNetwork": {
     "description": "No connection"
   },
@@ -277,7 +277,7 @@
   "@statusCancelled": {
     "description": "Delivery status"
   },
-  "driverAppBar": "GAARSI Driver",
+  "driverAppBar": "GUDBI Driver",
   "@driverAppBar": {
     "description": "App bar title of the driver shell"
   },
@@ -819,7 +819,7 @@
       }
     }
   },
-  "deliveredBody": "Delivered. Thank you for using GAARSI.",
+  "deliveredBody": "Delivered. Thank you for using GUDBI.",
   "@deliveredBody": {
     "description": "Shown for a delivered delivery"
   },
@@ -875,7 +875,7 @@
   },
   "timelineSystem": "automatically",
   "@timelineSystem": {
-    "description": "A change made by GAARSI itself"
+    "description": "A change made by GUDBI itself"
   },
   "timelineEmpty": "No changes yet.",
   "@timelineEmpty": {
@@ -981,7 +981,7 @@
   "@errorNotFound": {
     "description": "Not found error"
   },
-  "errorOutsideArea": "One of the places is outside the area GAARSI serves.",
+  "errorOutsideArea": "One of the places is outside the area GUDBI serves.",
   "@errorOutsideArea": {
     "description": "Outside service area"
   },
@@ -1085,7 +1085,7 @@
   "@sharingPermissionTitle": {
     "description": "Driver home card title when location permission is needed"
   },
-  "sharingPermissionBody": "GAARSI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.",
+  "sharingPermissionBody": "GUDBI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.",
   "@sharingPermissionBody": {
     "description": "Driver home card: why location is needed (PRV-01)"
   },
@@ -1093,7 +1093,7 @@
   "@allowLocation": {
     "description": "Button: asks for the location permission"
   },
-  "sharingBlockedBody": "Location is blocked for GAARSI. Turn it on in Settings to share your trip.",
+  "sharingBlockedBody": "Location is blocked for GUDBI. Turn it on in Settings to share your trip.",
   "@sharingBlockedBody": {
     "description": "Driver home card when the permission was denied for good"
   },

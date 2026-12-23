@@ -1,5 +1,5 @@
-import { superAdminPolicy } from '@gaarsi/web-auth';
-import { createAuthProxy } from '@gaarsi/web-auth/next';
+import { superAdminPolicy } from '@gudbi/web-auth';
+import { createAuthProxy } from '@gudbi/web-auth/next';
 
 // Every request except static files must carry a session this dashboard accepts.
 export const proxy = createAuthProxy(superAdminPolicy);

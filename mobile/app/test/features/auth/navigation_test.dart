@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/core/router/app_router.dart';
-import 'package:gaarsi/core/router/routes.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/core/router/app_router.dart';
+import 'package:gudbi/core/router/routes.dart';
 
 import '../../support/fakes.dart';
 
@@ -32,11 +32,11 @@ Future<ProviderContainer> launch(
   await tester.pumpWidget(
     ProviderScope(
       overrides: appOverrides(repo, store),
-      child: const GaarsiApp(),
+      child: const GudbiApp(),
     ),
   );
   await tester.pumpAndSettle();
-  return ProviderScope.containerOf(tester.element(find.byType(GaarsiApp)));
+  return ProviderScope.containerOf(tester.element(find.byType(GudbiApp)));
 }
 
 Future<void> logIn(WidgetTester tester, String phone, String password) async {
@@ -143,7 +143,7 @@ void main() {
       final repo = backend();
       final c = await launch(tester, repo, store);
       await logIn(tester, phone, pw);
-      expect(find.text('Use the GAARSI web dashboard'), findsOneWidget);
+      expect(find.text('Use the GUDBI web dashboard'), findsOneWidget);
       for (final r in [Routes.customer, Routes.driver]) {
         await goTo(tester, c, r);
         expect(customerShell, findsNothing);

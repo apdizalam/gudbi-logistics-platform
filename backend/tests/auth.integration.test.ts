@@ -1,5 +1,5 @@
 // Customer registration and login (task 51: FR-AUTH-01, FR-AUTH-02, SEC-01, SEC-02)
-// through the real HTTP endpoints against gaarsi_test.
+// through the real HTTP endpoints against gudbi_test.
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,7 @@ const newPhone = phoneFactory('63');
 
 describe.skipIf(!url)('auth: customer registration and login (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
 
   beforeAll(async () => {

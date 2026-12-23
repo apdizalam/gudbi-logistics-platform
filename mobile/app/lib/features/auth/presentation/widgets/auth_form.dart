@@ -28,17 +28,17 @@ class AuthFormScaffold extends StatelessWidget {
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(GaarsiSpacing.xl),
+          padding: const EdgeInsets.all(GudbiSpacing.xl),
           children: [
             Text(title, style: text.headlineSmall),
             if (subtitle != null) ...[
-              const SizedBox(height: GaarsiSpacing.sm),
+              const SizedBox(height: GudbiSpacing.sm),
               Text(
                 subtitle!,
-                style: text.bodyMedium?.copyWith(color: GaarsiColors.slate600),
+                style: text.bodyMedium?.copyWith(color: GudbiColors.slate600),
               ),
             ],
-            const SizedBox(height: GaarsiSpacing.xl),
+            const SizedBox(height: GudbiSpacing.xl),
             ...children,
           ],
         ),
@@ -57,13 +57,11 @@ class FormErrorText extends StatelessWidget {
   Widget build(BuildContext context) {
     if (message == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(bottom: GaarsiSpacing.lg),
+      padding: const EdgeInsets.only(bottom: GudbiSpacing.lg),
       child: Text(
         message!,
         key: const Key('form-error'),
-        style: GaarsiTypography.bodySmall.copyWith(
-          color: GaarsiColors.errorText,
-        ),
+        style: GudbiTypography.bodySmall.copyWith(color: GudbiColors.errorText),
       ),
     );
   }

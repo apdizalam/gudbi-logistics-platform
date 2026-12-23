@@ -1,4 +1,4 @@
-import { cn, focusRing } from '@gaarsi/ui';
+import { cn, focusRing } from '@gudbi/ui';
 
 /** A link that looks like a Button (navigation stays a link, for the keyboard and screen readers). */
 export const linkButton = (variant: 'primary' | 'secondary' | 'ghost') =>

@@ -1,5 +1,5 @@
 // Super Admin users, statistics, configuration and audit logs (task 58: FR-ADM-05 to 08)
-// through the real HTTP endpoints against gaarsi_test.
+// through the real HTTP endpoints against gudbi_test.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Express } from 'express';
@@ -32,7 +32,7 @@ const PASSWORD = 'platform user passphrase';
 
 describe.skipIf(!url)('Super Admin users, statistics, configuration, audit (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
   let superAdmin: string;
 

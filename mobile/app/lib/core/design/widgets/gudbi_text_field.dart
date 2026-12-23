@@ -5,8 +5,8 @@ import '../../l10n/l10n.dart';
 import '../tokens.dart';
 
 /// A labelled text field with helper and error text. Password fields get a show/hide button.
-class GaarsiTextField extends StatefulWidget {
-  const GaarsiTextField({
+class GudbiTextField extends StatefulWidget {
+  const GudbiTextField({
     super.key,
     required this.label,
     this.controller,
@@ -48,10 +48,10 @@ class GaarsiTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
 
   @override
-  State<GaarsiTextField> createState() => _GaarsiTextFieldState();
+  State<GudbiTextField> createState() => _GudbiTextFieldState();
 }
 
-class _GaarsiTextFieldState extends State<GaarsiTextField> {
+class _GudbiTextFieldState extends State<GudbiTextField> {
   bool _hidden = true;
 
   @override
@@ -82,7 +82,7 @@ class _GaarsiTextFieldState extends State<GaarsiTextField> {
         errorMaxLines: 2,
         prefixIcon: widget.prefixIcon == null
             ? null
-            : Icon(widget.prefixIcon, size: GaarsiSizes.iconMedium),
+            : Icon(widget.prefixIcon, size: GudbiSizes.iconMedium),
         suffixIcon: widget.password
             ? IconButton(
                 tooltip: _hidden
@@ -90,7 +90,7 @@ class _GaarsiTextFieldState extends State<GaarsiTextField> {
                     : context.l10n.hidePassword,
                 icon: Icon(
                   _hidden ? LucideIcons.eye : LucideIcons.eyeOff,
-                  size: GaarsiSizes.iconMedium,
+                  size: GudbiSizes.iconMedium,
                 ),
                 onPressed: () => setState(() => _hidden = !_hidden),
               )

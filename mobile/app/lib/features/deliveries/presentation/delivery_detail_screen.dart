@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design/design_system.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../core/map/gaarsi_map.dart';
+import '../../../core/map/gudbi_map.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/auth_models.dart';
 import '../../auth/presentation/widgets/auth_form.dart' show messageFor;
@@ -47,14 +47,14 @@ class DeliveryDetailScreen extends ConsumerWidget {
         AsyncError(:final error) => ListMessage(
           key: const Key('detail-error'),
           icon: LucideIcons.cloudOff,
-          iconColor: GaarsiColors.errorText,
+          iconColor: GudbiColors.errorText,
           title: l10n.detailLoadFailed,
           body: _errorText(l10n, error),
-          action: GaarsiButton(
+          action: GudbiButton(
             key: const Key('detail-retry'),
             label: l10n.tryAgain,
             icon: LucideIcons.refreshCw,
-            variant: GaarsiButtonVariant.secondary,
+            variant: GudbiButtonVariant.secondary,
             expand: false,
             onPressed: () => ref.invalidate(deliveryDetailProvider(id)),
           ),
@@ -100,10 +100,10 @@ class _Body extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final d = delivery;
-    const gap = SizedBox(height: GaarsiSpacing.md);
+    const gap = SizedBox(height: GudbiSpacing.md);
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(GaarsiSpacing.lg),
+      padding: const EdgeInsets.all(GudbiSpacing.lg),
       children: [
         if (d.isDemo) ...[_DemoBanner(), gap],
         if (d.pickupPoint != null && d.dropoffPoint != null) ...[
@@ -199,7 +199,7 @@ class _Body extends ConsumerWidget {
         ),
         gap,
         _Timeline(id: d.id),
-        const SizedBox(height: GaarsiSpacing.xl),
+        const SizedBox(height: GudbiSpacing.xl),
       ],
     );
   }
@@ -210,20 +210,20 @@ class _DemoBanner extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     key: const Key('demo-banner'),
     decoration: BoxDecoration(
-      color: GaarsiColors.warningSurface,
-      borderRadius: BorderRadius.circular(GaarsiRadius.md),
+      color: GudbiColors.warningSurface,
+      borderRadius: BorderRadius.circular(GudbiRadius.md),
     ),
     child: Padding(
-      padding: const EdgeInsets.all(GaarsiSpacing.md),
+      padding: const EdgeInsets.all(GudbiSpacing.md),
       child: Row(
         children: [
-          const Icon(LucideIcons.flaskConical, color: GaarsiColors.warningText),
-          const SizedBox(width: GaarsiSpacing.sm),
+          const Icon(LucideIcons.flaskConical, color: GudbiColors.warningText),
+          const SizedBox(width: GudbiSpacing.sm),
           Expanded(
             child: Text(
               context.l10n.demoRecordBanner,
-              style: GaarsiTypography.bodySmall.copyWith(
-                color: GaarsiColors.warningText,
+              style: GudbiTypography.bodySmall.copyWith(
+                color: GudbiColors.warningText,
               ),
             ),
           ),
@@ -255,11 +255,11 @@ class _RouteMap extends StatelessWidget {
     alignment: Alignment.topCenter,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: GaarsiColors.white,
+        color: GudbiColors.white,
         shape: BoxShape.circle,
         border: Border.all(color: color, width: 2),
       ),
-      child: Icon(icon, color: color, size: GaarsiSizes.iconMedium),
+      child: Icon(icon, color: color, size: GudbiSizes.iconMedium),
     ),
   );
 
@@ -267,14 +267,14 @@ class _RouteMap extends StatelessWidget {
   Widget build(BuildContext context) {
     final driver = this.driver;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(GaarsiRadius.lg),
+      borderRadius: BorderRadius.circular(GudbiRadius.lg),
       child: SizedBox(
         key: const Key('route-map'),
         height: 240,
         child: Stack(
           children: [
             Positioned.fill(
-              child: GaarsiMap(
+              child: GudbiMap(
                 options: MapOptions(
                   initialCameraFit: CameraFit.bounds(
                     bounds: LatLngBounds.fromPoints([
@@ -282,7 +282,7 @@ class _RouteMap extends StatelessWidget {
                       dropoff,
                       ?driver?.point,
                     ]),
-                    padding: const EdgeInsets.all(GaarsiSpacing.xxxl),
+                    padding: const EdgeInsets.all(GudbiSpacing.xxxl),
                     maxZoom: 16,
                   ),
                   interactionOptions: const InteractionOptions(
@@ -294,7 +294,7 @@ class _RouteMap extends StatelessWidget {
                     polylines: [
                       Polyline(
                         points: [pickup, dropoff],
-                        color: GaarsiColors.navy,
+                        color: GudbiColors.navy,
                         strokeWidth: 3,
                         pattern: StrokePattern.dashed(segments: const [10, 8]),
                       ),
@@ -302,11 +302,11 @@ class _RouteMap extends StatelessWidget {
                   ),
                   MarkerLayer(
                     markers: [
-                      _marker(pickup, LucideIcons.mapPin, GaarsiColors.navy),
+                      _marker(pickup, LucideIcons.mapPin, GudbiColors.navy),
                       _marker(
                         dropoff,
                         LucideIcons.flag,
-                        GaarsiColors.orangeText,
+                        GudbiColors.orangeText,
                       ),
                     ],
                   ),
@@ -327,15 +327,15 @@ class _RouteMap extends StatelessWidget {
                               label: context.l10n.driverOnMap,
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  color: GaarsiColors.navy,
+                                  color: GudbiColors.navy,
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: GaarsiColors.orange,
+                                    color: GudbiColors.orange,
                                     width: 3,
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: GaarsiColors.slate900.withValues(
+                                      color: GudbiColors.slate900.withValues(
                                         alpha: 0.2,
                                       ),
                                       blurRadius: 6,
@@ -345,8 +345,8 @@ class _RouteMap extends StatelessWidget {
                                 ),
                                 child: const Icon(
                                   LucideIcons.bike,
-                                  color: GaarsiColors.white,
-                                  size: GaarsiSizes.iconMedium,
+                                  color: GudbiColors.white,
+                                  size: GudbiSizes.iconMedium,
                                 ),
                               ),
                             ),
@@ -359,8 +359,8 @@ class _RouteMap extends StatelessWidget {
             ),
             if (live)
               Positioned(
-                top: GaarsiSpacing.sm,
-                left: GaarsiSpacing.sm,
+                top: GudbiSpacing.sm,
+                left: GudbiSpacing.sm,
                 child: _LiveBadge(key: const Key('live-badge')),
               ),
           ],
@@ -386,28 +386,28 @@ class _LiveBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: GaarsiColors.navy,
-      borderRadius: BorderRadius.circular(GaarsiRadius.full),
+      color: GudbiColors.navy,
+      borderRadius: BorderRadius.circular(GudbiRadius.full),
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: GaarsiSpacing.sm,
-        vertical: GaarsiSpacing.xs,
+        horizontal: GudbiSpacing.sm,
+        vertical: GudbiSpacing.xs,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           const DecoratedBox(
             decoration: BoxDecoration(
-              color: GaarsiColors.orange,
+              color: GudbiColors.orange,
               shape: BoxShape.circle,
             ),
             child: SizedBox(width: 8, height: 8),
           ),
-          const SizedBox(width: GaarsiSpacing.xs),
+          const SizedBox(width: GudbiSpacing.xs),
           Text(
             context.l10n.liveBadge,
-            style: GaarsiTypography.caption.copyWith(color: GaarsiColors.white),
+            style: GudbiTypography.caption.copyWith(color: GudbiColors.white),
           ),
         ],
       ),
@@ -447,23 +447,21 @@ class _LiveRouteMap extends ConsumerWidget {
           driver: position,
           live: connected && position != null,
         ),
-        const SizedBox(height: GaarsiSpacing.xs),
+        const SizedBox(height: GudbiSpacing.xs),
         Row(
           key: const Key('live-caption'),
           children: [
             Icon(
               connected ? LucideIcons.radio : LucideIcons.wifiOff,
-              size: GaarsiSizes.iconSmall,
-              color: connected
-                  ? GaarsiColors.orangeText
-                  : GaarsiColors.slate600,
+              size: GudbiSizes.iconSmall,
+              color: connected ? GudbiColors.orangeText : GudbiColors.slate600,
             ),
-            const SizedBox(width: GaarsiSpacing.xs),
+            const SizedBox(width: GudbiSpacing.xs),
             Expanded(
               child: Text(
                 caption,
-                style: GaarsiTypography.bodySmall.copyWith(
-                  color: GaarsiColors.slate600,
+                style: GudbiTypography.bodySmall.copyWith(
+                  color: GudbiColors.slate600,
                 ),
               ),
             ),
@@ -492,7 +490,7 @@ class _ProgressCard extends StatelessWidget {
       DeliveryStatus.delivered => l10n.deliveredBody,
       _ => null,
     };
-    return GaarsiCard(
+    return GudbiCard(
       key: const Key('progress-card'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -500,30 +498,28 @@ class _ProgressCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(l10n.progressTitle, style: GaarsiTypography.h4),
+                child: Text(l10n.progressTitle, style: GudbiTypography.h4),
               ),
               StatusPill(d.status),
             ],
           ),
-          const SizedBox(height: GaarsiSpacing.md),
+          const SizedBox(height: GudbiSpacing.md),
           if (step >= 0)
             Semantics(
               label: l10n.stepOf(step + 1, path.length),
               child: Row(
                 children: [
                   for (var i = 0; i < path.length; i++) ...[
-                    if (i > 0) const SizedBox(width: GaarsiSpacing.xs),
+                    if (i > 0) const SizedBox(width: GudbiSpacing.xs),
                     Expanded(
                       child: AnimatedContainer(
-                        duration: GaarsiMotion.slow,
+                        duration: GudbiMotion.slow,
                         height: 6,
                         decoration: BoxDecoration(
                           color: i <= step
-                              ? GaarsiColors.orange
-                              : GaarsiColors.slate200,
-                          borderRadius: BorderRadius.circular(
-                            GaarsiRadius.full,
-                          ),
+                              ? GudbiColors.orange
+                              : GudbiColors.slate200,
+                          borderRadius: BorderRadius.circular(GudbiRadius.full),
                         ),
                       ),
                     ),
@@ -532,28 +528,28 @@ class _ProgressCard extends StatelessWidget {
               ),
             ),
           if (ended != null) ...[
-            if (step >= 0) const SizedBox(height: GaarsiSpacing.md),
+            if (step >= 0) const SizedBox(height: GudbiSpacing.md),
             Text(
               ended,
               key: const Key('progress-ended'),
-              style: GaarsiTypography.bodyMedium,
+              style: GudbiTypography.bodyMedium,
             ),
           ],
           if (d.isActive) ...[
-            const SizedBox(height: GaarsiSpacing.sm),
+            const SizedBox(height: GudbiSpacing.sm),
             Row(
               children: [
                 const Icon(
                   LucideIcons.refreshCw,
-                  size: GaarsiSizes.iconSmall,
-                  color: GaarsiColors.slate500,
+                  size: GudbiSizes.iconSmall,
+                  color: GudbiColors.slate500,
                 ),
-                const SizedBox(width: GaarsiSpacing.xs),
+                const SizedBox(width: GudbiSpacing.xs),
                 Flexible(
                   child: Text(
                     l10n.liveUpdating,
-                    style: GaarsiTypography.caption.copyWith(
-                      color: GaarsiColors.slate600,
+                    style: GudbiTypography.caption.copyWith(
+                      color: GudbiColors.slate600,
                     ),
                   ),
                 ),
@@ -585,36 +581,36 @@ class _PersonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (name == null && empty == null) return const SizedBox.shrink();
-    return GaarsiCard(
+    return GudbiCard(
       child: Row(
         children: [
           CircleAvatar(
             radius: 24,
-            backgroundColor: GaarsiColors.navySurface,
-            child: Icon(icon, color: GaarsiColors.navy),
+            backgroundColor: GudbiColors.navySurface,
+            child: Icon(icon, color: GudbiColors.navy),
           ),
-          const SizedBox(width: GaarsiSpacing.md),
+          const SizedBox(width: GudbiSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
-                  style: GaarsiTypography.caption.copyWith(
-                    color: GaarsiColors.slate600,
+                  style: GudbiTypography.caption.copyWith(
+                    color: GudbiColors.slate600,
                   ),
                 ),
                 Text(
                   name ?? empty!,
                   style: name == null
-                      ? GaarsiTypography.bodyMedium.copyWith(
-                          color: GaarsiColors.slate600,
+                      ? GudbiTypography.bodyMedium.copyWith(
+                          color: GudbiColors.slate600,
                         )
-                      : GaarsiTypography.h4,
+                      : GudbiTypography.h4,
                 ),
                 for (final line in lines)
                   if (line.isNotEmpty)
-                    Text(line, style: GaarsiTypography.bodySmall),
+                    Text(line, style: GudbiTypography.bodySmall),
               ],
             ),
           ),
@@ -631,13 +627,13 @@ class _Section extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => GaarsiCard(
+  Widget build(BuildContext context) => GudbiCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: GaarsiTypography.h4),
+        Text(title, style: GudbiTypography.h4),
         for (final child in children) ...[
-          const SizedBox(height: GaarsiSpacing.md),
+          const SizedBox(height: GudbiSpacing.md),
           child,
         ],
       ],
@@ -662,24 +658,24 @@ class _Line extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Icon(icon, color: GaarsiColors.slate500, size: GaarsiSizes.iconMedium),
-      const SizedBox(width: GaarsiSpacing.md),
+      Icon(icon, color: GudbiColors.slate500, size: GudbiSizes.iconMedium),
+      const SizedBox(width: GudbiSpacing.md),
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               label,
-              style: GaarsiTypography.caption.copyWith(
-                color: GaarsiColors.slate600,
+              style: GudbiTypography.caption.copyWith(
+                color: GudbiColors.slate600,
               ),
             ),
-            Text(value, style: GaarsiTypography.bodyMedium),
+            Text(value, style: GudbiTypography.bodyMedium),
             if (detail != null && detail!.isNotEmpty)
               Text(
                 detail!,
-                style: GaarsiTypography.bodySmall.copyWith(
-                  color: GaarsiColors.slate600,
+                style: GudbiTypography.bodySmall.copyWith(
+                  color: GudbiColors.slate600,
                 ),
               ),
           ],
@@ -722,8 +718,8 @@ class _Timeline extends ConsumerWidget {
           ),
           AsyncError(:final error) => Text(
             messageFor(l10n, error),
-            style: GaarsiTypography.bodySmall.copyWith(
-              color: GaarsiColors.errorText,
+            style: GudbiTypography.bodySmall.copyWith(
+              color: GudbiColors.errorText,
             ),
           ),
           _ => const LinearProgressIndicator(),
@@ -766,43 +762,43 @@ class _TimelineRow extends StatelessWidget {
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: first ? style.background : GaarsiColors.slate100,
+                    color: first ? style.background : GudbiColors.slate100,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     style.icon,
-                    size: GaarsiSizes.iconSmall,
-                    color: first ? style.foreground : GaarsiColors.slate500,
+                    size: GudbiSizes.iconSmall,
+                    color: first ? style.foreground : GudbiColors.slate500,
                   ),
                 ),
                 if (!last)
                   Expanded(
-                    child: Container(width: 2, color: GaarsiColors.slate200),
+                    child: Container(width: 2, color: GudbiColors.slate200),
                   ),
               ],
             ),
           ),
-          const SizedBox(width: GaarsiSpacing.md),
+          const SizedBox(width: GudbiSpacing.md),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(bottom: last ? 0 : GaarsiSpacing.lg),
+              padding: EdgeInsets.only(bottom: last ? 0 : GudbiSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     event.toStatus.label(l10n),
-                    style: GaarsiTypography.bodyMedium.copyWith(
+                    style: GudbiTypography.bodyMedium.copyWith(
                       fontWeight: first ? FontWeight.w700 : null,
                     ),
                   ),
                   Text(
                     meta,
-                    style: GaarsiTypography.caption.copyWith(
-                      color: GaarsiColors.slate600,
+                    style: GudbiTypography.caption.copyWith(
+                      color: GudbiColors.slate600,
                     ),
                   ),
                   if (event.note != null && event.note!.isNotEmpty)
-                    Text(event.note!, style: GaarsiTypography.bodySmall),
+                    Text(event.note!, style: GudbiTypography.bodySmall),
                 ],
               ),
             ),
@@ -897,18 +893,18 @@ class _ActionsState extends ConsumerState<_Actions> {
 
   List<Widget> _driverButtons(AppLocalizations l10n, DeliveryActions actions) {
     final d = widget.delivery;
-    GaarsiButton button(
+    GudbiButton button(
       String key,
       String label,
       IconData icon,
       VoidCallback onPressed, {
-      GaarsiButtonVariant variant = GaarsiButtonVariant.primary,
-    }) => GaarsiButton(
+      GudbiButtonVariant variant = GudbiButtonVariant.primary,
+    }) => GudbiButton(
       key: Key(key),
       label: label,
       icon: icon,
       variant: variant,
-      loading: _busy && variant == GaarsiButtonVariant.primary,
+      loading: _busy && variant == GudbiButtonVariant.primary,
       onPressed: _busy ? null : onPressed,
     );
 
@@ -930,7 +926,7 @@ class _ActionsState extends ConsumerState<_Actions> {
           l10n.statusSaved,
         );
       },
-      variant: GaarsiButtonVariant.secondary,
+      variant: GudbiButtonVariant.secondary,
     );
 
     return switch (d.status) {
@@ -951,7 +947,7 @@ class _ActionsState extends ConsumerState<_Actions> {
           if (!yes || !mounted) return;
           await _run(() => actions.decline(d.id), l10n.jobDeclined);
           if (mounted) Navigator.of(context).maybePop();
-        }, variant: GaarsiButtonVariant.secondary),
+        }, variant: GudbiButtonVariant.secondary),
       ],
       DeliveryStatus.accepted => [
         button(
@@ -1013,11 +1009,11 @@ class _ActionsState extends ConsumerState<_Actions> {
         ? _driverButtons(l10n, actions)
         : [
             if (d.customerCanCancel)
-              GaarsiButton(
+              GudbiButton(
                 key: const Key('action-cancel'),
                 label: l10n.cancelDelivery,
                 icon: LucideIcons.ban,
-                variant: GaarsiButtonVariant.danger,
+                variant: GudbiButtonVariant.danger,
                 loading: _busy,
                 onPressed: _busy
                     ? null
@@ -1038,15 +1034,15 @@ class _ActionsState extends ConsumerState<_Actions> {
           ];
     if (buttons.isEmpty) return const SizedBox.shrink();
     return Material(
-      color: GaarsiColors.white,
+      color: GudbiColors.white,
       elevation: 8,
       child: SafeArea(
-        minimum: const EdgeInsets.all(GaarsiSpacing.lg),
+        minimum: const EdgeInsets.all(GudbiSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final (i, b) in buttons.indexed) ...[
-              if (i > 0) const SizedBox(height: GaarsiSpacing.sm),
+              if (i > 0) const SizedBox(height: GudbiSpacing.sm),
               b,
             ],
           ],

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/core/router/routes.dart';
-import 'package:gaarsi/features/auth/application/auth_controller.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/core/router/routes.dart';
+import 'package:gudbi/features/auth/application/auth_controller.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
 
 import '../../support/fakes.dart';
 

@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/core/map/gaarsi_map.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
-import 'package:gaarsi/features/deliveries/domain/delivery.dart';
-import 'package:gaarsi/features/new_delivery/domain/delivery_draft.dart';
-import 'package:gaarsi/l10n/app_localizations_en.dart';
-import 'package:gaarsi/l10n/app_localizations_so.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/core/map/gudbi_map.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/features/deliveries/domain/delivery.dart';
+import 'package:gudbi/features/new_delivery/domain/delivery_draft.dart';
+import 'package:gudbi/l10n/app_localizations_en.dart';
+import 'package:gudbi/l10n/app_localizations_so.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../support/fakes.dart';
@@ -19,7 +19,7 @@ final so = AppLocalizationsSo();
 
 Finder key(String k) => find.byKey(Key(k));
 
-/// The text field inside a GaarsiTextField found by its key.
+/// The text field inside a GudbiTextField found by its key.
 Finder field(String k) =>
     find.descendant(of: key(k), matching: find.byType(EditableText));
 
@@ -49,7 +49,7 @@ Future<void> openForm(
         newDelivery: repo,
         deliveries: deliveries,
       ),
-      child: const GaarsiApp(),
+      child: const GudbiApp(),
     ),
   );
   await tester.pumpAndSettle();
@@ -139,7 +139,7 @@ void main() {
             MemoryTokenStore('refresh:u-customer'),
             newDelivery: repo,
           ),
-          child: const GaarsiApp(),
+          child: const GudbiApp(),
         ),
       );
       await tester.pumpAndSettle();

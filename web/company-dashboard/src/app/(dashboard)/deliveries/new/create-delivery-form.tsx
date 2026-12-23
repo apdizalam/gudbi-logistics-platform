@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Select, TextField } from '@gaarsi/ui';
+import { Button, Card, Select, TextField } from '@gudbi/ui';
 import { PackagePlus } from 'lucide-react';
 import Link from 'next/link';
 import { useActionState, useEffect, useRef, useState } from 'react';
@@ -111,7 +111,7 @@ function Form({ idempotencyKey }: { idempotencyKey: () => string }) {
               type="tel"
               required
               placeholder="+252634000000"
-              hint="They can follow the delivery in the GAARSI app with this number."
+              hint="They can follow the delivery in the GUDBI app with this number."
               defaultValue={v.customerPhone}
               error={e.customerPhone}
             />

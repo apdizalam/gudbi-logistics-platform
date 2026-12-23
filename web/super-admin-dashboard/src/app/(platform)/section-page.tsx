@@ -1,4 +1,4 @@
-import { Card, EmptyState } from '@gaarsi/ui';
+import { Card, EmptyState } from '@gudbi/ui';
 import type { LucideIcon } from 'lucide-react';
 
 /** A page heading with a one-line summary. */

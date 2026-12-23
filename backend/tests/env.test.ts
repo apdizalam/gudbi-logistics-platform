@@ -5,8 +5,8 @@ const secretA = 'a'.repeat(32);
 const secretB = 'b'.repeat(32);
 const validProd = {
   NODE_ENV: 'production',
-  DATABASE_URL: 'postgresql://user:pass@localhost:5432/gaarsi',
-  APP_DATABASE_URL: 'postgresql://app:pass@localhost:5432/gaarsi',
+  DATABASE_URL: 'postgresql://user:pass@localhost:5432/gudbi',
+  APP_DATABASE_URL: 'postgresql://app:pass@localhost:5432/gudbi',
   JWT_ACCESS_SECRET: secretA,
   JWT_REFRESH_SECRET: secretB,
 };

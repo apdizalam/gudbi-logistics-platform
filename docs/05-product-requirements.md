@@ -21,7 +21,7 @@ Make every delivery in Borama visible, coordinated and trustworthy, for the cust
 
 ## 3. Target users
 
-Customers sending or receiving parcels in Borama; drivers employed by or contracted to delivery companies; delivery company owners and dispatchers; the GAARSI platform operator (Super Admin).
+Customers sending or receiving parcels in Borama; drivers employed by or contracted to delivery companies; delivery company owners and dispatchers; the GUDBI platform operator (Super Admin).
 
 ## 4. User personas
 
@@ -32,8 +32,8 @@ Customers sending or receiving parcels in Borama; drivers employed by or contrac
 | **Hodan**, 29, shop owner                   | Customer                   | Sends goods to customers across town several times a week; uses her phone for everything      | Quick request, know when it is picked up and delivered, a record of past deliveries          | Calling the driver repeatedly to ask where they are             |
 | **Abdirahman**, 34, delivery rider          | Driver                     | Rides a motorbike for one company; often in areas he doesn't know well                        | Clear list of today's jobs, exact location, one-tap status updates, low data and battery use | Vague directions; instructions scattered across calls and chats |
 | **Fadumo**, 41, operations manager          | Company Admin              | Runs a small delivery company with about ten drivers; currently uses a notebook and messaging | See all deliveries and drivers at once, assign quickly, simple daily report                  | Not knowing who is free; no record when something goes wrong    |
-| **Yusuf**, 38, IT lead at a larger operator | Company Admin (integrated) | Company already has an order system                                                           | Send orders to GAARSI by API and get status back by webhook, without changing systems        | Platforms that require full migration                           |
-| **Platform operator**                       | Super Admin                | Runs GAARSI itself                                                                            | Approve trustworthy companies, suspend abuse, see platform health, audit sensitive actions   | Lack of oversight across tenants                                |
+| **Yusuf**, 38, IT lead at a larger operator | Company Admin (integrated) | Company already has an order system                                                           | Send orders to GUDBI by API and get status back by webhook, without changing systems         | Platforms that require full migration                           |
+| **Platform operator**                       | Super Admin                | Runs GUDBI itself                                                                             | Approve trustworthy companies, suspend abuse, see platform health, audit sensitive actions   | Lack of oversight across tenants                                |
 
 ## 5. Problem statement
 

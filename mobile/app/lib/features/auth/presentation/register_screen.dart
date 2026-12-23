@@ -66,37 +66,37 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              GaarsiTextField(
+              GudbiTextField(
                 key: const Key('register-name'),
                 controller: _name,
                 label: l10n.fullNameLabel,
                 validator: requireText(l10n),
               ),
-              const SizedBox(height: GaarsiSpacing.lg),
-              GaarsiTextField(
+              const SizedBox(height: GudbiSpacing.lg),
+              GudbiTextField(
                 key: const Key('register-phone'),
                 controller: _phone,
                 keyboardType: TextInputType.phone,
                 label: l10n.phoneLabel,
                 validator: requireText(l10n),
               ),
-              const SizedBox(height: GaarsiSpacing.lg),
-              GaarsiTextField(
+              const SizedBox(height: GudbiSpacing.lg),
+              GudbiTextField(
                 key: const Key('register-password'),
                 controller: _password,
                 password: true,
                 label: l10n.passwordLabel,
                 validator: requirePassword(l10n),
               ),
-              const SizedBox(height: GaarsiSpacing.xl),
+              const SizedBox(height: GudbiSpacing.xl),
               FormErrorText(_error),
-              GaarsiButton(
+              GudbiButton(
                 key: const Key('register-submit'),
                 label: l10n.registerSubmit,
                 loading: _busy,
                 onPressed: _submit,
               ),
-              const SizedBox(height: GaarsiSpacing.sm),
+              const SizedBox(height: GudbiSpacing.sm),
               TextButton(
                 onPressed: () => context.go(Routes.login),
                 child: Text(l10n.registerToLogin),

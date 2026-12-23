@@ -1,4 +1,4 @@
-import { Card, EmptyState } from '@gaarsi/ui';
+import { Card, EmptyState } from '@gudbi/ui';
 import { CircleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';

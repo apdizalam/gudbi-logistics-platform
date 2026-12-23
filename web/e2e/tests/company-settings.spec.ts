@@ -127,7 +127,7 @@ test('the staff list shows admins and staff with roles, marking you', async ({ p
   await open(page, '/settings');
   await sections(page).getByRole('link', { name: 'Staff accounts' }).click();
   await expect(page).toHaveURL(`${COMPANY_URL}/settings/staff`);
-  await expect(page).toHaveTitle('Staff accounts · GAARSI Company Dashboard');
+  await expect(page).toHaveTitle('Staff accounts · GUDBI Company Dashboard');
   await expect(staffTable(page).getByRole('columnheader')).toHaveText([
     'Name',
     'Role',

@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/core/design/widgets/status_pill.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
-import 'package:gaarsi/features/deliveries/data/deliveries_repository.dart';
-import 'package:gaarsi/features/deliveries/domain/delivery.dart';
+import 'package:gudbi/core/design/widgets/status_pill.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/features/deliveries/data/deliveries_repository.dart';
+import 'package:gudbi/features/deliveries/domain/delivery.dart';
 
 /// Dio that answers every request itself; [seen] records the requests.
 Dio _fakeDio(

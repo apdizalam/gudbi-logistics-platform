@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Modal, TextField } from '@gaarsi/ui';
+import { Button, Card, Modal, TextField } from '@gudbi/ui';
 import { Ban, CircleCheck, CircleX, RotateCcw, type LucideIcon } from 'lucide-react';
 import { useState, useTransition } from 'react';
 import type { CompanyAction, CompanyStatus } from '../../../../lib/companies';

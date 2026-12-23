@@ -1,4 +1,4 @@
-/** Shared GAARSI components for the Company and Super Admin dashboards. */
+/** Shared GUDBI components for the Company and Super Admin dashboards. */
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button';
 export { Card, type CardProps } from './card';
 export { cn, focusRing } from './cn';

@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
-import 'package:gaarsi/features/driver/domain/driver_profile.dart';
-import 'package:gaarsi/l10n/app_localizations_en.dart';
-import 'package:gaarsi/l10n/app_localizations_so.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/features/driver/domain/driver_profile.dart';
+import 'package:gudbi/l10n/app_localizations_en.dart';
+import 'package:gudbi/l10n/app_localizations_so.dart';
 
 import '../../support/fakes.dart';
 
@@ -36,7 +36,7 @@ Future<({MemoryTokenStore store, FakeAuthRepository auth})> openProfile(
         driver: driverRepo,
         language: language,
       ),
-      child: const GaarsiApp(),
+      child: const GudbiApp(),
     ),
   );
   await tester.pumpAndSettle();

@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// Brand name, not translated
   ///
   /// In en, this message translates to:
-  /// **'GAARSI'**
+  /// **'GUDBI'**
   String get appTitle;
 
   /// Brand tagline
@@ -296,13 +296,13 @@ abstract class AppLocalizations {
   /// Title for company and platform accounts
   ///
   /// In en, this message translates to:
-  /// **'Use the GAARSI web dashboard'**
+  /// **'Use the GUDBI web dashboard'**
   String get notSupportedTitle;
 
   /// Explanation for company and platform accounts
   ///
   /// In en, this message translates to:
-  /// **'This app is for customers and drivers. Company and platform accounts sign in to the GAARSI web dashboard instead.'**
+  /// **'This app is for customers and drivers. Company and platform accounts sign in to the GUDBI web dashboard instead.'**
   String get notSupportedBody;
 
   /// Validation: empty field
@@ -344,7 +344,7 @@ abstract class AppLocalizations {
   /// No connection
   ///
   /// In en, this message translates to:
-  /// **'Could not reach GAARSI. Check your connection and try again.'**
+  /// **'Could not reach GUDBI. Check your connection and try again.'**
   String get errorNetwork;
 
   /// Wrong login
@@ -476,7 +476,7 @@ abstract class AppLocalizations {
   /// App bar title of the driver shell
   ///
   /// In en, this message translates to:
-  /// **'GAARSI Driver'**
+  /// **'GUDBI Driver'**
   String get driverAppBar;
 
   /// Greeting at the top of the customer and driver home screens
@@ -1202,7 +1202,7 @@ abstract class AppLocalizations {
   /// Shown for a delivered delivery
   ///
   /// In en, this message translates to:
-  /// **'Delivered. Thank you for using GAARSI.'**
+  /// **'Delivered. Thank you for using GUDBI.'**
   String get deliveredBody;
 
   /// Driver card title
@@ -1265,7 +1265,7 @@ abstract class AppLocalizations {
   /// **'by {name}'**
   String timelineBy(String name);
 
-  /// A change made by GAARSI itself
+  /// A change made by GUDBI itself
   ///
   /// In en, this message translates to:
   /// **'automatically'**
@@ -1430,7 +1430,7 @@ abstract class AppLocalizations {
   /// Outside service area
   ///
   /// In en, this message translates to:
-  /// **'One of the places is outside the area GAARSI serves.'**
+  /// **'One of the places is outside the area GUDBI serves.'**
   String get errorOutsideArea;
 
   /// Company not available
@@ -1556,7 +1556,7 @@ abstract class AppLocalizations {
   /// Driver home card: why location is needed (PRV-01)
   ///
   /// In en, this message translates to:
-  /// **'GAARSI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.'**
+  /// **'GUDBI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.'**
   String get sharingPermissionBody;
 
   /// Button: asks for the location permission
@@ -1568,7 +1568,7 @@ abstract class AppLocalizations {
   /// Driver home card when the permission was denied for good
   ///
   /// In en, this message translates to:
-  /// **'Location is blocked for GAARSI. Turn it on in Settings to share your trip.'**
+  /// **'Location is blocked for GUDBI. Turn it on in Settings to share your trip.'**
   String get sharingBlockedBody;
 
   /// Button: opens the system settings

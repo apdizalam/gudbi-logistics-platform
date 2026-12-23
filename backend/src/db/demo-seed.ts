@@ -34,7 +34,7 @@ export function demoPassword(): { password: string; created: boolean } {
   const password = `demo-${randomBytes(6).toString('base64url')}-${randomBytes(6).toString('base64url')}`;
   writeFileSync(
     DEMO_ENV,
-    `# Password of every GAARSI demo account (pnpm db:demo). Local only; never commit.\nDEMO_PASSWORD=${password}\n`,
+    `# Password of every GUDBI demo account (pnpm db:demo). Local only; never commit.\nDEMO_PASSWORD=${password}\n`,
   );
   return { password, created: true };
 }
@@ -192,7 +192,7 @@ export async function seedDemo(
   let deliveries = 0;
   try {
     await client.query('BEGIN');
-    await client.query(`SELECT pg_advisory_xact_lock(hashtext('gaarsi.seed.demo'))`);
+    await client.query(`SELECT pg_advisory_xact_lock(hashtext('gudbi.seed.demo'))`);
     const done = await client.query(
       `SELECT 1 FROM companies WHERE slug = 'demo-borama-express-logistics'`,
     );
@@ -248,7 +248,7 @@ export async function seedDemo(
             .replace(/^demo-/, '')
             .split('-')
             .slice(0, 2)
-            .join('-')}@demo.gaarsi.example`,
+            .join('-')}@demo.gudbi.example`,
           status,
           reason ?? null,
           approved ? approver : null,

@@ -1,5 +1,5 @@
 // Company registration and login by company status (task 56: FR-AUTH-04, BR-10) through the
-// real HTTP endpoints against gaarsi_test.
+// real HTTP endpoints against gudbi_test.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Express } from 'express';
@@ -61,7 +61,7 @@ describe('slugify', () => {
 
 describe.skipIf(!url)('company registration and login by status (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
 
   beforeAll(async () => {
@@ -264,7 +264,7 @@ describe.skipIf(!url)('company registration and login by status (integration)', 
       expect(res.status).toBe(403);
       expect(res.body.error).toMatchObject({
         code: 'COMPANY_SUSPENDED',
-        message: 'Your company is waiting for approval by GAARSI',
+        message: 'Your company is waiting for approval by GUDBI',
         details: { companyStatus: 'PENDING', reason: null },
       });
       expect(res.body).not.toHaveProperty('accessToken');

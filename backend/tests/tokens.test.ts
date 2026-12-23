@@ -28,8 +28,8 @@ describe('access tokens', () => {
         sub: 'user-1',
         role: 'SUPER_ADMIN',
         tv: 0,
-        iss: 'gaarsi-api',
-        aud: 'gaarsi',
+        iss: 'gudbi-api',
+        aud: 'gudbi',
       }),
     ).toString('base64url');
     await expect(tokens.verifyAccessToken(`${h}.${forged}.${s}`)).rejects.toThrow();
@@ -40,8 +40,8 @@ describe('access tokens', () => {
     const expired = await new SignJWT({ role: 'CUSTOMER', tv: 0 })
       .setProtectedHeader({ alg: 'HS256' })
       .setSubject('user-1')
-      .setIssuer('gaarsi-api')
-      .setAudience('gaarsi')
+      .setIssuer('gudbi-api')
+      .setAudience('gudbi')
       .setIssuedAt(Math.floor(Date.now() / 1000) - 3600)
       .setExpirationTime(Math.floor(Date.now() / 1000) - 60)
       .sign(key);
@@ -54,8 +54,8 @@ describe('access tokens', () => {
       JSON.stringify({
         sub: 'user-1',
         role: 'SUPER_ADMIN',
-        iss: 'gaarsi-api',
-        aud: 'gaarsi',
+        iss: 'gudbi-api',
+        aud: 'gudbi',
         exp: 9e9,
       }),
     ).toString('base64url');

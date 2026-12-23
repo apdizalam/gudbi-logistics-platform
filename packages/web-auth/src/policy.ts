@@ -33,7 +33,7 @@ export const superAdminPolicy: DashboardPolicy = {
   id: 'admin',
   refuse(me) {
     if (me.user.platformRole !== 'SUPER_ADMIN') {
-      return 'This dashboard is only for GAARSI Super Admins. Company accounts use the Company Dashboard.';
+      return 'This dashboard is only for GUDBI Super Admins. Company accounts use the Company Dashboard.';
     }
     if (me.user.mustChangePassword) return TEMPORARY_PASSWORD;
     return null;
@@ -45,16 +45,16 @@ export const companyPolicy: DashboardPolicy = {
   id: 'company',
   refuse(me) {
     if (me.user.platformRole === 'SUPER_ADMIN') {
-      return 'Super Admins use the GAARSI Super Admin dashboard.';
+      return 'Super Admins use the GUDBI Super Admin dashboard.';
     }
     const active = me.memberships.filter((m) => m.role !== 'DRIVER');
     if (active.length === 0) {
       return me.memberships.some((m) => m.role === 'DRIVER')
-        ? 'Drivers use the GAARSI mobile app.'
-        : 'This dashboard is for delivery companies. Customers use the GAARSI mobile app.';
+        ? 'Drivers use the GUDBI mobile app.'
+        : 'This dashboard is for delivery companies. Customers use the GUDBI mobile app.';
     }
     if (active.length > 1) {
-      return 'Your account belongs to more than one company. Contact GAARSI support.';
+      return 'Your account belongs to more than one company. Contact GUDBI support.';
     }
     if (active[0]!.companyStatus !== 'ACTIVE') {
       return 'Your company account is not active.';

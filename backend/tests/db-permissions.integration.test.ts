@@ -1,5 +1,5 @@
-// Database permissions for the runtime role gaarsi_app (task 58: SEC-09 and least privilege).
-// Connects as gaarsi_app itself and tries what an attacker with the app's credentials would try.
+// Database permissions for the runtime role gudbi_app (task 58: SEC-09 and least privilege).
+// Connects as gudbi_app itself and tries what an attacker with the app's credentials would try.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
@@ -34,7 +34,7 @@ async function sqlState(pool: pg.Pool, sql: string, params: unknown[] = []): Pro
   }
 }
 
-describe.skipIf(!ownerUrl)('database permissions of the app role gaarsi_app (integration)', () => {
+describe.skipIf(!ownerUrl)('database permissions of the app role gudbi_app (integration)', () => {
   let owner: pg.Pool;
   let app: pg.Pool;
   let auditId: string;
@@ -43,7 +43,7 @@ describe.skipIf(!ownerUrl)('database permissions of the app role gaarsi_app (int
     // Not skipped when missing: a silent skip would hide that the role was never set up.
     if (!appUrl) {
       throw new Error(
-        'TEST_APP_DATABASE_URL is not set. Run node scripts/setup-local-db.mjs to create gaarsi_app.',
+        'TEST_APP_DATABASE_URL is not set. Run node scripts/setup-local-db.mjs to create gudbi_app.',
       );
     }
     await migrate(ownerUrl!, 'up');
@@ -65,14 +65,14 @@ describe.skipIf(!ownerUrl)('database permissions of the app role gaarsi_app (int
     await owner?.end();
   });
 
-  it('connects as gaarsi_app: not a superuser, cannot create roles or databases, owns no tables', async () => {
+  it('connects as gudbi_app: not a superuser, cannot create roles or databases, owns no tables', async () => {
     const { rows } = await app.query(
       `SELECT current_user AS who, r.rolsuper, r.rolcreaterole, r.rolcreatedb,
               (SELECT count(*)::int FROM pg_tables WHERE tableowner = current_user) AS owned
        FROM pg_roles r WHERE r.rolname = current_user`,
     );
     expect(rows[0]).toEqual({
-      who: 'gaarsi_app',
+      who: 'gudbi_app',
       rolsuper: false,
       rolcreaterole: false,
       rolcreatedb: false,
@@ -102,7 +102,7 @@ describe.skipIf(!ownerUrl)('database permissions of the app role gaarsi_app (int
     });
 
     it('is still blocked for the table owner by the append-only triggers', async () => {
-      // 23001 = restrict_violation, raised by gaarsi_append_only().
+      // 23001 = restrict_violation, raised by gudbi_append_only().
       expect(
         await sqlState(owner, `UPDATE audit_logs SET action = 'auth.logout' WHERE id = $1`, [
           auditId,
@@ -134,12 +134,12 @@ describe.skipIf(!ownerUrl)('database permissions of the app role gaarsi_app (int
 
   it('cannot read or change the migration history or create tables', async () => {
     expect(await sqlState(app, `SELECT * FROM pgmigrations`)).toBe('42501');
-    expect(await sqlState(app, `CREATE TABLE gaarsi_app_probe (id int)`)).toBe('42501');
+    expect(await sqlState(app, `CREATE TABLE gudbi_app_probe (id int)`)).toBe('42501');
   });
 
   it('has privileges on every application table (catches a migration that forgets its grants)', async () => {
     const { rows } = await owner.query<{ table: string; can_read: boolean }>(
-      `SELECT tablename AS table, has_table_privilege('gaarsi_app', format('public.%I', tablename), 'SELECT') AS can_read
+      `SELECT tablename AS table, has_table_privilege('gudbi_app', format('public.%I', tablename), 'SELECT') AS can_read
        FROM pg_tables
        WHERE schemaname = 'public' AND tablename NOT IN ('pgmigrations', 'spatial_ref_sys')`,
     );

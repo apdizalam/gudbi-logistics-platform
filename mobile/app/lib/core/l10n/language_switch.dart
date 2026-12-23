@@ -24,12 +24,12 @@ class LanguageSwitch extends ConsumerWidget {
         key: const Key('language-switch'),
         showSelectedIcon: false,
         style: SegmentedButton.styleFrom(
-          selectedBackgroundColor: GaarsiColors.navy,
-          selectedForegroundColor: GaarsiColors.white,
-          foregroundColor: GaarsiColors.navy,
-          side: const BorderSide(color: GaarsiColors.slate200),
-          minimumSize: const Size(0, GaarsiSizes.minTouchTarget),
-          textStyle: GaarsiTypography.button,
+          selectedBackgroundColor: GudbiColors.navy,
+          selectedForegroundColor: GudbiColors.white,
+          foregroundColor: GudbiColors.navy,
+          side: const BorderSide(color: GudbiColors.slate200),
+          minimumSize: const Size(0, GudbiSizes.minTouchTarget),
+          textStyle: GudbiTypography.button,
         ),
         segments: [
           for (final locale in supportedLocales)
@@ -69,7 +69,7 @@ class LanguageMenuButton extends ConsumerWidget {
       tooltip: l10n.languageLabel,
       icon: Icon(
         LucideIcons.languages,
-        color: onDark ? GaarsiColors.white : GaarsiColors.navy,
+        color: onDark ? GudbiColors.white : GudbiColors.navy,
       ),
       initialValue: current,
       onSelected: (locale) => ref.read(localeProvider.notifier).select(locale),

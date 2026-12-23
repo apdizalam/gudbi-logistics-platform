@@ -1,4 +1,4 @@
-import { Card, DataTable, EmptyState, type Column } from '@gaarsi/ui';
+import { Card, DataTable, EmptyState, type Column } from '@gudbi/ui';
 import { CircleAlert, Lock, ScrollText } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -15,7 +15,7 @@ const ROLES: Record<string, string> = {
   COMPANY_ADMIN: 'Company Admin',
   COMPANY_STAFF: 'Staff',
   DRIVER: 'Driver',
-  SUPER_ADMIN: 'GAARSI Super Admin',
+  SUPER_ADMIN: 'GUDBI Super Admin',
   CUSTOMER: 'Customer',
 };
 
@@ -61,7 +61,7 @@ function columns(actions: Record<string, string>): Column<CompanyAuditEntry>[] {
             )}
           </span>
         ) : (
-          <span className="text-muted-foreground">GAARSI (automatic)</span>
+          <span className="text-muted-foreground">GUDBI (automatic)</span>
         ),
     },
     {

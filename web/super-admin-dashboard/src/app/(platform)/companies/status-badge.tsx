@@ -1,4 +1,4 @@
-import { cn } from '@gaarsi/ui';
+import { cn } from '@gudbi/ui';
 import { Ban, CircleCheck, CircleX, Clock, type LucideIcon } from 'lucide-react';
 import type { CompanyStatus } from '../../../lib/companies';
 import { STATUS_LABELS } from '../../../lib/company-status';

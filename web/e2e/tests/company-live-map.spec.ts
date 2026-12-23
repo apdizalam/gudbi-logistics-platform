@@ -31,7 +31,7 @@ test('drivers and active deliveries are on the map and in the lists', async ({ p
   await expect(first).toHaveAttribute('href', /\/deliveries\/d1e1a7e0-/);
   await expect(page.getByText('Delivered', { exact: true })).toHaveCount(0);
   // Route lines and pins are drawn.
-  await expect(page.locator('path.gaarsi-route').first()).toBeAttached();
+  await expect(page.locator('path.gudbi-route').first()).toBeAttached();
 });
 
 test('refreshes by itself every few seconds', async ({ page }) => {

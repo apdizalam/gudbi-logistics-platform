@@ -1,4 +1,4 @@
-import { Card, EmptyState } from '@gaarsi/ui';
+import { Card, EmptyState } from '@gudbi/ui';
 import { Lock } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -36,7 +36,7 @@ export default function NewDriverPage() {
     <>
       <PageHeading
         title="Add driver"
-        description="The driver signs in to the GAARSI app with their phone number and a temporary password."
+        description="The driver signs in to the GUDBI app with their phone number and a temporary password."
       />
       <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <Content />

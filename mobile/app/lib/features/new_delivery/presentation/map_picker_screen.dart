@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design/design_system.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../core/map/gaarsi_map.dart';
+import '../../../core/map/gudbi_map.dart';
 
 /// Full-screen map with a pin fixed in the middle: the customer moves the map (or taps a
 /// spot) and confirms. Pops with the chosen [LatLng], or null when they go back.
@@ -37,11 +37,11 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(GaarsiSpacing.md),
+            padding: const EdgeInsets.all(GudbiSpacing.md),
             child: Text(
               l10n.mapPickerHint,
-              style: GaarsiTypography.bodySmall.copyWith(
-                color: GaarsiColors.slate600,
+              style: GudbiTypography.bodySmall.copyWith(
+                color: GudbiColors.slate600,
               ),
             ),
           ),
@@ -49,7 +49,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                GaarsiMap(
+                GudbiMap(
                   options: MapOptions(
                     initialCenter: widget.initial ?? defaultMapCenter,
                     initialZoom: widget.initial == null ? 13 : 16,
@@ -62,11 +62,11 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                 // The tip of the pin marks the centre of the map.
                 const IgnorePointer(
                   child: Padding(
-                    padding: EdgeInsets.only(bottom: GaarsiSpacing.xxxl),
+                    padding: EdgeInsets.only(bottom: GudbiSpacing.xxxl),
                     child: Icon(
                       LucideIcons.mapPin,
-                      size: GaarsiSpacing.xxxl,
-                      color: GaarsiColors.navy,
+                      size: GudbiSpacing.xxxl,
+                      color: GudbiColors.navy,
                     ),
                   ),
                 ),
@@ -76,8 +76,8 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
           SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.all(GaarsiSpacing.lg),
-              child: GaarsiButton(
+              padding: const EdgeInsets.all(GudbiSpacing.lg),
+              child: GudbiButton(
                 key: const Key('map-confirm'),
                 label: l10n.useThisSpot,
                 icon: LucideIcons.check,

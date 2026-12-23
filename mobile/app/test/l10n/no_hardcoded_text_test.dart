@@ -11,7 +11,7 @@ void main() {
     );
     final comment = RegExp(r'^\s*//.*$', multiLine: true);
     // The brand wordmark is the same word in every language.
-    const allowed = {'lib/core/design/widgets/gaarsi_wordmark.dart'};
+    const allowed = {'lib/core/design/widgets/gudbi_wordmark.dart'};
     final offenders = <String>[];
     for (final file in Directory('lib').listSync(recursive: true)) {
       if (file is! File || !file.path.endsWith('.dart')) continue;

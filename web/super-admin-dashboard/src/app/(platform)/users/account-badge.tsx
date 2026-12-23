@@ -1,4 +1,4 @@
-import { cn } from '@gaarsi/ui';
+import { cn } from '@gudbi/ui';
 import { Ban, CircleCheck, KeyRound } from 'lucide-react';
 import type { PlatformUser } from '../../../lib/platform';
 

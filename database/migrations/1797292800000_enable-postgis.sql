@@ -1,6 +1,6 @@
--- GAARSI migration 001: spatial foundation.
+-- GUDBI migration 001: spatial foundation.
 -- PostGIS is created once by a superuser during setup (docs/database-setup-windows.md), because
--- it is not a trusted extension and the migration role (gaarsi_owner) is not a superuser.
+-- it is not a trusted extension and the migration role (gudbi_owner) is not a superuser.
 -- This migration makes that requirement explicit and fails with a clear message if it is missing.
 -- UUIDs use gen_random_uuid(), built into PostgreSQL 13+, so no uuid extension is needed.
 
@@ -11,7 +11,7 @@ BEGIN
     RAISE EXCEPTION 'PostGIS is not enabled in database %. Run as postgres: CREATE EXTENSION postgis; (see docs/database-setup-windows.md)', current_database();
   END IF;
   IF current_setting('server_version_num')::int < 160000 THEN
-    RAISE EXCEPTION 'GAARSI needs PostgreSQL 16 or newer (found %)', current_setting('server_version');
+    RAISE EXCEPTION 'GUDBI needs PostgreSQL 16 or newer (found %)', current_setting('server_version');
   END IF;
 END
 $$;

@@ -10,7 +10,7 @@ class AppLocalizationsSo extends AppLocalizations {
   AppLocalizationsSo([String locale = 'so']) : super(locale);
 
   @override
-  String get appTitle => 'GAARSI';
+  String get appTitle => 'GUDBI';
 
   @override
   String get tagline => 'Gaarsiin Casri ah. La-socod Toos ah.';
@@ -117,11 +117,11 @@ class AppLocalizationsSo extends AppLocalizations {
   String get logOut => 'Ka bax';
 
   @override
-  String get notSupportedTitle => 'Isticmaal bogga GAARSI ee webka';
+  String get notSupportedTitle => 'Isticmaal bogga GUDBI ee webka';
 
   @override
   String get notSupportedBody =>
-      'App-kan waxaa loogu talagalay macaamiisha iyo darawalada. Akoonnada shirkadaha iyo maamulka waxay ka galaan bogga GAARSI ee webka.';
+      'App-kan waxaa loogu talagalay macaamiisha iyo darawalada. Akoonnada shirkadaha iyo maamulka waxay ka galaan bogga GUDBI ee webka.';
 
   @override
   String get required => 'Waa loo baahan yahay';
@@ -145,7 +145,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get errorNetwork =>
-      'GAARSI lama gaari karo. Hubi internet-kaaga oo mar kale isku day.';
+      'GUDBI lama gaari karo. Hubi internet-kaaga oo mar kale isku day.';
 
   @override
   String get errorInvalidCredentials =>
@@ -221,7 +221,7 @@ class AppLocalizationsSo extends AppLocalizations {
   String get statusCancelled => 'La joojiyay';
 
   @override
-  String get driverAppBar => 'GAARSI Darawal';
+  String get driverAppBar => 'GUDBI Darawal';
 
   @override
   String greeting(String name) {
@@ -622,7 +622,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get deliveredBody =>
-      'Waa la gaarsiiyay. Waad ku mahadsan tahay isticmaalka GAARSI.';
+      'Waa la gaarsiiyay. Waad ku mahadsan tahay isticmaalka GUDBI.';
 
   @override
   String get driverTitle => 'Darawalka';
@@ -746,7 +746,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get errorOutsideArea =>
-      'Mid ka mid ah goobaha wuu ka baxsan yahay aagga GAARSI ka shaqeyso.';
+      'Mid ka mid ah goobaha wuu ka baxsan yahay aagga GUDBI ka shaqeyso.';
 
   @override
   String get errorCompanyUnavailable =>
@@ -823,14 +823,14 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get sharingPermissionBody =>
-      'GAARSI waxay isticmaashaa goobtaada oo keliya marka aad khadka joogto oo aad haysato gaarsiin la aqbalay, si macmiilka iyo shirkaddaadu ula socdaan. Wadaagistu way joogsataa marka gaarsiintu dhammaato ama aad ka baxdo khadka.';
+      'GUDBI waxay isticmaashaa goobtaada oo keliya marka aad khadka joogto oo aad haysato gaarsiin la aqbalay, si macmiilka iyo shirkaddaadu ula socdaan. Wadaagistu way joogsataa marka gaarsiintu dhammaato ama aad ka baxdo khadka.';
 
   @override
   String get allowLocation => 'Oggolow goobta';
 
   @override
   String get sharingBlockedBody =>
-      'Goobta waa u xiran tahay GAARSI. Ka shid Dejinta si aad u wadaagto safarkaaga.';
+      'Goobta waa u xiran tahay GUDBI. Ka shid Dejinta si aad u wadaagto safarkaaga.';
 
   @override
   String get openSettings => 'Fur dejinta';

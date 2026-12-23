@@ -1,6 +1,6 @@
 'use client';
 
-import { IconButton, Sidebar, type SidebarItem, type SidebarLink } from '@gaarsi/ui';
+import { IconButton, Sidebar, type SidebarItem, type SidebarLink } from '@gudbi/ui';
 import {
   Bell,
   ChartColumn,
@@ -77,7 +77,7 @@ export function CompanyNav({ companyName, footer }: { companyName: string; foote
   return (
     <>
       <div className="flex items-center justify-between bg-navy px-4 py-2 text-white md:hidden">
-        <span className="font-display text-lg font-extrabold">GAARSI</span>
+        <span className="font-display text-lg font-extrabold">GUDBI</span>
         <IconButton
           icon={open ? X : Menu}
           label={open ? 'Close menu' : 'Open menu'}

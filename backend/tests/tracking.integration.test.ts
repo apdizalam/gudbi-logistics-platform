@@ -1,7 +1,7 @@
-// Live tracking against gaarsi_test (Phase 07, tasks 70-72): location ingest only for an active
+// Live tracking against gudbi_test (Phase 07, tasks 70-72): location ingest only for an active
 // delivery (BR-07, PRV-01), throttling (PERF-03), who may read a position (PRV-02), the company
 // live map (FR-CMP-06), 30-day retention (PRV-03) and the Socket.IO layer: token
-// authentication, room authorization and tenant isolation (SEC-08). Runs as gaarsi_app.
+// authentication, room authorization and tenant isolation (SEC-08). Runs as gudbi_app.
 import { existsSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';

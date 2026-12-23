@@ -1,4 +1,4 @@
-// Runs against a real PostgreSQL + PostGIS test database (gaarsi_test).
+// Runs against a real PostgreSQL + PostGIS test database (gudbi_test).
 // Set TEST_DATABASE_URL in the repo-root .env (see .env.example). Skipped when it is not set.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ const envFile = fileURLToPath(new URL('../../.env', import.meta.url));
 if (!process.env.TEST_DATABASE_URL && existsSync(envFile)) process.loadEnvFile(envFile);
 const url = process.env.TEST_DATABASE_URL;
 
-describe.skipIf(!url)('database (integration, gaarsi_test)', () => {
+describe.skipIf(!url)('database (integration, gudbi_test)', () => {
   let pool: pg.Pool;
 
   beforeAll(async () => {

@@ -1,4 +1,4 @@
-import { Card, DataTable, EmptyState, type Column } from '@gaarsi/ui';
+import { Card, DataTable, EmptyState, type Column } from '@gudbi/ui';
 import { CircleAlert, Lock } from 'lucide-react';
 import { Suspense } from 'react';
 import { formatDateTime } from '../../../../lib/format';

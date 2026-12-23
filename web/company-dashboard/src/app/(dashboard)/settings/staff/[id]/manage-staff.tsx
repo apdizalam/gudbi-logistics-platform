@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Modal, Select } from '@gaarsi/ui';
+import { Button, Card, Modal, Select } from '@gudbi/ui';
 import { Ban, RotateCcw, Save } from 'lucide-react';
 import { useActionState, useState, useTransition } from 'react';
 import { ROLE_OPTIONS } from '../../../../../lib/roles';

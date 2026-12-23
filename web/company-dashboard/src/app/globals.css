@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@import '@gaarsi/ui-tokens/theme.css';
-@import '@gaarsi/ui/styles.css';
+@import '@gudbi/ui-tokens/theme.css';
+@import '@gudbi/ui/styles.css';
 
 body {
   background: var(--background);
@@ -9,24 +9,24 @@ body {
 }
 
 /* Map pins (Leaflet circle markers): pickup in orange, drop-off in navy, white ring. */
-.gaarsi-pin {
+.gudbi-pin {
   stroke: var(--color-surface);
 }
-.gaarsi-pin-pickup {
+.gudbi-pin-pickup {
   fill: var(--color-orange);
   fill-opacity: 1;
 }
-.gaarsi-pin-dropoff {
+.gudbi-pin-dropoff {
   fill: var(--color-navy);
   fill-opacity: 1;
 }
 
 /* Live map (FR-CMP-06): drivers are navy discs, ringed orange while on a delivery. */
-.gaarsi-driver-icon {
+.gudbi-driver-icon {
   background: transparent;
   border: 0;
 }
-.gaarsi-driver {
+.gudbi-driver {
   display: block;
   width: 28px;
   height: 28px;
@@ -36,33 +36,33 @@ body {
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
   transition: transform 0.3s ease;
 }
-.gaarsi-driver-busy {
+.gudbi-driver-busy {
   border-color: var(--color-orange);
 }
-.gaarsi-legend {
+.gudbi-legend {
   width: 14px;
   height: 14px;
   border-width: 2px;
   box-shadow: none;
 }
-.gaarsi-legend-pin {
+.gudbi-legend-pin {
   display: inline-block;
   width: 10px;
   height: 10px;
   border-radius: 9999px;
 }
-.gaarsi-legend-pickup {
+.gudbi-legend-pickup {
   background: var(--color-orange);
 }
-.gaarsi-legend-dropoff {
+.gudbi-legend-dropoff {
   background: var(--color-navy);
 }
-.gaarsi-route {
+.gudbi-route {
   stroke: var(--color-navy);
   stroke-opacity: 0.45;
   fill: none;
 }
-.gaarsi-route-active {
+.gudbi-route-active {
   stroke: var(--color-orange);
   stroke-opacity: 0.9;
 }

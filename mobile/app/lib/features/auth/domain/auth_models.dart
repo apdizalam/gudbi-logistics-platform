@@ -90,7 +90,7 @@ class ApiException implements Exception {
   const ApiException.network()
     : statusCode = null,
       code = 'NETWORK',
-      message = 'Could not reach GAARSI. Check your connection and try again.';
+      message = 'Could not reach GUDBI. Check your connection and try again.';
 
   final int? statusCode;
   final String code;

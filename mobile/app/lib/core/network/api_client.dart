@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/env.dart';
 
-/// Shared HTTP client for the GAARSI backend.
+/// Shared HTTP client for the GUDBI backend.
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(
     BaseOptions(

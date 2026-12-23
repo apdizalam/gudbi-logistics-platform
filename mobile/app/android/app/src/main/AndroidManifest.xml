@@ -1,11 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- The app talks to the GAARSI backend and loads map tiles in every build. -->
+    <!-- The app talks to the GUDBI backend and loads map tiles in every build. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Drivers share their position while a delivery is active and the app is open (BR-07, PRV-01). -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
-        android:label="gaarsi"
+        android:label="GUDBI"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

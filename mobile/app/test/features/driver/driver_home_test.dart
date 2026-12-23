@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart' show Switch;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
-import 'package:gaarsi/features/deliveries/domain/delivery.dart';
-import 'package:gaarsi/features/driver/application/driver_dashboard.dart';
-import 'package:gaarsi/l10n/app_localizations_en.dart';
-import 'package:gaarsi/l10n/app_localizations_so.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/features/deliveries/domain/delivery.dart';
+import 'package:gudbi/features/driver/application/driver_dashboard.dart';
+import 'package:gudbi/l10n/app_localizations_en.dart';
+import 'package:gudbi/l10n/app_localizations_so.dart';
 
 import '../../support/fakes.dart';
 
@@ -45,7 +45,7 @@ Future<void> launch(
         ),
         clockProvider.overrideWithValue(() => now),
       ],
-      child: const GaarsiApp(),
+      child: const GudbiApp(),
     ),
   );
   for (var i = 0; i < 10; i++) {

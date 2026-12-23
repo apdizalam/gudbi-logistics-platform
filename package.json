@@ -1,8 +1,8 @@
 {
-  "name": "gaarsi",
+  "name": "gudbi",
   "private": true,
   "version": "0.0.0",
-  "description": "GAARSI - Smart Deliveries. Real-Time Tracking.",
+  "description": "GUDBI - Smart Deliveries. Real-Time Tracking.",
   "engines": {
     "node": ">=20"
   },

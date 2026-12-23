@@ -14,11 +14,11 @@
 
 ## Local setup (target)
 
-GAARSI does not use Docker or containers. The database is a native PostgreSQL + PostGIS install.
+GUDBI does not use Docker or containers. The database is a native PostgreSQL + PostGIS install.
 
 ```bash
-git clone https://github.com/apdizalam/gaarsi-logistics-platform.git
-cd gaarsi-logistics-platform
+git clone https://github.com/apdizalam/gudbi-logistics-platform.git
+cd gudbi-logistics-platform
 cp .env.example .env          # fill in local values; never commit .env
 # PostgreSQL + PostGIS run as a native Windows service: docs/database-setup-windows.md
 pnpm install

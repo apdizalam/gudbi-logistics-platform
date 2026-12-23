@@ -13,7 +13,7 @@ abstract interface class LocaleStore {
 }
 
 class PrefsLocaleStore implements LocaleStore {
-  static const _key = 'gaarsi.language';
+  static const _key = 'gudbi.language';
 
   @override
   Future<String?> read() async =>

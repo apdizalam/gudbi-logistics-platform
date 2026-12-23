@@ -14,7 +14,7 @@ const PUBLIC_PATHS = new Set(['/login', '/api/auth/login', '/api/auth/logout']);
 export const LOGIN_REASONS: Record<string, string> = {
   expired: 'Your session has ended. Please log in again.',
   refused: 'This account cannot use this dashboard.',
-  unavailable: 'GAARSI is not reachable right now. Please try again.',
+  unavailable: 'GUDBI is not reachable right now. Please try again.',
   'signed-out': 'You have logged out.',
 };
 

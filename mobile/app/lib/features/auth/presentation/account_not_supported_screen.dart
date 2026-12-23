@@ -16,10 +16,10 @@ class AccountNotSupportedScreen extends ConsumerWidget {
       title: context.l10n.notSupportedTitle,
       subtitle: context.l10n.notSupportedBody,
       children: [
-        GaarsiButton(
+        GudbiButton(
           key: const Key('not-supported-logout'),
           label: context.l10n.logOut,
-          variant: GaarsiButtonVariant.secondary,
+          variant: GudbiButtonVariant.secondary,
           onPressed: () => ref.read(authControllerProvider.notifier).signOut(),
         ),
       ],

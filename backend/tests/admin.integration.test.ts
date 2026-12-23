@@ -1,4 +1,4 @@
-// Super Admin seed and /admin access (task 57: FR-AUTH-05) against gaarsi_test.
+// Super Admin seed and /admin access (task 57: FR-AUTH-05) against gudbi_test.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Express } from 'express';
@@ -33,7 +33,7 @@ const ADMIN_PASSWORD = 'platform admin passphrase';
 
 describe.skipIf(!url)('Super Admin seed and /admin access (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
 
   beforeAll(async () => {

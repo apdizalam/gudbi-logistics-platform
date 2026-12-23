@@ -39,7 +39,7 @@
 | Technology             | Purpose                                                        |
 | ---------------------- | -------------------------------------------------------------- |
 | Next.js + TypeScript   | Two separate apps: Company Dashboard and Super Admin Dashboard |
-| Tailwind CSS           | Utility styling mapped to GAARSI design tokens                 |
+| Tailwind CSS           | Utility styling mapped to GUDBI design tokens                  |
 | Reusable UI components | Shared component package used by both dashboards               |
 
 ## Maps
@@ -48,7 +48,7 @@
 - **Display:** flutter_map (mobile) and a Leaflet-based map (web).
 - **Geo queries:** PostGIS.
 
-**OpenStreetMap tile policy (checked 2026-12-14).** The OSM Foundation's tile servers are donation-funded with limited capacity, and anyone using [tile.openstreetmap.org](http://tile.openstreetmap.org) must follow its tile usage policy. Practical rules for GAARSI:
+**OpenStreetMap tile policy (checked 2026-12-14).** The OSM Foundation's tile servers are donation-funded with limited capacity, and anyone using [tile.openstreetmap.org](http://tile.openstreetmap.org) must follow its tile usage policy. Practical rules for GUDBI:
 
 - Send a valid, identifying User-Agent from the app.
 - Always display “© OpenStreetMap contributors” attribution.
@@ -62,10 +62,10 @@ Source: [operations.osmfoundation.org/policies/tiles](http://operations.osmfound
 
 - **Gemini API**, called only from the backend; the key never reaches a client.
 - **Free tier status (checked 2026-12-14):** Google offers a non-expiring free tier with per-project limits on requests per minute, tokens per minute and requests per day; exact limits vary by model and are shown in Google AI Studio. Free-tier content may be used by Google to improve its products, while paid-tier content is not.
-- **Consequences for GAARSI:**
+- **Consequences for GUDBI:**
   - Use a Flash or Flash-Lite model; read the exact model ID from AI Studio at implementation time (older model IDs are retired periodically).
   - Never send personal data to the model (PRV-05).
-  - Enforce GAARSI's own per-user daily limit below the provider's limit and degrade to the fallback on any 429 or error.
+  - Enforce GUDBI's own per-user daily limit below the provider's limit and degrade to the fallback on any 429 or error.
   - AI is behind a feature flag and off by default in CI.
 
 ## Development and quality
@@ -84,19 +84,19 @@ Source: [operations.osmfoundation.org/policies/tiles](http://operations.osmfound
 
 The brief asks that every addition be justified. These are proposed and need your approval before adoption:
 
-| Technology                              | Purpose                                                                          | Why it is needed                                         |
-| --------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| pnpm workspaces                         | Monorepo package management for backend, two web apps and shared packages        | Share UI tokens and types without duplication            |
-| node-pg-migrate                         | SQL migrations                                                                   | Plain SQL with PostGIS support, no heavy ORM abstraction |
-| Kysely                                  | Type-safe SQL query builder                                                      | Typed queries while keeping full PostGIS SQL access      |
-| Argon2 (node)                           | Password hashing                                                                 | Current recommended algorithm (SEC-01)                   |
-| Pino                                    | Structured logging                                                               | JSON logs with request IDs (NFR-07)                      |
-| Helmet, express-rate-limit              | HTTP security headers, rate limiting                                             | SEC-07, SEC-11                                           |
-| Firebase Cloud Messaging                | Push notifications                                                               | Free push delivery to Android/iOS (FR-NOT-02)            |
-| Leaflet / react-leaflet                 | Web maps                                                                         | Open-source OSM map for dashboards                       |
-| Dedicated test database (`gaarsi_test`) | Real PostGIS database in integration tests (native locally, apt-installed in CI) | Tenant isolation is tested against a real database       |
-| OpenAPI (zod-to-openapi) + Swagger UI   | API documentation generated from Zod schemas                                     | Docs stay in sync with validation                        |
-| Lucide icons, Inter font                | Icons and typography                                                             | Free, consistent across Flutter and web                  |
+| Technology                             | Purpose                                                                          | Why it is needed                                         |
+| -------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| pnpm workspaces                        | Monorepo package management for backend, two web apps and shared packages        | Share UI tokens and types without duplication            |
+| node-pg-migrate                        | SQL migrations                                                                   | Plain SQL with PostGIS support, no heavy ORM abstraction |
+| Kysely                                 | Type-safe SQL query builder                                                      | Typed queries while keeping full PostGIS SQL access      |
+| Argon2 (node)                          | Password hashing                                                                 | Current recommended algorithm (SEC-01)                   |
+| Pino                                   | Structured logging                                                               | JSON logs with request IDs (NFR-07)                      |
+| Helmet, express-rate-limit             | HTTP security headers, rate limiting                                             | SEC-07, SEC-11                                           |
+| Firebase Cloud Messaging               | Push notifications                                                               | Free push delivery to Android/iOS (FR-NOT-02)            |
+| Leaflet / react-leaflet                | Web maps                                                                         | Open-source OSM map for dashboards                       |
+| Dedicated test database (`gudbi_test`) | Real PostGIS database in integration tests (native locally, apt-installed in CI) | Tenant isolation is tested against a real database       |
+| OpenAPI (zod-to-openapi) + Swagger UI  | API documentation generated from Zod schemas                                     | Docs stay in sync with validation                        |
+| Lucide icons, Inter font               | Icons and typography                                                             | Free, consistent across Flutter and web                  |
 
 ## Hosting candidates (free tiers, to verify at Phase 10)
 

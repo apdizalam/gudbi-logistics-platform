@@ -1,5 +1,5 @@
 // Company integrations (Order 66: FR-INT-01 to FR-INT-03, FR-CMP-09) through the real HTTP
-// endpoints against gaarsi_test: hashed API keys, the partner API, signed webhooks and retries,
+// endpoints against gudbi_test: hashed API keys, the partner API, signed webhooks and retries,
 // with a local HTTP server standing in for the partner (no external company is involved).
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -122,8 +122,8 @@ describe.skipIf(!url)('company integrations (integration)', () => {
       req.on('end', () => {
         inbox.push({
           body: Buffer.concat(chunks).toString('utf8'),
-          signature: req.headers['x-gaarsi-signature'] as string | undefined,
-          event: req.headers['x-gaarsi-event'] as string | undefined,
+          signature: req.headers['x-gudbi-signature'] as string | undefined,
+          event: req.headers['x-gudbi-event'] as string | undefined,
         });
         res.writeHead(answer).end();
       });

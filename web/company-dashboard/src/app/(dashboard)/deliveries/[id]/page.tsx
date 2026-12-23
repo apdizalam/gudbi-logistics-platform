@@ -1,4 +1,4 @@
-import { Card, EmptyState, StatusPill, statusLabels } from '@gaarsi/ui';
+import { Card, EmptyState, StatusPill, statusLabels } from '@gudbi/ui';
 import { CircleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -35,7 +35,7 @@ const roleNames: Record<string, string> = {
   DRIVER: 'Driver',
   COMPANY_ADMIN: 'Company Admin',
   COMPANY_STAFF: 'Staff',
-  SYSTEM: 'GAARSI',
+  SYSTEM: 'GUDBI',
   PARTNER_API: 'Partner system',
 };
 
@@ -115,7 +115,7 @@ async function Content({
       : flags.cancelled !== undefined
         ? `Delivery ${d.trackingCode} was cancelled.`
         : flags.assigned !== undefined && d.driver
-          ? `Assigned to ${d.driver.fullName}. They are asked to accept it in the GAARSI app.`
+          ? `Assigned to ${d.driver.fullName}. They are asked to accept it in the GUDBI app.`
           : flags.unassigned !== undefined
             ? 'The driver was taken off. The delivery is back in the queue.'
             : null;

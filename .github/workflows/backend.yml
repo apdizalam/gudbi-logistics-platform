@@ -20,9 +20,9 @@ jobs:
     timeout-minutes: 20
     env:
       # Throwaway credentials for the CI-only database on the runner; not a secret.
-      TEST_DATABASE_URL: postgresql://gaarsi_owner:ci_only_password@localhost:5432/gaarsi_test
+      TEST_DATABASE_URL: postgresql://gudbi_owner:ci_only_password@localhost:5432/gudbi_test
       # The runtime role (owns nothing); throwaway CI-only password like the one above.
-      TEST_APP_DATABASE_URL: postgresql://gaarsi_app:ci_only_app_password@localhost:5432/gaarsi_test
+      TEST_APP_DATABASE_URL: postgresql://gudbi_app:ci_only_app_password@localhost:5432/gudbi_test
     steps:
       - uses: actions/checkout@v7
 
@@ -34,12 +34,12 @@ jobs:
           sudo systemctl start postgresql
           pg_lsclusters
 
-      - name: Create gaarsi_owner and gaarsi_test with PostGIS
+      - name: Create gudbi_owner and gudbi_test with PostGIS
         run: |
-          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE gaarsi_owner LOGIN PASSWORD 'ci_only_password'"
-          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE gaarsi_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD 'ci_only_app_password'"
-          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE DATABASE gaarsi_test OWNER gaarsi_owner"
-          sudo -u postgres psql -v ON_ERROR_STOP=1 -d gaarsi_test -c "CREATE EXTENSION postgis"
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE gudbi_owner LOGIN PASSWORD 'ci_only_password'"
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE gudbi_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD 'ci_only_app_password'"
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE DATABASE gudbi_test OWNER gudbi_owner"
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -d gudbi_test -c "CREATE EXTENSION postgis"
           psql "$TEST_DATABASE_URL" -c "SELECT version(), postgis_lib_version()"
 
       - uses: pnpm/action-setup@v6
@@ -53,7 +53,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec eslint .
       - run: pnpm --filter backend typecheck
-      - name: Tests (unit + integration against gaarsi_test)
+      - name: Tests (unit + integration against gudbi_test)
         run: pnpm --filter backend test
       - name: Migrations apply to a fresh database
         run: pnpm --filter backend db:migrate

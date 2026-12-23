@@ -1,4 +1,4 @@
-import { Card, EmptyState } from '@gaarsi/ui';
+import { Card, EmptyState } from '@gudbi/ui';
 import { Bot, Building2, CircleAlert, Package, Truck, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -106,7 +106,7 @@ async function Stats() {
 export default function OverviewPage() {
   return (
     <>
-      <PageHeading title="Platform overview" description="GAARSI across every company." />
+      <PageHeading title="Platform overview" description="GUDBI across every company." />
       <Suspense fallback={<p className="text-muted-foreground">Loading statistics…</p>}>
         <Stats />
       </Suspense>

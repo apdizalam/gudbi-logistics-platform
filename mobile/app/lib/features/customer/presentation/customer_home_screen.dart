@@ -29,10 +29,10 @@ class CustomerHomeScreen extends ConsumerWidget {
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(
-              GaarsiSpacing.lg,
-              GaarsiSpacing.xl,
-              GaarsiSpacing.lg,
-              GaarsiSpacing.lg,
+              GudbiSpacing.lg,
+              GudbiSpacing.xl,
+              GudbiSpacing.lg,
+              GudbiSpacing.lg,
             ),
             sliver: SliverToBoxAdapter(
               child: Column(
@@ -40,36 +40,34 @@ class CustomerHomeScreen extends ConsumerWidget {
                 children: [
                   Text(
                     l10n.greeting(firstName),
-                    style: GaarsiTypography.h2.copyWith(
-                      color: GaarsiColors.navy,
-                    ),
+                    style: GudbiTypography.h2.copyWith(color: GudbiColors.navy),
                   ),
-                  const SizedBox(height: GaarsiSpacing.xs),
+                  const SizedBox(height: GudbiSpacing.xs),
                   Text(
                     l10n.customerHomeSubtitle,
-                    style: GaarsiTypography.bodyMedium.copyWith(
-                      color: GaarsiColors.slate600,
+                    style: GudbiTypography.bodyMedium.copyWith(
+                      color: GudbiColors.slate600,
                     ),
                   ),
-                  const SizedBox(height: GaarsiSpacing.lg),
-                  GaarsiButton(
+                  const SizedBox(height: GudbiSpacing.lg),
+                  GudbiButton(
                     key: const Key('new-delivery'),
                     label: l10n.newDelivery,
                     icon: LucideIcons.plus,
                     onPressed: () => context.push(Routes.newDelivery),
                   ),
-                  const SizedBox(height: GaarsiSpacing.xl),
-                  Text(l10n.activeDeliveries, style: GaarsiTypography.h4),
+                  const SizedBox(height: GudbiSpacing.xl),
+                  Text(l10n.activeDeliveries, style: GudbiTypography.h4),
                 ],
               ),
             ),
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(
-              GaarsiSpacing.lg,
+              GudbiSpacing.lg,
               0,
-              GaarsiSpacing.lg,
-              GaarsiSpacing.xl,
+              GudbiSpacing.lg,
+              GudbiSpacing.xl,
             ),
             sliver: DeliveryListSlivers(
               deliveries: ref.watch(activeDeliveriesProvider),

@@ -31,7 +31,7 @@ class ProfileScreen extends ConsumerWidget {
         .join(', ');
     return ListView(
       key: const Key('profile-screen'),
-      padding: const EdgeInsets.all(GaarsiSpacing.xl),
+      padding: const EdgeInsets.all(GudbiSpacing.xl),
       children: [
         _Identity(
           name: user.fullName,
@@ -39,25 +39,25 @@ class ProfileScreen extends ConsumerWidget {
           role: driver ? l10n.driverFor(companies) : l10n.roleCustomer,
         ),
         if (driver) ...[
-          const SizedBox(height: GaarsiSpacing.sm),
+          const SizedBox(height: GudbiSpacing.sm),
           Text(
             l10n.driverContactNote,
             key: const Key('profile-contact-note'),
-            style: GaarsiTypography.caption,
+            style: GudbiTypography.caption,
           ),
-          const SizedBox(height: GaarsiSpacing.xl),
+          const SizedBox(height: GudbiSpacing.xl),
           const _VehicleSection(),
         ],
-        const SizedBox(height: GaarsiSpacing.xl),
-        Text(l10n.languageLabel, style: GaarsiTypography.label),
-        const SizedBox(height: GaarsiSpacing.sm),
+        const SizedBox(height: GudbiSpacing.xl),
+        Text(l10n.languageLabel, style: GudbiTypography.label),
+        const SizedBox(height: GudbiSpacing.sm),
         const LanguageSwitch(),
-        const SizedBox(height: GaarsiSpacing.xxl),
-        GaarsiButton(
+        const SizedBox(height: GudbiSpacing.xxl),
+        GudbiButton(
           key: const Key('profile-logout'),
           label: l10n.logOut,
           icon: LucideIcons.logOut,
-          variant: GaarsiButtonVariant.secondary,
+          variant: GudbiButtonVariant.secondary,
           onPressed: () => _confirmLogOut(context, ref),
         ),
       ],
@@ -112,15 +112,15 @@ class _Identity extends StatelessWidget {
           child: CircleAvatar(
             key: const Key('profile-avatar'),
             radius: 32,
-            backgroundColor: GaarsiColors.navy,
-            foregroundColor: GaarsiColors.white,
+            backgroundColor: GudbiColors.navy,
+            foregroundColor: GudbiColors.white,
             child: Text(
               initialsOf(name),
-              style: text.titleLarge?.copyWith(color: GaarsiColors.white),
+              style: text.titleLarge?.copyWith(color: GudbiColors.white),
             ),
           ),
         ),
-        const SizedBox(width: GaarsiSpacing.lg),
+        const SizedBox(width: GudbiSpacing.lg),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -130,17 +130,17 @@ class _Identity extends StatelessWidget {
                 key: const Key('profile-name'),
                 style: text.headlineSmall,
               ),
-              const SizedBox(height: GaarsiSpacing.xs),
+              const SizedBox(height: GudbiSpacing.xs),
               Text(
                 phone,
                 key: const Key('profile-phone'),
                 style: text.bodyMedium,
               ),
-              const SizedBox(height: GaarsiSpacing.xs),
+              const SizedBox(height: GudbiSpacing.xs),
               Text(
                 role,
                 key: const Key('profile-role'),
-                style: GaarsiTypography.caption,
+                style: GudbiTypography.caption,
               ),
             ],
           ),
@@ -160,10 +160,10 @@ class _VehicleSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.vehicleTitle, style: GaarsiTypography.label),
-        const SizedBox(height: GaarsiSpacing.sm),
+        Text(l10n.vehicleTitle, style: GudbiTypography.label),
+        const SizedBox(height: GudbiSpacing.sm),
         switch (profile) {
-          AsyncValue(:final value?) => GaarsiCard(
+          AsyncValue(:final value?) => GudbiCard(
             key: const Key('vehicle-card'),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -174,19 +174,19 @@ class _VehicleSection extends ConsumerWidget {
                   value: value.vehicleType,
                   valueKey: const Key('vehicle-type'),
                 ),
-                const SizedBox(height: GaarsiSpacing.md),
+                const SizedBox(height: GudbiSpacing.md),
                 _Row(
                   icon: LucideIcons.rectangleHorizontal,
                   label: l10n.plateLabel,
                   value: value.plateNumber ?? l10n.plateNotSet,
                   valueKey: const Key('vehicle-plate'),
                 ),
-                const SizedBox(height: GaarsiSpacing.lg),
-                GaarsiButton(
+                const SizedBox(height: GudbiSpacing.lg),
+                GudbiButton(
                   key: const Key('vehicle-edit'),
                   label: l10n.editVehicle,
                   icon: LucideIcons.pencil,
-                  variant: GaarsiButtonVariant.secondary,
+                  variant: GudbiButtonVariant.secondary,
                   onPressed: () => _edit(context, value),
                 ),
               ],
@@ -195,21 +195,21 @@ class _VehicleSection extends ConsumerWidget {
           AsyncError(:final error) => ListMessage(
             key: const Key('vehicle-error'),
             icon: LucideIcons.cloudOff,
-            iconColor: GaarsiColors.errorText,
+            iconColor: GudbiColors.errorText,
             title: l10n.vehicleLoadFailed,
             body: messageFor(l10n, error),
-            action: GaarsiButton(
+            action: GudbiButton(
               key: const Key('vehicle-retry'),
               label: l10n.tryAgain,
               icon: LucideIcons.refreshCw,
-              variant: GaarsiButtonVariant.secondary,
+              variant: GudbiButtonVariant.secondary,
               expand: false,
               onPressed: () => ref.invalidate(driverProfileProvider),
             ),
           ),
           _ => Padding(
             key: const Key('vehicle-loading'),
-            padding: const EdgeInsets.all(GaarsiSpacing.lg),
+            padding: const EdgeInsets.all(GudbiSpacing.lg),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -217,7 +217,7 @@ class _VehicleSection extends ConsumerWidget {
                   dimension: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-                const SizedBox(width: GaarsiSpacing.md),
+                const SizedBox(width: GudbiSpacing.md),
                 Flexible(child: Text(l10n.vehicleLoading)),
               ],
             ),
@@ -258,13 +258,13 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      Icon(icon, size: 20, color: GaarsiColors.slate600),
-      const SizedBox(width: GaarsiSpacing.md),
+      Icon(icon, size: 20, color: GudbiColors.slate600),
+      const SizedBox(width: GudbiSpacing.md),
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: GaarsiTypography.caption),
+            Text(label, style: GudbiTypography.caption),
             Text(
               value,
               key: valueKey,

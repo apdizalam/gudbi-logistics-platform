@@ -68,7 +68,7 @@ CREATE INDEX deliveries_driver_status_idx ON deliveries (driver_id, status);
 CREATE INDEX deliveries_pickup_gist ON deliveries USING gist (pickup_point);
 CREATE INDEX deliveries_dropoff_gist ON deliveries USING gist (dropoff_point);
 CREATE TRIGGER deliveries_set_updated_at BEFORE UPDATE ON deliveries
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_set_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_set_updated_at();
 
 -- BR-02: the append-only timeline of every status change.
 CREATE TABLE delivery_events (
@@ -91,7 +91,7 @@ CREATE TABLE delivery_events (
 );
 CREATE INDEX delivery_events_delivery_created_idx ON delivery_events (delivery_id, created_at);
 CREATE TRIGGER delivery_events_append_only BEFORE UPDATE OR DELETE ON delivery_events
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_append_only();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_append_only();
 
 -- FR-CUS-09: a customer's frequent places (home, shop).
 CREATE TABLE saved_places (
@@ -106,44 +106,44 @@ CREATE TABLE saved_places (
   CONSTRAINT saved_places_user_label_key UNIQUE (user_id, label)
 );
 CREATE TRIGGER saved_places_set_updated_at BEFORE UPDATE ON saved_places
-  FOR EACH ROW EXECUTE FUNCTION gaarsi_set_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION gudbi_set_updated_at();
 
 -- No DELETE on business data; saved places are the customer's own to remove.
-GRANT SELECT, INSERT, UPDATE ON deliveries TO gaarsi_app;
-GRANT SELECT, INSERT ON delivery_events TO gaarsi_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON saved_places TO gaarsi_app;
+GRANT SELECT, INSERT, UPDATE ON deliveries TO gudbi_app;
+GRANT SELECT, INSERT ON delivery_events TO gudbi_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON saved_places TO gudbi_app;
 
 ALTER TABLE deliveries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE delivery_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE saved_places ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY tenant_all ON deliveries
-  USING (company_id = gaarsi_current_company_id())
-  WITH CHECK (company_id = gaarsi_current_company_id());
+  USING (company_id = gudbi_current_company_id())
+  WITH CHECK (company_id = gudbi_current_company_id());
 -- A customer reads, creates and cancels their own (the service decides which changes).
 CREATE POLICY customer_select ON deliveries FOR SELECT
-  USING (customer_id = gaarsi_current_user_id());
+  USING (customer_id = gudbi_current_user_id());
 CREATE POLICY customer_insert ON deliveries FOR INSERT
-  WITH CHECK (customer_id = gaarsi_current_user_id() AND created_by = gaarsi_current_user_id());
+  WITH CHECK (customer_id = gudbi_current_user_id() AND created_by = gudbi_current_user_id());
 CREATE POLICY customer_update ON deliveries FOR UPDATE
-  USING (customer_id = gaarsi_current_user_id())
-  WITH CHECK (customer_id = gaarsi_current_user_id());
+  USING (customer_id = gudbi_current_user_id())
+  WITH CHECK (customer_id = gudbi_current_user_id());
 
 CREATE POLICY tenant_all ON delivery_events
-  USING (company_id = gaarsi_current_company_id())
-  WITH CHECK (company_id = gaarsi_current_company_id());
+  USING (company_id = gudbi_current_company_id())
+  WITH CHECK (company_id = gudbi_current_company_id());
 -- A customer reads the timeline of their own deliveries and records their own changes.
 CREATE POLICY customer_select ON delivery_events FOR SELECT
   USING (EXISTS (SELECT 1 FROM deliveries d WHERE d.id = delivery_events.delivery_id
-                 AND d.customer_id = gaarsi_current_user_id()));
+                 AND d.customer_id = gudbi_current_user_id()));
 CREATE POLICY customer_insert ON delivery_events FOR INSERT
-  WITH CHECK (actor_user_id = gaarsi_current_user_id()
+  WITH CHECK (actor_user_id = gudbi_current_user_id()
               AND EXISTS (SELECT 1 FROM deliveries d WHERE d.id = delivery_events.delivery_id
-                          AND d.customer_id = gaarsi_current_user_id()));
+                          AND d.customer_id = gudbi_current_user_id()));
 
 CREATE POLICY owner_all ON saved_places
-  USING (user_id = gaarsi_current_user_id())
-  WITH CHECK (user_id = gaarsi_current_user_id());
+  USING (user_id = gudbi_current_user_id())
+  WITH CHECK (user_id = gudbi_current_user_id());
 
 -- Down Migration
 DROP TABLE saved_places;

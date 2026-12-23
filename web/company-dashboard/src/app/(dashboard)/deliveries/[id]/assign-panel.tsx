@@ -1,4 +1,4 @@
-import { Card, StatusPill } from '@gaarsi/ui';
+import { Card, StatusPill } from '@gudbi/ui';
 import { UserRoundCheck, UserRoundX } from 'lucide-react';
 import { getEligibleDrivers, type Delivery } from '../../../../lib/deliveries';
 import { formatDistance } from '../../../../lib/format';
@@ -40,7 +40,7 @@ export async function AssignPanel({ delivery: d }: { delivery: Delivery }) {
         ) : eligible.data.data.length === 0 ? (
           <p className="text-muted-foreground">
             No driver can take it right now: drivers must be online and have room for another
-            delivery. Ask a driver to go online in the GAARSI app.
+            delivery. Ask a driver to go online in the GUDBI app.
           </p>
         ) : (
           <ul aria-label="Eligible drivers" className="flex flex-col divide-y divide-border">

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/core/design/design_system.dart';
+import 'package:gudbi/core/design/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// WCAG 2.x contrast ratio between two opaque colours.
@@ -20,34 +20,31 @@ double contrast(Color a, Color b) {
 void main() {
   group('brand contrast rules (doc 02, section 8)', () {
     test('navy text on orange passes; white on orange does not', () {
-      expect(
-        contrast(GaarsiColors.navy, GaarsiColors.orange),
-        greaterThan(6.2),
-      );
-      expect(contrast(GaarsiColors.white, GaarsiColors.orange), lessThan(3));
+      expect(contrast(GudbiColors.navy, GudbiColors.orange), greaterThan(6.2));
+      expect(contrast(GudbiColors.white, GudbiColors.orange), lessThan(3));
     });
 
     test('orange-toned text on white passes AA', () {
       expect(
-        contrast(GaarsiColors.orangeText, GaarsiColors.white),
+        contrast(GudbiColors.orangeText, GudbiColors.white),
         greaterThanOrEqualTo(4.5),
       );
     });
 
     test('secondary text passes AA on the surfaces it is allowed on', () {
-      for (final bg in [GaarsiColors.white, GaarsiColors.slate50]) {
-        expect(contrast(GaarsiColors.slate500, bg), greaterThanOrEqualTo(4.5));
+      for (final bg in [GudbiColors.white, GudbiColors.slate50]) {
+        expect(contrast(GudbiColors.slate500, bg), greaterThanOrEqualTo(4.5));
       }
       expect(
-        contrast(GaarsiColors.slate600, GaarsiColors.slate100),
+        contrast(GudbiColors.slate600, GudbiColors.slate100),
         greaterThanOrEqualTo(4.5),
       );
     });
 
     test('white on navy and main text on the page pass AA', () {
-      expect(contrast(GaarsiColors.white, GaarsiColors.navy), greaterThan(4.5));
+      expect(contrast(GudbiColors.white, GudbiColors.navy), greaterThan(4.5));
       expect(
-        contrast(GaarsiColors.slate900, GaarsiColors.slate50),
+        contrast(GudbiColors.slate900, GudbiColors.slate50),
         greaterThan(4.5),
       );
     });
@@ -75,9 +72,9 @@ void main() {
       ),
       greaterThanOrEqualTo(4.5),
     );
-    expect(resolve(filled.foregroundColor), GaarsiColors.navy);
+    expect(resolve(filled.foregroundColor), GudbiColors.navy);
     expect(
-      contrast(GaarsiColors.white, GaarsiColors.errorText),
+      contrast(GudbiColors.white, GudbiColors.errorText),
       greaterThanOrEqualTo(4.5),
       reason: 'danger button',
     );

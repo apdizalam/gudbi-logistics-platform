@@ -137,7 +137,7 @@ Delivery events → notification rules (who should be told) → in-app notificat
 ## Integration layer
 
 - **Inbound:** `X-API-Key` header; the key maps to exactly one company; keys are stored as SHA-256 hashes with a visible prefix for identification.
-- **Outbound webhooks:** JSON payload, `X-Gaarsi-Signature` HMAC-SHA256 with a per-company secret, timestamp to prevent replay, retries with exponential backoff (1 min, 5 min, 30 min), delivery log visible in the dashboard.
+- **Outbound webhooks:** JSON payload, `X-Gudbi-Signature` HMAC-SHA256 with a per-company secret, timestamp to prevent replay, retries with exponential backoff (1 min, 5 min, 30 min), delivery log visible in the dashboard.
 - **Mock partner:** a small service in `tools/mock-partner` that creates orders via the API and verifies webhook signatures, used in tests and the demo.
 
 ## Audit and logging

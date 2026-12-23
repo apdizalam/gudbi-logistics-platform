@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/core/design/design_system.dart';
-import 'package:gaarsi/core/l10n/l10n.dart';
+import 'package:gudbi/core/design/design_system.dart';
+import 'package:gudbi/core/l10n/l10n.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,7 +14,7 @@ Widget host(Widget child, {Widget? bottom}) => MaterialApp(
   home: Scaffold(
     body: Center(
       child: Padding(
-        padding: const EdgeInsets.all(GaarsiSpacing.lg),
+        padding: const EdgeInsets.all(GudbiSpacing.lg),
         child: child,
       ),
     ),
@@ -23,15 +23,15 @@ Widget host(Widget child, {Widget? bottom}) => MaterialApp(
 );
 
 void main() {
-  group('GaarsiButton', () {
+  group('GudbiButton', () {
     testWidgets('each variant is at least 48 dp tall and calls onPressed', (
       tester,
     ) async {
-      for (final variant in GaarsiButtonVariant.values) {
+      for (final variant in GudbiButtonVariant.values) {
         var taps = 0;
         await tester.pumpWidget(
           host(
-            GaarsiButton(
+            GudbiButton(
               key: const Key('b'),
               label: 'Go',
               variant: variant,
@@ -41,7 +41,7 @@ void main() {
         );
         expect(
           tester.getSize(find.byKey(const Key('b'))).height,
-          greaterThanOrEqualTo(GaarsiSizes.minTouchTarget),
+          greaterThanOrEqualTo(GudbiSizes.minTouchTarget),
           reason: variant.name,
         );
         await tester.tap(find.text('Go'));
@@ -50,31 +50,29 @@ void main() {
     });
 
     testWidgets('primary is orange with navy text', (tester) async {
-      await tester.pumpWidget(
-        host(GaarsiButton(label: 'Go', onPressed: () {})),
-      );
+      await tester.pumpWidget(host(GudbiButton(label: 'Go', onPressed: () {})));
       final material = tester.widget<Material>(
         find.descendant(
           of: find.byType(FilledButton),
           matching: find.byType(Material),
         ),
       );
-      expect(material.color, GaarsiColors.orange);
-      expect(material.textStyle?.color, GaarsiColors.navy);
+      expect(material.color, GudbiColors.orange);
+      expect(material.textStyle?.color, GudbiColors.navy);
     });
 
     testWidgets('loading shows a spinner and ignores taps', (tester) async {
       var taps = 0;
       await tester.pumpWidget(
         host(
-          GaarsiButton(label: 'Save', loading: true, onPressed: () => taps++),
+          GudbiButton(label: 'Save', loading: true, onPressed: () => taps++),
         ),
       );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       await tester.tap(find.text('Save'));
       expect(taps, 0);
       expect(
-        tester.getSemantics(find.byType(GaarsiButton)),
+        tester.getSemantics(find.byType(GudbiButton)),
         matchesSemantics(
           label: 'Save, in progress',
           isButton: true,
@@ -85,7 +83,7 @@ void main() {
 
     testWidgets('a null onPressed disables the button', (tester) async {
       await tester.pumpWidget(
-        host(const GaarsiButton(label: 'Go', onPressed: null)),
+        host(const GudbiButton(label: 'Go', onPressed: null)),
       );
       expect(
         tester.widget<FilledButton>(find.byType(FilledButton)).enabled,
@@ -96,25 +94,21 @@ void main() {
     testWidgets('icon is shown next to the label', (tester) async {
       await tester.pumpWidget(
         host(
-          GaarsiButton(
-            label: 'Out',
-            icon: LucideIcons.logOut,
-            onPressed: () {},
-          ),
+          GudbiButton(label: 'Out', icon: LucideIcons.logOut, onPressed: () {}),
         ),
       );
       expect(find.byIcon(LucideIcons.logOut), findsOneWidget);
     });
   });
 
-  group('GaarsiTextField', () {
+  group('GudbiTextField', () {
     testWidgets('shows label, helper and validation error', (tester) async {
       final form = GlobalKey<FormState>();
       await tester.pumpWidget(
         host(
           Form(
             key: form,
-            child: GaarsiTextField(
+            child: GudbiTextField(
               label: 'Phone number',
               helperText: 'Start with +252',
               validator: (v) =>
@@ -134,7 +128,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        host(const GaarsiTextField(label: 'Password', password: true)),
+        host(const GudbiTextField(label: 'Password', password: true)),
       );
       EditableText editable() => tester.widget(find.byType(EditableText));
       expect(editable().obscureText, isTrue);
@@ -145,19 +139,19 @@ void main() {
     });
   });
 
-  group('GaarsiCard', () {
+  group('GudbiCard', () {
     testWidgets('tappable card is one button at least 48 dp tall', (
       tester,
     ) async {
       var taps = 0;
       await tester.pumpWidget(
-        host(GaarsiCard(onTap: () => taps++, child: const Text('Parcel'))),
+        host(GudbiCard(onTap: () => taps++, child: const Text('Parcel'))),
       );
       await tester.tap(find.text('Parcel'));
       expect(taps, 1);
       expect(
         tester.getSize(find.byType(InkWell)).height,
-        greaterThanOrEqualTo(GaarsiSizes.minTouchTarget),
+        greaterThanOrEqualTo(GudbiSizes.minTouchTarget),
       );
     });
   });
@@ -195,20 +189,20 @@ void main() {
     });
   });
 
-  group('GaarsiBottomNav', () {
+  group('GudbiBottomNav', () {
     testWidgets('selects tabs and marks the selected one navy', (tester) async {
       var selected = 0;
       await tester.pumpWidget(
         StatefulBuilder(
           builder: (context, setState) => host(
             const SizedBox(),
-            bottom: GaarsiBottomNav(
+            bottom: GudbiBottomNav(
               selectedIndex: selected,
               onSelected: (i) => setState(() => selected = i),
               items: const [
-                GaarsiNavItem(icon: LucideIcons.house, label: 'Home'),
-                GaarsiNavItem(icon: LucideIcons.package, label: 'Deliveries'),
-                GaarsiNavItem(icon: LucideIcons.user, label: 'Profile'),
+                GudbiNavItem(icon: LucideIcons.house, label: 'Home'),
+                GudbiNavItem(icon: LucideIcons.package, label: 'Deliveries'),
+                GudbiNavItem(icon: LucideIcons.user, label: 'Profile'),
               ],
             ),
           ),
@@ -219,23 +213,23 @@ void main() {
       expect(selected, 1);
       Color? iconColor(IconData icon) =>
           IconTheme.of(tester.element(find.byIcon(icon))).color;
-      expect(iconColor(LucideIcons.package), GaarsiColors.navy);
-      expect(iconColor(LucideIcons.house), GaarsiColors.slate500);
+      expect(iconColor(LucideIcons.package), GudbiColors.navy);
+      expect(iconColor(LucideIcons.house), GudbiColors.slate500);
     });
   });
 
   testWidgets('the wordmark is text, navy on light and white on dark', (
     tester,
   ) async {
-    await tester.pumpWidget(host(const GaarsiWordmark()));
+    await tester.pumpWidget(host(const GudbiWordmark()));
     expect(
-      tester.widget<Text>(find.text('GAARSI')).style?.color,
-      GaarsiColors.navy,
+      tester.widget<Text>(find.text('GUDBI')).style?.color,
+      GudbiColors.navy,
     );
-    await tester.pumpWidget(host(const GaarsiWordmark(onDark: true)));
+    await tester.pumpWidget(host(const GudbiWordmark(onDark: true)));
     expect(
-      tester.widget<Text>(find.text('GAARSI')).style?.color,
-      GaarsiColors.white,
+      tester.widget<Text>(find.text('GUDBI')).style?.color,
+      GudbiColors.white,
     );
   });
 
@@ -246,12 +240,12 @@ void main() {
       await tester.pumpWidget(
         host(
           const ComponentSheet(),
-          bottom: GaarsiBottomNav(
+          bottom: GudbiBottomNav(
             selectedIndex: 0,
             onSelected: (_) {},
             items: const [
-              GaarsiNavItem(icon: LucideIcons.house, label: 'Home'),
-              GaarsiNavItem(icon: LucideIcons.user, label: 'Profile'),
+              GudbiNavItem(icon: LucideIcons.house, label: 'Home'),
+              GudbiNavItem(icon: LucideIcons.user, label: 'Profile'),
             ],
           ),
         ),

@@ -1,10 +1,10 @@
 import 'package:flutter/painting.dart';
 
-/// GAARSI design tokens for Flutter (docs/02-brand-identity-design-system.md, sections 8, 9, 12).
+/// GUDBI design tokens for Flutter (docs/02-brand-identity-design-system.md, sections 8, 9, 12).
 ///
 /// This file is the ONLY place raw colour values are allowed in `lib/`
 /// (enforced by test/design_system/no_raw_colors_test.dart).
-abstract final class GaarsiColors {
+abstract final class GudbiColors {
   // Brand (approved, fixed)
   /// Deep Navy Blue: structure (navigation, headers, selected states).
   static const navy = Color(0xFF172554);
@@ -55,7 +55,7 @@ abstract final class GaarsiColors {
 }
 
 /// 4 px base spacing.
-abstract final class GaarsiSpacing {
+abstract final class GudbiSpacing {
   static const xxs = 2.0;
   static const xs = 4.0;
   static const sm = 8.0;
@@ -67,7 +67,7 @@ abstract final class GaarsiSpacing {
 }
 
 /// Radius: 6 / 10 / 12 / 16 / 24 / full.
-abstract final class GaarsiRadius {
+abstract final class GudbiRadius {
   static const xs = 6.0;
   static const sm = 10.0;
   static const md = 12.0;
@@ -77,7 +77,7 @@ abstract final class GaarsiRadius {
 }
 
 /// Component heights 32 / 40 / 48; every touch target is at least 48 dp.
-abstract final class GaarsiSizes {
+abstract final class GudbiSizes {
   static const minTouchTarget = 48.0;
   static const controlSmall = 32.0;
   static const controlMedium = 40.0;
@@ -88,7 +88,7 @@ abstract final class GaarsiSizes {
 }
 
 /// Motion durations.
-abstract final class GaarsiMotion {
+abstract final class GudbiMotion {
   static const fast = Duration(milliseconds: 120);
   static const base = Duration(milliseconds: 180);
   static const slow = Duration(milliseconds: 260);

@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/core/location/location_source.dart';
-import 'package:gaarsi/features/auth/domain/auth_models.dart';
-import 'package:gaarsi/features/deliveries/domain/delivery.dart';
-import 'package:gaarsi/features/driver/application/driver_dashboard.dart';
-import 'package:gaarsi/features/driver/application/location_sharing.dart';
-import 'package:gaarsi/l10n/app_localizations_en.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/core/location/location_source.dart';
+import 'package:gudbi/features/auth/domain/auth_models.dart';
+import 'package:gudbi/features/deliveries/domain/delivery.dart';
+import 'package:gudbi/features/driver/application/driver_dashboard.dart';
+import 'package:gudbi/features/driver/application/location_sharing.dart';
+import 'package:gudbi/l10n/app_localizations_en.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../support/fakes.dart';
@@ -49,7 +49,7 @@ launch(
         ),
         clockProvider.overrideWithValue(() => now),
       ],
-      child: const GaarsiApp(),
+      child: const GudbiApp(),
     ),
   );
   await tester.pumpAndSettle();

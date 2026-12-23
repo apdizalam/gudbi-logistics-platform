@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gaarsi/core/design/design_system.dart';
-import 'package:gaarsi/app.dart';
-import 'package:gaarsi/core/l10n/locale_controller.dart';
-import 'package:gaarsi/features/auth/data/token_store.dart';
-import 'package:gaarsi/features/health/data/health_repository.dart';
+import 'package:gudbi/core/design/design_system.dart';
+import 'package:gudbi/app.dart';
+import 'package:gudbi/core/l10n/locale_controller.dart';
+import 'package:gudbi/features/auth/data/token_store.dart';
+import 'package:gudbi/features/health/data/health_repository.dart';
 
 import 'support/fakes.dart';
 
@@ -19,12 +19,12 @@ void main() {
             (ref) async => const HealthStatus(status: 'ok', version: '0.1.0'),
           ),
         ],
-        child: const GaarsiApp(),
+        child: const GudbiApp(),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('GAARSI'), findsOneWidget);
+    expect(find.text('GUDBI'), findsOneWidget);
     expect(find.text('Smart Deliveries. Real-Time Tracking.'), findsOneWidget);
     expect(find.text('Connected - API v0.1.0'), findsOneWidget);
   });
@@ -41,13 +41,13 @@ void main() {
               (ref) => Future.error(Exception('offline')),
             ),
           ],
-          child: const GaarsiApp(),
+          child: const GudbiApp(),
         ),
       );
       await tester.pumpAndSettle();
 
       expect(find.text('Backend not reachable'), findsOneWidget);
-      expect(find.widgetWithText(GaarsiButton, 'Check again'), findsOneWidget);
+      expect(find.widgetWithText(GudbiButton, 'Check again'), findsOneWidget);
     },
   );
 }

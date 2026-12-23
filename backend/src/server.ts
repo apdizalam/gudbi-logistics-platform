@@ -35,7 +35,7 @@ if (config.LOG_LEVEL) logger.level = config.LOG_LEVEL;
 
 const { PORT: port, NODE_ENV: env } = config;
 
-// SEC-05: the API runs as gaarsi_app (APP_DATABASE_URL), which Row-Level Security applies to.
+// SEC-05: the API runs as gudbi_app (APP_DATABASE_URL), which Row-Level Security applies to.
 // Required in production; in development it falls back to the owner with a warning.
 const databaseUrl = config.APP_DATABASE_URL ?? config.DATABASE_URL;
 if (!config.APP_DATABASE_URL && config.DATABASE_URL) {
@@ -100,7 +100,7 @@ const app = createApp({
 const server = app.listen(port, () => {
   logger.info(
     { port, env, version: APP_VERSION, database: Boolean(pool) },
-    'GAARSI backend listening',
+    'GUDBI backend listening',
   );
 });
 

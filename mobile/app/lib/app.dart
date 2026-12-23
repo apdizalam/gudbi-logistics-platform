@@ -7,8 +7,8 @@ import 'core/l10n/locale_controller.dart';
 import 'core/router/app_router.dart';
 
 /// Root widget. One app serves Customer and Driver; each role gets its own shell (core/router).
-class GaarsiApp extends ConsumerWidget {
-  const GaarsiApp({super.key});
+class GudbiApp extends ConsumerWidget {
+  const GudbiApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

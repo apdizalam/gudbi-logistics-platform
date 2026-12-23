@@ -167,7 +167,7 @@ export function createTrackingService(pool: pg.Pool, clock: () => number = Date.
           lng: number | null;
           heading: number | null;
           recorded_at: Date | null;
-        }>(`SELECT * FROM gaarsi_delivery_location($1)`, [deliveryId]);
+        }>(`SELECT * FROM gudbi_delivery_location($1)`, [deliveryId]);
         const r = rows[0];
         if (!r) throw notFound();
         return {
@@ -274,9 +274,7 @@ export function createTrackingService(pool: pg.Pool, clock: () => number = Date.
 
     /** PRV-03: removes raw points older than 30 days. */
     async purge(): Promise<number> {
-      const { rows } = await pool.query<{ n: number }>(
-        `SELECT gaarsi_purge_location_points() AS n`,
-      );
+      const { rows } = await pool.query<{ n: number }>(`SELECT gudbi_purge_location_points() AS n`);
       return rows[0]?.n ?? 0;
     },
 

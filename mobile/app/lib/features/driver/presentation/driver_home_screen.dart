@@ -29,10 +29,10 @@ class DriverHomeScreen extends ConsumerWidget {
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(
-              GaarsiSpacing.lg,
-              GaarsiSpacing.xl,
-              GaarsiSpacing.lg,
-              GaarsiSpacing.lg,
+              GudbiSpacing.lg,
+              GudbiSpacing.xl,
+              GudbiSpacing.lg,
+              GudbiSpacing.lg,
             ),
             sliver: SliverToBoxAdapter(
               child: Column(
@@ -40,25 +40,23 @@ class DriverHomeScreen extends ConsumerWidget {
                 children: [
                   Text(
                     l10n.greeting(fullName.split(RegExp(r'\s+')).first),
-                    style: GaarsiTypography.h2.copyWith(
-                      color: GaarsiColors.navy,
-                    ),
+                    style: GudbiTypography.h2.copyWith(color: GudbiColors.navy),
                   ),
-                  const SizedBox(height: GaarsiSpacing.lg),
+                  const SizedBox(height: GudbiSpacing.lg),
                   const AvailabilityCard(),
                   const LocationSharingCard(),
-                  const SizedBox(height: GaarsiSpacing.xl),
-                  Text(l10n.todaysJobs, style: GaarsiTypography.h4),
+                  const SizedBox(height: GudbiSpacing.xl),
+                  Text(l10n.todaysJobs, style: GudbiTypography.h4),
                 ],
               ),
             ),
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(
-              GaarsiSpacing.lg,
+              GudbiSpacing.lg,
               0,
-              GaarsiSpacing.lg,
-              GaarsiSpacing.xl,
+              GudbiSpacing.lg,
+              GudbiSpacing.xl,
             ),
             sliver: DeliveryListSlivers(
               deliveries: ref.watch(todaysJobsProvider),
@@ -107,45 +105,45 @@ class AvailabilityCard extends ConsumerWidget {
     return DecoratedBox(
       key: const Key('availability-card'),
       decoration: BoxDecoration(
-        color: online ? GaarsiColors.orangeSurface : GaarsiColors.slate100,
-        borderRadius: BorderRadius.circular(GaarsiRadius.lg),
+        color: online ? GudbiColors.orangeSurface : GudbiColors.slate100,
+        borderRadius: BorderRadius.circular(GudbiRadius.lg),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(GaarsiSpacing.lg),
+        padding: const EdgeInsets.all(GudbiSpacing.lg),
         child: Row(
           children: [
             Icon(
               online ? LucideIcons.radio : LucideIcons.moon,
-              color: online ? GaarsiColors.orangeText : GaarsiColors.slate600,
+              color: online ? GudbiColors.orangeText : GudbiColors.slate600,
             ),
-            const SizedBox(width: GaarsiSpacing.md),
+            const SizedBox(width: GudbiSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     online ? l10n.availabilityOnline : l10n.availabilityOffline,
-                    style: GaarsiTypography.h4,
+                    style: GudbiTypography.h4,
                   ),
-                  const SizedBox(height: GaarsiSpacing.xxs),
+                  const SizedBox(height: GudbiSpacing.xxs),
                   Text(
                     online
                         ? l10n.availabilityOnlineBody
                         : l10n.availabilityOfflineBody,
-                    style: GaarsiTypography.bodySmall.copyWith(
-                      color: GaarsiColors.slate600,
+                    style: GudbiTypography.bodySmall.copyWith(
+                      color: GudbiColors.slate600,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: GaarsiSpacing.sm),
+            const SizedBox(width: GudbiSpacing.sm),
             if (availability.saving)
               const SizedBox.square(
                 key: Key('availability-saving'),
-                dimension: GaarsiSizes.minTouchTarget,
+                dimension: GudbiSizes.minTouchTarget,
                 child: Padding(
-                  padding: EdgeInsets.all(GaarsiSpacing.md),
+                  padding: EdgeInsets.all(GudbiSpacing.md),
                   child: CircularProgressIndicator(strokeWidth: 3),
                 ),
               )
@@ -155,8 +153,8 @@ class AvailabilityCard extends ConsumerWidget {
                 child: Switch(
                   key: const Key('availability-switch'),
                   value: online,
-                  activeThumbColor: GaarsiColors.white,
-                  activeTrackColor: GaarsiColors.orangeText,
+                  activeThumbColor: GudbiColors.white,
+                  activeTrackColor: GudbiColors.orangeText,
                   onChanged: (v) => _set(context, ref, v),
                 ),
               ),

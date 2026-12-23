@@ -92,22 +92,20 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           slivers: [
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(
-                GaarsiSpacing.lg,
-                GaarsiSpacing.xl,
-                GaarsiSpacing.lg,
-                GaarsiSpacing.md,
+                GudbiSpacing.lg,
+                GudbiSpacing.xl,
+                GudbiSpacing.lg,
+                GudbiSpacing.md,
               ),
               sliver: SliverList.list(
                 children: [
                   Text(
                     customer ? l10n.allDeliveries : l10n.historyTitle,
-                    style: GaarsiTypography.h2.copyWith(
-                      color: GaarsiColors.navy,
-                    ),
+                    style: GudbiTypography.h2.copyWith(color: GudbiColors.navy),
                   ),
                   if (customer) ...[
-                    const SizedBox(height: GaarsiSpacing.lg),
-                    GaarsiTextField(
+                    const SizedBox(height: GudbiSpacing.lg),
+                    GudbiTextField(
                       key: const Key('history-search'),
                       controller: _search,
                       label: l10n.searchLabel,
@@ -124,10 +122,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             one(_StatusFilter(provider: _provider)),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(
-                GaarsiSpacing.lg,
-                GaarsiSpacing.md,
-                GaarsiSpacing.lg,
-                GaarsiSpacing.xl,
+                GudbiSpacing.lg,
+                GudbiSpacing.md,
+                GudbiSpacing.lg,
+                GudbiSpacing.xl,
               ),
               sliver: switch (state) {
                 HistoryState(loading: true) => one(
@@ -140,14 +138,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   ListMessage(
                     key: const Key('history-error'),
                     icon: LucideIcons.cloudOff,
-                    iconColor: GaarsiColors.errorText,
+                    iconColor: GudbiColors.errorText,
                     title: l10n.deliveriesLoadFailed,
                     body: messageFor(l10n, error),
-                    action: GaarsiButton(
+                    action: GudbiButton(
                       key: const Key('history-retry'),
                       label: l10n.tryAgain,
                       icon: LucideIcons.refreshCw,
-                      variant: GaarsiButtonVariant.secondary,
+                      variant: GudbiButtonVariant.secondary,
                       expand: false,
                       onPressed: _controller.refresh,
                     ),
@@ -159,11 +157,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                     icon: LucideIcons.searchX,
                     title: l10n.noMatches,
                     body: l10n.noMatchesBody,
-                    action: GaarsiButton(
+                    action: GudbiButton(
                       key: const Key('history-clear'),
                       label: l10n.clearFilters,
                       icon: LucideIcons.x,
-                      variant: GaarsiButtonVariant.secondary,
+                      variant: GudbiButtonVariant.secondary,
                       expand: false,
                       onPressed: _clearFilters,
                     ),
@@ -182,7 +180,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 HistoryState(:final items) => SliverList.separated(
                   itemCount: items.length + 1,
                   separatorBuilder: (_, _) =>
-                      const SizedBox(height: GaarsiSpacing.sm),
+                      const SizedBox(height: GudbiSpacing.sm),
                   itemBuilder: (_, i) => i < items.length
                       ? DeliveryCard(
                           items[i],
@@ -211,17 +209,17 @@ class _StatusFilter extends ConsumerWidget {
     final selected = ref.watch(provider.select((s) => s.status));
     final controller = ref.read(provider.notifier);
     Widget chip(String key, String label, DeliveryStatus? status) => Padding(
-      padding: const EdgeInsets.only(right: GaarsiSpacing.sm),
+      padding: const EdgeInsets.only(right: GudbiSpacing.sm),
       child: ChoiceChip(
         key: Key('history-filter-$key'),
         label: Text(label),
         selected: selected == status,
         showCheckmark: false,
-        selectedColor: GaarsiColors.navy,
-        backgroundColor: GaarsiColors.white,
-        side: const BorderSide(color: GaarsiColors.slate200),
-        labelStyle: GaarsiTypography.label.copyWith(
-          color: selected == status ? GaarsiColors.white : GaarsiColors.navy,
+        selectedColor: GudbiColors.navy,
+        backgroundColor: GudbiColors.white,
+        side: const BorderSide(color: GudbiColors.slate200),
+        labelStyle: GudbiTypography.label.copyWith(
+          color: selected == status ? GudbiColors.white : GudbiColors.navy,
         ),
         materialTapTargetSize: MaterialTapTargetSize.padded,
         onSelected: (_) => controller.setStatus(status),
@@ -233,7 +231,7 @@ class _StatusFilter extends ConsumerWidget {
       child: SingleChildScrollView(
         key: const Key('history-filters'),
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: GaarsiSpacing.lg),
+        padding: const EdgeInsets.symmetric(horizontal: GudbiSpacing.lg),
         child: Row(
           children: [
             chip('all', l10n.filterAll, null),
@@ -260,14 +258,14 @@ class _Footer extends StatelessWidget {
       return ListMessage(
         key: const Key('history-more-error'),
         icon: LucideIcons.cloudOff,
-        iconColor: GaarsiColors.errorText,
+        iconColor: GudbiColors.errorText,
         title: l10n.historyMoreFailed,
         body: messageFor(l10n, error),
-        action: GaarsiButton(
+        action: GudbiButton(
           key: const Key('history-more-retry'),
           label: l10n.tryAgain,
           icon: LucideIcons.refreshCw,
-          variant: GaarsiButtonVariant.secondary,
+          variant: GudbiButtonVariant.secondary,
           expand: false,
           onPressed: onRetry,
         ),
@@ -281,13 +279,11 @@ class _Footer extends StatelessWidget {
     }
     return Padding(
       key: const Key('history-end'),
-      padding: const EdgeInsets.symmetric(vertical: GaarsiSpacing.lg),
+      padding: const EdgeInsets.symmetric(vertical: GudbiSpacing.lg),
       child: Text(
         l10n.historyEnd,
         textAlign: TextAlign.center,
-        style: GaarsiTypography.bodySmall.copyWith(
-          color: GaarsiColors.slate600,
-        ),
+        style: GudbiTypography.bodySmall.copyWith(color: GudbiColors.slate600),
       ),
     );
   }
@@ -300,16 +296,16 @@ class _Spinner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: GaarsiSpacing.xl),
+    padding: const EdgeInsets.symmetric(vertical: GudbiSpacing.xl),
     child: Column(
       children: [
         const CircularProgressIndicator(),
-        const SizedBox(height: GaarsiSpacing.md),
+        const SizedBox(height: GudbiSpacing.md),
         Text(
           text,
           textAlign: TextAlign.center,
-          style: GaarsiTypography.bodySmall.copyWith(
-            color: GaarsiColors.slate600,
+          style: GudbiTypography.bodySmall.copyWith(
+            color: GudbiColors.slate600,
           ),
         ),
       ],

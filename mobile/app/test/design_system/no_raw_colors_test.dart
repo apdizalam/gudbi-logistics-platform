@@ -20,6 +20,6 @@ void main() {
         }
       }
     }
-    expect(offenders, isEmpty, reason: 'Use GaarsiColors tokens instead');
+    expect(offenders, isEmpty, reason: 'Use GudbiColors tokens instead');
   });
 }

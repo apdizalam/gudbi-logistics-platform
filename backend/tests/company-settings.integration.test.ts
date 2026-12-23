@@ -1,5 +1,5 @@
 // Company settings and staff accounts (task 56: FR-CMP-08, FR-CMP-10) through the real HTTP
-// endpoints against gaarsi_test.
+// endpoints against gudbi_test.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Express } from 'express';
@@ -33,7 +33,7 @@ const TEMP_PASSWORD =
 
 describe.skipIf(!url)('company settings and staff accounts (integration)', () => {
   let pool: pg.Pool; // owner: fixtures and checks
-  let appPool: pg.Pool; // gaarsi_app: what the API runs as
+  let appPool: pg.Pool; // gudbi_app: what the API runs as
   let app: Express;
 
   beforeAll(async () => {

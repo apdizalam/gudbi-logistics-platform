@@ -7,8 +7,8 @@ import type { Point } from '../../../../lib/deliveries';
 
 /** Map tiles (doc 08, OSM tile policy): configurable, so another provider can be swapped in. */
 const TILE_URL =
-  process.env.NEXT_PUBLIC_GAARSI_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-/** Hargeisa, where GAARSI starts. */
+  process.env.NEXT_PUBLIC_GUDBI_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+/** Hargeisa, where GUDBI starts. */
 const START: Point = { lat: 9.5624, lng: 44.077 };
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
@@ -92,7 +92,7 @@ export function PointPicker({
         marker.current = L.circleMarker([point.lat, point.lng], {
           radius: 10,
           weight: 3,
-          className: `gaarsi-pin gaarsi-pin-${kind}`,
+          className: `gudbi-pin gudbi-pin-${kind}`,
         }).addTo(m);
       } else {
         marker.current.setLatLng([point.lat, point.lng]);
