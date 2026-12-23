@@ -59,7 +59,8 @@ function generatePassword(length = 32) {
   return out;
 }
 
-function runPsql(superPassword, sql) {
+/** Runs SQL as postgres. `secrets` are blanked out of any error text, which echoes the SQL. */
+function runPsql(superPassword, sql, secrets = []) {
   const res = spawnSync(
     PSQL,
     [
@@ -80,7 +81,9 @@ function runPsql(superPassword, sql) {
   );
   if (res.error) throw new Error(`Could not start psql at ${PSQL}: ${res.error.message}`);
   if (res.status !== 0) {
-    throw new Error(`psql failed:\n${(res.stderr || '').trim()}`);
+    let detail = (res.stderr || '').trim();
+    for (const secret of secrets) detail = detail.split(secret).join('<hidden>');
+    throw new Error(`psql failed:\n${detail}`);
   }
 }
 
@@ -97,6 +100,7 @@ async function main() {
   if (!superPassword) throw new Error('No password entered.');
 
   const ownerPassword = generatePassword();
+  const appPassword = generatePassword();
   const sql = `
 DO $$
 BEGIN
@@ -104,6 +108,12 @@ BEGIN
     CREATE ROLE gaarsi_owner LOGIN PASSWORD '${ownerPassword}';
   ELSE
     ALTER ROLE gaarsi_owner WITH LOGIN PASSWORD '${ownerPassword}';
+  END IF;
+  -- The backend's runtime role: owns nothing, gets table privileges from the migrations.
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gaarsi_app') THEN
+    CREATE ROLE gaarsi_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '${appPassword}';
+  ELSE
+    ALTER ROLE gaarsi_app WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '${appPassword}';
   END IF;
 END
 $$;
@@ -116,8 +126,10 @@ CREATE EXTENSION IF NOT EXISTS postgis;
 \\c gaarsi_test
 CREATE EXTENSION IF NOT EXISTS postgis;
 `;
-  runPsql(superPassword, sql);
-  console.log('Role gaarsi_owner ready; databases gaarsi_dev and gaarsi_test ready with PostGIS.');
+  runPsql(superPassword, sql, [ownerPassword, appPassword]);
+  console.log(
+    'Roles gaarsi_owner and gaarsi_app ready; databases gaarsi_dev and gaarsi_test ready with PostGIS.',
+  );
 
   if (!existsSync(envPath)) {
     copyFileSync(examplePath, envPath);
@@ -127,8 +139,13 @@ CREATE EXTENSION IF NOT EXISTS postgis;
   const base = `postgresql://gaarsi_owner:${ownerPassword}@${HOST}:${PORT}`;
   setEnvLine(lines, 'DATABASE_URL', `${base}/gaarsi_dev`);
   setEnvLine(lines, 'TEST_DATABASE_URL', `${base}/gaarsi_test`);
+  const appBase = `postgresql://gaarsi_app:${appPassword}@${HOST}:${PORT}`;
+  setEnvLine(lines, 'APP_DATABASE_URL', `${appBase}/gaarsi_dev`);
+  setEnvLine(lines, 'TEST_APP_DATABASE_URL', `${appBase}/gaarsi_test`);
   writeFileSync(envPath, lines.join('\n'));
-  console.log('Wrote DATABASE_URL and TEST_DATABASE_URL to .env (password not shown).');
+  console.log(
+    'Wrote DATABASE_URL, TEST_DATABASE_URL, APP_DATABASE_URL and TEST_APP_DATABASE_URL to .env (passwords not shown).',
+  );
   console.log('Done. Next: pnpm db:migrate');
 }
 

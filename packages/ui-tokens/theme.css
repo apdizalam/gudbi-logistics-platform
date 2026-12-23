@@ -25,6 +25,18 @@
   --color-error: var(--gaarsi-error);
   --color-warning: var(--gaarsi-warning);
   --color-info: var(--gaarsi-info);
+  --color-muted: var(--gaarsi-slate-100);
+  --color-success-text: var(--gaarsi-success-text);
+  --color-success-surface: var(--gaarsi-success-surface);
+  --color-error-text: var(--gaarsi-error-text);
+  --color-error-surface: var(--gaarsi-error-surface);
+  --color-warning-text: var(--gaarsi-warning-text);
+  --color-warning-surface: var(--gaarsi-warning-surface);
+  --color-info-text: var(--gaarsi-info-text);
+  --color-info-surface: var(--gaarsi-info-surface);
+  --color-navy-surface: var(--gaarsi-navy-surface);
+  --color-orange-surface: var(--gaarsi-orange-surface);
+  --color-white: var(--gaarsi-white);
 
   --font-display: var(--font-display);
   --font-sans: var(--font-body);

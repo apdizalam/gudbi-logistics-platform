@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'GAARSI Company Dashboard',
+  title: { default: 'GAARSI Company Dashboard', template: '%s · GAARSI Company Dashboard' },
   description: 'GAARSI - Smart Deliveries. Real-Time Tracking.',
 };
 

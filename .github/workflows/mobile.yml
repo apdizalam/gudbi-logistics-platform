@@ -35,6 +35,14 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
+      # Golden images are rendered on this Linux runner; on a mismatch, keep the images to compare.
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: mobile/app/test/design_system/failures
+          retention-days: 7
 
       # Release APK only on pushes to main (Deployment Plan); needs Java for Gradle.
       - uses: actions/setup-java@v6

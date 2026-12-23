@@ -30,6 +30,14 @@ const schema = z
         .regex(/^postgres(ql)?:\/\//, 'must be a postgres:// or postgresql:// URL')
         .optional(),
     ),
+    // The runtime role gaarsi_app (not the table owner, so Row-Level Security applies to it).
+    // DATABASE_URL (the owner) is for migrations and the seed.
+    APP_DATABASE_URL: optionalString.pipe(
+      z
+        .string()
+        .regex(/^postgres(ql)?:\/\//, 'must be a postgres:// or postgresql:// URL')
+        .optional(),
+    ),
     JWT_ACCESS_SECRET: optionalString.pipe(secret.optional()),
     JWT_REFRESH_SECRET: optionalString.pipe(secret.optional()),
     CORS_ORIGINS: z
@@ -42,14 +50,29 @@ const schema = z
           .filter(Boolean),
       )
       .pipe(z.array(z.url({ protocol: /^https?$/ }))),
+    // Number of proxies in front of the API (0 = direct). Rate limits need the real client IP.
+    TRUST_PROXY: z.preprocess(blankAsUnset, z.coerce.number().int().min(0).max(10).default(0)),
     GEMINI_API_KEY: optionalString,
+    WEBHOOK_ENCRYPTION_KEY: optionalString.pipe(secret.optional()),
   })
   .superRefine((env, ctx) => {
     // Production cannot start without a database or auth secrets.
     if (env.NODE_ENV !== 'production') return;
-    for (const key of ['DATABASE_URL', 'JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET'] as const) {
+    for (const key of [
+      'DATABASE_URL',
+      'APP_DATABASE_URL',
+      'JWT_ACCESS_SECRET',
+      'JWT_REFRESH_SECRET',
+    ] as const) {
       if (!env[key])
         ctx.addIssue({ code: 'custom', path: [key], message: 'is required in production' });
+    }
+    if (env.APP_DATABASE_URL && env.APP_DATABASE_URL === env.DATABASE_URL) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['APP_DATABASE_URL'],
+        message: 'must use the app role, not the table owner of DATABASE_URL',
+      });
     }
     if (env.JWT_ACCESS_SECRET && env.JWT_ACCESS_SECRET === env.JWT_REFRESH_SECRET) {
       ctx.addIssue({

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /** E.164 after removing spaces, dashes and brackets, e.g. "+252 63 400 0000" → "+252634000000". */
-const phone = z
+export const phone = z
   .string()
   .trim()
   .transform((v) => v.replace(/[\s\-()]/g, ''))
@@ -10,7 +10,7 @@ const phone = z
   );
 
 // Length limits only: passphrases are encouraged; 128 caps hashing cost (SEC-01).
-const password = z
+export const password = z
   .string()
   .min(8, 'must be at least 8 characters')
   .max(128, 'must be at most 128 characters');
@@ -40,6 +40,12 @@ export const refreshSchema = z.strictObject({
   refreshToken: z.string().min(1, 'is required').max(256),
 });
 
+export const changePasswordSchema = z.strictObject({
+  currentPassword: z.string().min(1, 'is required').max(1024),
+  newPassword: password,
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RefreshInput = z.infer<typeof refreshSchema>;
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;

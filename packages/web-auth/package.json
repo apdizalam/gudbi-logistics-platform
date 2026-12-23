@@ -1,0 +1,22 @@
+{
+  "name": "@gaarsi/web-auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sign-in, sessions and role checks shared by the GAARSI web dashboards (server-side only).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./next": "./src/next.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "next": "16.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "next": "16.5.1",
+    "typescript": "^5"
+  }
+}

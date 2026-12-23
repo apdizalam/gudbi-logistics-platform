@@ -10,10 +10,13 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@gaarsi/ui": "workspace:*",
+    "@gaarsi/ui-tokens": "workspace:*",
+    "@gaarsi/web-auth": "workspace:*",
+    "lucide-react": "^1.93.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@gaarsi/ui-tokens": "workspace:*"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

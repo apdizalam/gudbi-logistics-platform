@@ -21,6 +21,8 @@ jobs:
     env:
       # Throwaway credentials for the CI-only database on the runner; not a secret.
       TEST_DATABASE_URL: postgresql://gaarsi_owner:ci_only_password@localhost:5432/gaarsi_test
+      # The runtime role (owns nothing); throwaway CI-only password like the one above.
+      TEST_APP_DATABASE_URL: postgresql://gaarsi_app:ci_only_app_password@localhost:5432/gaarsi_test
     steps:
       - uses: actions/checkout@v7
 
@@ -35,6 +37,7 @@ jobs:
       - name: Create gaarsi_owner and gaarsi_test with PostGIS
         run: |
           sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE gaarsi_owner LOGIN PASSWORD 'ci_only_password'"
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE gaarsi_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD 'ci_only_app_password'"
           sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE DATABASE gaarsi_test OWNER gaarsi_owner"
           sudo -u postgres psql -v ON_ERROR_STOP=1 -d gaarsi_test -c "CREATE EXTENSION postgis"
           psql "$TEST_DATABASE_URL" -c "SELECT version(), postgis_lib_version()"

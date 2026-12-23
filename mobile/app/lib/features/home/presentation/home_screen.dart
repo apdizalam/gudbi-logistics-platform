@@ -1,58 +1,79 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/config/env.dart';
-import '../../../core/theme/gaarsi_colors.dart';
+import '../../../core/design/design_system.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/language_switch.dart';
+import '../../../core/router/routes.dart';
 import '../../health/data/health_repository.dart';
 
-/// Foundation home screen: brand header plus a live backend connection check.
+/// Welcome screen for signed-out users: brand, log in or register, and a backend check.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final text = Theme.of(context).textTheme;
+    final l10n = context.l10n;
     return Scaffold(
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: ListView(
+        padding: EdgeInsets.zero,
         children: [
-          Container(
+          ColoredBox(
             color: GaarsiColors.navy,
-            padding: EdgeInsets.fromLTRB(
-              24,
-              MediaQuery.paddingOf(context).top + 32,
-              24,
-              32,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Text wordmark only: the logo is not approved yet.
-                Text(
-                  'GAARSI',
-                  style: text.headlineLarge?.copyWith(
-                    color: GaarsiColors.white,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.5,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                GaarsiSpacing.xl,
+                MediaQuery.paddingOf(context).top + GaarsiSpacing.xxl,
+                GaarsiSpacing.xl,
+                GaarsiSpacing.xxl,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const GaarsiWordmark(onDark: true, size: 32),
+                  const SizedBox(height: GaarsiSpacing.sm),
+                  Text(
+                    l10n.tagline,
+                    style: GaarsiTypography.h4.copyWith(
+                      color: GaarsiColors.white,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Smart Deliveries. Real-Time Tracking.',
-                  style: text.titleMedium?.copyWith(color: GaarsiColors.white),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const Padding(
-            padding: EdgeInsets.all(16),
-            child: _BackendStatusCard(),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Text(
-              'Foundation build. Customer and Driver experiences arrive in later tasks.',
-              style: text.bodyMedium?.copyWith(color: GaarsiColors.slate600),
+            padding: const EdgeInsets.all(GaarsiSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                GaarsiButton(
+                  key: const Key('welcome-login'),
+                  label: l10n.welcomeLogin,
+                  onPressed: () => context.go(Routes.login),
+                ),
+                const SizedBox(height: GaarsiSpacing.sm),
+                GaarsiButton(
+                  key: const Key('welcome-register'),
+                  label: l10n.welcomeRegister,
+                  variant: GaarsiButtonVariant.secondary,
+                  onPressed: () => context.go(Routes.register),
+                ),
+                const SizedBox(height: GaarsiSpacing.lg),
+                Text(
+                  l10n.welcomeDriverHint,
+                  style: GaarsiTypography.bodyMedium.copyWith(
+                    color: GaarsiColors.slate600,
+                  ),
+                ),
+                const SizedBox(height: GaarsiSpacing.xl),
+                const LanguageSwitch(),
+                const SizedBox(height: GaarsiSpacing.xl),
+                const _BackendStatusCard(),
+              ],
             ),
           ),
         ],
@@ -67,55 +88,55 @@ class _BackendStatusCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final health = ref.watch(apiHealthProvider);
-    final text = Theme.of(context).textTheme;
+    final l10n = context.l10n;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Backend connection', style: text.titleMedium),
-            const SizedBox(height: 4),
-            Text(
-              Env.apiBaseUrl,
-              style: text.bodySmall?.copyWith(color: GaarsiColors.slate600),
+    return GaarsiCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.backendTitle, style: GaarsiTypography.h4),
+          const SizedBox(height: GaarsiSpacing.xs),
+          Text(
+            Env.apiBaseUrl,
+            style: GaarsiTypography.bodySmall.copyWith(
+              color: GaarsiColors.slate600,
             ),
-            const SizedBox(height: 16),
-            health.when(
-              loading: () => const Row(
-                children: [
-                  SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-                  SizedBox(width: 12),
-                  Text('Checking...'),
-                ],
-              ),
-              data: (h) => _StatusRow(
-                icon: h.isOk ? Icons.check_circle : Icons.error,
-                color: h.isOk ? GaarsiColors.success : GaarsiColors.error,
-                label: h.isOk
-                    ? 'Connected - API v${h.version}'
-                    : 'API reported "${h.status}"',
-              ),
-              error: (_, _) => const _StatusRow(
-                icon: Icons.cloud_off,
-                color: GaarsiColors.error,
-                label: 'Backend not reachable',
-              ),
+          ),
+          const SizedBox(height: GaarsiSpacing.lg),
+          health.when(
+            loading: () => Row(
+              children: [
+                SizedBox.square(
+                  dimension: GaarsiSizes.iconMedium,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                SizedBox(width: GaarsiSpacing.md),
+                Text(l10n.backendChecking),
+              ],
             ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: health.isLoading
-                  ? null
-                  : () => ref.invalidate(apiHealthProvider),
-              child: const Text('Check again'),
+            data: (h) => _StatusRow(
+              icon: h.isOk ? LucideIcons.circleCheck : LucideIcons.circleAlert,
+              color: h.isOk ? GaarsiColors.successText : GaarsiColors.errorText,
+              label: h.isOk
+                  ? l10n.backendConnected(h.version)
+                  : l10n.backendReported(h.status),
             ),
-          ],
-        ),
+            error: (_, _) => _StatusRow(
+              icon: LucideIcons.cloudOff,
+              color: GaarsiColors.errorText,
+              label: l10n.backendUnreachable,
+            ),
+          ),
+          const SizedBox(height: GaarsiSpacing.lg),
+          GaarsiButton(
+            label: l10n.checkAgain,
+            icon: LucideIcons.refreshCw,
+            variant: GaarsiButtonVariant.secondary,
+            onPressed: health.isLoading
+                ? null
+                : () => ref.invalidate(apiHealthProvider),
+          ),
+        ],
       ),
     );
   }
@@ -136,8 +157,8 @@ class _StatusRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, color: color),
-        const SizedBox(width: 12),
+        Icon(icon, color: color, size: GaarsiSizes.iconLarge),
+        const SizedBox(width: GaarsiSpacing.md),
         Expanded(child: Text(label)),
       ],
     );

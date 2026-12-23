@@ -68,42 +68,48 @@
 | PATCH  | /driver/me                      | Profile and vehicle                      |
 | PATCH  | /driver/availability            | Online/offline                           |
 | GET    | /driver/deliveries              | Assigned and active                      |
+| GET    | /driver/me                      | Own record, availability, today's count  |
 | GET    | /driver/pool                    | Eligible unassigned (if enabled)         |
+| POST   | /driver/pool/{id}/claim         | Take a pool delivery (assigned+accepted) |
 | POST   | /driver/deliveries/{id}/accept  | Accept                                   |
 | POST   | /driver/deliveries/{id}/decline | Decline                                  |
 | POST   | /driver/deliveries/{id}/status  | Picked up, in transit, delivered, failed |
 
 ### Company
 
-| Method          | Path                                      | Purpose                                |
-| --------------- | ----------------------------------------- | -------------------------------------- |
-| POST            | /companies/register                       | Public application                     |
-| GET             | /company/dashboard                        | Summary counts                         |
-| GET/POST        | /company/deliveries                       | List, create on behalf                 |
-| POST            | /company/deliveries/{id}/assign           | Assign or reassign                     |
-| GET             | /company/deliveries/{id}/eligible-drivers | PostGIS ranked list                    |
-| GET/POST/PATCH  | /company/drivers                          | Manage drivers                         |
-| GET             | /company/live                             | Active deliveries and driver positions |
-| GET             | /company/reports/summary                  | Reports; `?format=csv`                 |
-| GET/PATCH       | /company/settings                         | Profile, pricing, rules                |
-| GET/POST/DELETE | /company/staff                            | Staff accounts                         |
-| GET/POST/DELETE | /company/api-keys                         | Integration keys                       |
-| GET             | /company/webhooks/log                     | Webhook attempts                       |
-| GET             | /company/audit-logs                       | Company audit log                      |
+| Method          | Path                                      | Purpose                                 |
+| --------------- | ----------------------------------------- | --------------------------------------- |
+| POST            | /companies/register                       | Public application                      |
+| GET             | /company/dashboard                        | Summary counts                          |
+| GET/POST        | /company/deliveries                       | List, create on behalf                  |
+| GET             | /company/deliveries/{id}                  | Detail                                  |
+| POST            | /company/deliveries/{id}/assign           | Assign or reassign                      |
+| POST            | /company/deliveries/{id}/unassign         | Back to the queue (ASSIGNED → PENDING)  |
+| GET             | /company/deliveries/{id}/eligible-drivers | PostGIS ranked list                     |
+| GET/POST/PATCH  | /company/drivers                          | Manage drivers                          |
+| GET             | /company/live                             | Active deliveries and driver positions  |
+| GET             | /company/reports/summary                  | Reports; `?format=csv`                  |
+| GET/PATCH       | /company/settings                         | Profile, pricing, rules                 |
+| GET/POST/PATCH  | /company/staff                            | Staff accounts (deactivate, not delete) |
+| GET/POST/DELETE | /company/api-keys                         | Integration keys                        |
+| GET/PUT/DELETE  | /company/webhook                          | Webhook URL and signing secret          |
+| GET             | /company/webhooks/log                     | Webhook attempts                        |
+| GET             | /company/audit-logs                       | Company audit log                       |
 
 ### Super Admin (`/admin/*`, SUPER_ADMIN only)
 
-| Method    | Path                           | Purpose                             |
-| --------- | ------------------------------ | ----------------------------------- |
-| GET       | /admin/stats                   | Platform statistics                 |
-| GET       | /admin/companies               | List and filter                     |
-| POST      | /admin/companies/{id}/approve  | Approve                             |
-| POST      | /admin/companies/{id}/reject   | Reject with reason                  |
-| POST      | /admin/companies/{id}/suspend  | Suspend                             |
-| POST      | /admin/companies/{id}/activate | Reactivate                          |
-| GET/PATCH | /admin/users                   | Search, deactivate, revoke sessions |
-| GET/PATCH | /admin/config                  | Platform configuration              |
-| GET       | /admin/audit-logs              | Platform audit log                  |
+| Method    | Path                              | Purpose                             |
+| --------- | --------------------------------- | ----------------------------------- |
+| GET       | /admin/stats                      | Platform statistics                 |
+| GET       | /admin/companies                  | List and filter                     |
+| POST      | /admin/companies/{id}/approve     | Approve                             |
+| POST      | /admin/companies/{id}/reject      | Reject with reason                  |
+| POST      | /admin/companies/{id}/suspend     | Suspend                             |
+| POST      | /admin/companies/{id}/activate    | Reactivate                          |
+| GET/PATCH | /admin/users                      | Search, deactivate, revoke sessions |
+| POST      | /admin/users/{id}/revoke-sessions | End every session of a user         |
+| GET/PATCH | /admin/config                     | Platform configuration              |
+| GET       | /admin/audit-logs                 | Platform audit log                  |
 
 ### AI, notifications, partner, system
 
@@ -117,6 +123,27 @@
 | POST   | /partner/deliveries                | Partner creates delivery (API key) |
 | GET    | /partner/deliveries/{trackingCode} | Partner reads status               |
 | GET    | /health                            | Liveness and DB check              |
+
+## Partner integration (FR-INT-01 to 03)
+
+- **Keys.** A Company Admin creates a key in the dashboard. It is shown once
+  (`gk_<prefix>_<secret>`); GAARSI keeps only its SHA-256 hash. Send it as
+  `Authorization: Bearer gk_…` or `X-Api-Key: gk_…`. Revoked keys, suspended companies and a
+  platform with `features.partnerApi` off get `401` / `403`.
+- **Webhooks.** `PUT /company/webhook {url}` returns a signing secret once (`whsec_…`; stored
+  encrypted with `WEBHOOK_ENCRYPTION_KEY`). Every delivery change is POSTed as JSON
+  (`delivery.created`, `delivery.status_changed`) with `X-Gaarsi-Event`, `X-Gaarsi-Webhook-Id`
+  and `X-Gaarsi-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>`. Answer
+  `2xx` within 5 s; otherwise GAARSI retries after 1, 5, 30, 120 and 360 minutes, then marks
+  the attempt FAILED (visible in `/company/webhooks/log`). URLs must be https to public
+  addresses in production.
+- **Verifying** (Node): recompute the HMAC over `` `${t}.${rawBody}` `` with the secret, compare
+  in constant time, and reject timestamps older than 5 minutes. `verifyWebhook()` in
+  `backend/src/modules/integrations/crypto.ts` does exactly this.
+- **Mock partner** (the only integration, FR-INT-03): `pnpm --filter backend mock:partner`
+  receives and verifies webhooks on `http://localhost:4800/webhooks`; `mock:partner create`
+  and `mock:partner status <code>` call the partner API (`PARTNER_API_KEY`,
+  `PARTNER_WEBHOOK_SECRET` from the environment).
 
 ## Realtime events
 

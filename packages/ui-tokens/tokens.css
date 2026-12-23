@@ -2,7 +2,7 @@
  * GAARSI design tokens (web). The only place raw colour values are allowed.
  * Values come from Notion doc 02 (Brand Identity & Design System), sections 8, 9 and 12.
  * The brand package's generated colors.json (full scales, dark theme) is not in the repo yet
- * (task 111); the dark theme below reuses documented colours and is provisional until then.
+ * (task 111); until then the dashboards use the light theme only (see the end of this file).
  */
 :root {
   /* Brand (approved, fixed) */
@@ -25,6 +25,18 @@
 
   /* Accessible text variant: orange-toned text (5.53:1 on white). Never #ff8a24 as text. */
   --gaarsi-orange-text: #9e5616;
+  /* Status words and soft surfaces (same values as the Flutter tokens); words stay >= 4.5:1 */
+  --gaarsi-slate-100: #f1f5f9;
+  --gaarsi-success-text: #15803d;
+  --gaarsi-success-surface: #dcfce7;
+  --gaarsi-error-text: #b91c1c;
+  --gaarsi-error-surface: #fee2e2;
+  --gaarsi-warning-text: #b45309;
+  --gaarsi-warning-surface: #fef3c7;
+  --gaarsi-info-text: #1d4ed8;
+  --gaarsi-info-surface: #dbeafe;
+  --gaarsi-navy-surface: #e6e9f2;
+  --gaarsi-orange-surface: #ffeedd;
 
   /* Semantic (light) */
   --background: var(--gaarsi-slate-50);
@@ -57,16 +69,12 @@
   --duration-slow: 260ms;
 }
 
-/* Dark (provisional, see header) */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--gaarsi-slate-900);
-    --surface: var(--gaarsi-navy);
-    --foreground: var(--gaarsi-slate-50);
-    --muted-foreground: var(--gaarsi-slate-200);
-    --border: var(--gaarsi-slate-600);
-    --primary: var(--gaarsi-slate-50);
-    --primary-foreground: var(--gaarsi-navy);
-    --accent-text: var(--gaarsi-orange);
-  }
+/*
+ * Light only for now (task 59, the user's decision of 2026-12-18): the provisional dark theme
+ * changed only the basic colours, so tables, badges and soft surfaces failed contrast for
+ * anyone whose computer is set to dark. The dark theme returns with the brand palette
+ * (task 111). `color-scheme` keeps native controls (date pickers, dropdowns) light too.
+ */
+:root {
+  color-scheme: light;
 }

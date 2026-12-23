@@ -1,0 +1,1112 @@
+{
+  "@@locale": "en",
+  "appTitle": "GAARSI",
+  "@appTitle": {
+    "description": "Brand name, not translated"
+  },
+  "tagline": "Smart Deliveries. Real-Time Tracking.",
+  "@tagline": {
+    "description": "Brand tagline"
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Label of the language switch"
+  },
+  "languageSomali": "Soomaali",
+  "@languageSomali": {
+    "description": "Somali, written in Somali in both languages"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English, written in English in both languages"
+  },
+  "welcomeLogin": "Log in",
+  "@welcomeLogin": {
+    "description": "Welcome: main button"
+  },
+  "welcomeRegister": "Create a customer account",
+  "@welcomeRegister": {
+    "description": "Welcome: second button"
+  },
+  "welcomeDriverHint": "Drivers: log in with the account your company gave you.",
+  "@welcomeDriverHint": {
+    "description": "Welcome: hint for drivers"
+  },
+  "backendTitle": "Backend connection",
+  "@backendTitle": {
+    "description": "Welcome: connection card title"
+  },
+  "backendChecking": "Checking...",
+  "@backendChecking": {
+    "description": "Connection check running"
+  },
+  "backendConnected": "Connected - API v{version}",
+  "@backendConnected": {
+    "description": "Connection OK",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "backendReported": "API reported \"{status}\"",
+  "@backendReported": {
+    "description": "API answered with a non-ok status",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "backendUnreachable": "Backend not reachable",
+  "@backendUnreachable": {
+    "description": "Connection failed"
+  },
+  "checkAgain": "Check again",
+  "@checkAgain": {
+    "description": "Retry the connection check"
+  },
+  "loginTitle": "Log in",
+  "@loginTitle": {
+    "description": "Login screen title"
+  },
+  "loginSubtitle": "Customers and drivers use the same login.",
+  "@loginSubtitle": {
+    "description": "Login screen subtitle"
+  },
+  "phoneLabel": "Phone number",
+  "@phoneLabel": {
+    "description": "Phone field"
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Password field"
+  },
+  "loginSubmit": "Log in",
+  "@loginSubmit": {
+    "description": "Login button"
+  },
+  "loginToRegister": "New customer? Create an account",
+  "@loginToRegister": {
+    "description": "Link to registration"
+  },
+  "registerTitle": "Create your account",
+  "@registerTitle": {
+    "description": "Register screen title"
+  },
+  "registerSubtitle": "Driver? Your company creates your account; use Log in.",
+  "@registerSubtitle": {
+    "description": "Register screen subtitle"
+  },
+  "fullNameLabel": "Full name",
+  "@fullNameLabel": {
+    "description": "Full name field"
+  },
+  "registerSubmit": "Create account",
+  "@registerSubmit": {
+    "description": "Register button"
+  },
+  "registerToLogin": "Already have an account? Log in",
+  "@registerToLogin": {
+    "description": "Link to login"
+  },
+  "changeTitle": "Set your own password",
+  "@changeTitle": {
+    "description": "Change-password screen title"
+  },
+  "changeSubtitle": "You signed in with a temporary password from your company. Choose a new one to continue.",
+  "@changeSubtitle": {
+    "description": "Change-password screen subtitle"
+  },
+  "currentTempLabel": "Temporary password",
+  "@currentTempLabel": {
+    "description": "Current (temporary) password field"
+  },
+  "newPasswordLabel": "New password",
+  "@newPasswordLabel": {
+    "description": "New password field"
+  },
+  "repeatPasswordLabel": "Repeat new password",
+  "@repeatPasswordLabel": {
+    "description": "Repeat password field"
+  },
+  "passwordsDontMatch": "Passwords do not match",
+  "@passwordsDontMatch": {
+    "description": "Validation: the two new passwords differ"
+  },
+  "changeSubmit": "Save and continue",
+  "@changeSubmit": {
+    "description": "Change-password button"
+  },
+  "logOut": "Log out",
+  "@logOut": {
+    "description": "Log-out button"
+  },
+  "notSupportedTitle": "Use the GAARSI web dashboard",
+  "@notSupportedTitle": {
+    "description": "Title for company and platform accounts"
+  },
+  "notSupportedBody": "This app is for customers and drivers. Company and platform accounts sign in to the GAARSI web dashboard instead.",
+  "@notSupportedBody": {
+    "description": "Explanation for company and platform accounts"
+  },
+  "required": "Required",
+  "@required": {
+    "description": "Validation: empty field"
+  },
+  "passwordTooShort": "At least 8 characters",
+  "@passwordTooShort": {
+    "description": "Validation: password length"
+  },
+  "showPassword": "Show password",
+  "@showPassword": {
+    "description": "Tooltip of the eye button"
+  },
+  "hidePassword": "Hide password",
+  "@hidePassword": {
+    "description": "Tooltip of the eye button"
+  },
+  "inProgress": "{label}, in progress",
+  "@inProgress": {
+    "description": "Screen-reader label of a busy button",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "errorGeneric": "Something went wrong. Please try again.",
+  "@errorGeneric": {
+    "description": "Unknown error"
+  },
+  "errorNetwork": "Could not reach GAARSI. Check your connection and try again.",
+  "@errorNetwork": {
+    "description": "No connection"
+  },
+  "errorInvalidCredentials": "Phone number or password is incorrect.",
+  "@errorInvalidCredentials": {
+    "description": "Wrong login"
+  },
+  "errorPhoneInUse": "This phone number already has an account. Log in instead.",
+  "@errorPhoneInUse": {
+    "description": "Registration with a used phone number"
+  },
+  "errorRateLimited": "Too many attempts. Wait a few minutes and try again.",
+  "@errorRateLimited": {
+    "description": "Rate limited"
+  },
+  "errorValidation": "Some details are not valid. Check them and try again.",
+  "@errorValidation": {
+    "description": "Server rejected the input"
+  },
+  "errorCompanyInactive": "Your company account is not active yet. Contact your company.",
+  "@errorCompanyInactive": {
+    "description": "Company pending or suspended"
+  },
+  "errorSessionEnded": "Your session has ended. Please log in again.",
+  "@errorSessionEnded": {
+    "description": "Session expired or revoked"
+  },
+  "errorForbidden": "You do not have access to this.",
+  "@errorForbidden": {
+    "description": "Forbidden"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Customer tab"
+  },
+  "navDeliveries": "Deliveries",
+  "@navDeliveries": {
+    "description": "Customer tab"
+  },
+  "navProfile": "Profile",
+  "@navProfile": {
+    "description": "Profile tab"
+  },
+  "navAssignments": "Assignments",
+  "@navAssignments": {
+    "description": "Driver tab"
+  },
+  "driverFor": "Driver for {companies}",
+  "@driverFor": {
+    "description": "Company (or companies) the driver works for",
+    "placeholders": {
+      "companies": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLabel": "Status: {status}",
+  "@statusLabel": {
+    "description": "Screen-reader label of a status pill",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "statusPending": "Pending",
+  "@statusPending": {
+    "description": "Delivery status"
+  },
+  "statusAssigned": "Assigned",
+  "@statusAssigned": {
+    "description": "Delivery status"
+  },
+  "statusAccepted": "Accepted",
+  "@statusAccepted": {
+    "description": "Delivery status"
+  },
+  "statusPickedUp": "Picked up",
+  "@statusPickedUp": {
+    "description": "Delivery status"
+  },
+  "statusInTransit": "In transit",
+  "@statusInTransit": {
+    "description": "Delivery status"
+  },
+  "statusDelivered": "Delivered",
+  "@statusDelivered": {
+    "description": "Delivery status"
+  },
+  "statusFailed": "Failed",
+  "@statusFailed": {
+    "description": "Delivery status"
+  },
+  "statusCancelled": "Cancelled",
+  "@statusCancelled": {
+    "description": "Delivery status"
+  },
+  "driverAppBar": "GAARSI Driver",
+  "@driverAppBar": {
+    "description": "App bar title of the driver shell"
+  },
+  "greeting": "Hello, {name}",
+  "@greeting": {
+    "description": "Greeting at the top of the customer and driver home screens",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customerHomeSubtitle": "Send a parcel or follow one that is on its way.",
+  "@customerHomeSubtitle": {
+    "description": "Home screen line under the greeting"
+  },
+  "newDelivery": "New delivery",
+  "@newDelivery": {
+    "description": "Button that starts creating a delivery"
+  },
+  "activeDeliveries": "Active deliveries",
+  "@activeDeliveries": {
+    "description": "Home screen section heading"
+  },
+  "allDeliveries": "Your deliveries",
+  "@allDeliveries": {
+    "description": "Deliveries tab heading"
+  },
+  "deliveriesLoading": "Loading your deliveries...",
+  "@deliveriesLoading": {
+    "description": "Loading state of a delivery list"
+  },
+  "deliveriesLoadFailed": "Could not load your deliveries.",
+  "@deliveriesLoadFailed": {
+    "description": "Error state of a delivery list"
+  },
+  "tryAgain": "Try again",
+  "@tryAgain": {
+    "description": "Retry button"
+  },
+  "noActiveDeliveries": "No active deliveries",
+  "@noActiveDeliveries": {
+    "description": "Empty state title on the home screen"
+  },
+  "noActiveDeliveriesBody": "When you send a parcel, you can follow it here.",
+  "@noActiveDeliveriesBody": {
+    "description": "Empty state text on the home screen"
+  },
+  "noDeliveries": "No deliveries yet",
+  "@noDeliveries": {
+    "description": "Empty state title on the Deliveries tab"
+  },
+  "noDeliveriesBody": "Your current and past deliveries will appear here.",
+  "@noDeliveriesBody": {
+    "description": "Empty state text on the Deliveries tab"
+  },
+  "deliveryCardLabel": "Delivery {code}, {status}, from {from} to {to}",
+  "@deliveryCardLabel": {
+    "description": "Screen reader label of a delivery card",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryFrom": "From",
+  "@deliveryFrom": {
+    "description": "Label before the pickup place"
+  },
+  "deliveryTo": "To",
+  "@deliveryTo": {
+    "description": "Label before the destination"
+  },
+  "availabilityOnline": "You are online",
+  "@availabilityOnline": {
+    "description": "Driver status title when online"
+  },
+  "availabilityOnlineBody": "Your company can send you new jobs.",
+  "@availabilityOnlineBody": {
+    "description": "Driver status text when online"
+  },
+  "availabilityOffline": "You are offline",
+  "@availabilityOffline": {
+    "description": "Driver status title when offline"
+  },
+  "availabilityOfflineBody": "Go online to receive new jobs.",
+  "@availabilityOfflineBody": {
+    "description": "Driver status text when offline"
+  },
+  "availabilitySwitch": "Available for jobs",
+  "@availabilitySwitch": {
+    "description": "Screen reader label of the online/offline switch"
+  },
+  "availabilityFailed": "Could not change your status. {reason}",
+  "@availabilityFailed": {
+    "description": "Shown when going online or offline fails",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "description": "Why it failed, e.g. no connection"
+      }
+    }
+  },
+  "todaysJobs": "Today's jobs",
+  "@todaysJobs": {
+    "description": "Driver home section heading"
+  },
+  "jobsLoading": "Loading your jobs...",
+  "@jobsLoading": {
+    "description": "Loading state of the job list"
+  },
+  "jobsLoadFailed": "Could not load your jobs.",
+  "@jobsLoadFailed": {
+    "description": "Error state of the job list"
+  },
+  "noJobs": "No jobs right now",
+  "@noJobs": {
+    "description": "Empty job list title"
+  },
+  "noJobsOnlineBody": "New jobs from your company will appear here.",
+  "@noJobsOnlineBody": {
+    "description": "Empty job list text while online"
+  },
+  "noJobsOfflineBody": "Go online to start receiving jobs.",
+  "@noJobsOfflineBody": {
+    "description": "Empty job list text while offline"
+  },
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "description": "Progress above each step of the delivery form",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stepCompany": "Choose a company",
+  "@stepCompany": {
+    "description": "Title of step 1"
+  },
+  "stepPlaces": "Pickup and destination",
+  "@stepPlaces": {
+    "description": "Title of step 2"
+  },
+  "stepParcel": "Recipient and parcel",
+  "@stepParcel": {
+    "description": "Title of step 3"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Button: previous step"
+  },
+  "continueAction": "Continue",
+  "@continueAction": {
+    "description": "Button: next step"
+  },
+  "reviewAction": "Review",
+  "@reviewAction": {
+    "description": "Button on the last step: open the review"
+  },
+  "companiesLoading": "Loading companies...",
+  "@companiesLoading": {
+    "description": "Loading state of the company list"
+  },
+  "companiesLoadFailed": "Could not load the companies.",
+  "@companiesLoadFailed": {
+    "description": "Error state of the company list"
+  },
+  "noCompanies": "No company is available right now",
+  "@noCompanies": {
+    "description": "Empty company list title"
+  },
+  "noCompaniesBody": "Companies appear here when they serve your area. Please try again later.",
+  "@noCompaniesBody": {
+    "description": "Empty company list text"
+  },
+  "companyRequired": "Choose a company to continue.",
+  "@companyRequired": {
+    "description": "Validation: no company chosen"
+  },
+  "pickup": "Pickup",
+  "@pickup": {
+    "description": "Where the parcel is collected"
+  },
+  "destination": "Destination",
+  "@destination": {
+    "description": "Where the parcel goes"
+  },
+  "pickOnMap": "Pick on map",
+  "@pickOnMap": {
+    "description": "Button: open the map picker"
+  },
+  "savedPlaces": "Saved places",
+  "@savedPlaces": {
+    "description": "Button and sheet title: saved places"
+  },
+  "pinOnMap": "Pin on the map",
+  "@pinOnMap": {
+    "description": "A place chosen on the map (not a saved place)"
+  },
+  "removePin": "Remove the pin",
+  "@removePin": {
+    "description": "Tooltip: remove the chosen map pin"
+  },
+  "saveThisPlace": "Save this place",
+  "@saveThisPlace": {
+    "description": "Button and dialog title: save the pin as a saved place"
+  },
+  "landmarkLabel": "Landmark or description",
+  "@landmarkLabel": {
+    "description": "Field: describe the place in words"
+  },
+  "landmarkHint": "For example: behind the central market, blue gate",
+  "@landmarkHint": {
+    "description": "Example inside the landmark field"
+  },
+  "placeRequired": "Pick a spot on the map, choose a saved place or describe the place.",
+  "@placeRequired": {
+    "description": "Validation: no pin and no description"
+  },
+  "landmarkTooShort": "Describe the place in a few more words.",
+  "@landmarkTooShort": {
+    "description": "Validation: description too short"
+  },
+  "samePlace": "Pickup and destination cannot be the same place.",
+  "@samePlace": {
+    "description": "Validation: same pin twice"
+  },
+  "mapPickerHint": "Move the map until the pin is on the right spot, or tap the spot.",
+  "@mapPickerHint": {
+    "description": "Instructions above the map picker"
+  },
+  "useThisSpot": "Use this spot",
+  "@useThisSpot": {
+    "description": "Button: confirm the map pin"
+  },
+  "savedPlacesFailed": "Could not load your saved places.",
+  "@savedPlacesFailed": {
+    "description": "Error state of the saved places sheet"
+  },
+  "noSavedPlaces": "No saved places yet",
+  "@noSavedPlaces": {
+    "description": "Empty saved places title"
+  },
+  "noSavedPlacesBody": "Pick a spot on the map, then choose Save this place.",
+  "@noSavedPlacesBody": {
+    "description": "Empty saved places text"
+  },
+  "placeLabel": "Name of the place",
+  "@placeLabel": {
+    "description": "Field: saved place name"
+  },
+  "placeLabelHint": "For example: Home, Shop",
+  "@placeLabelHint": {
+    "description": "Example inside the place name field"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Button"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Button"
+  },
+  "placeSaved": "Saved as {label}.",
+  "@placeSaved": {
+    "description": "Shown after saving a place",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSaveFailed": "Could not save the place. {reason}",
+  "@placeSaveFailed": {
+    "description": "Shown when saving a place fails",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "recipientName": "Recipient's name",
+  "@recipientName": {
+    "description": "Field"
+  },
+  "recipientPhone": "Recipient's phone number",
+  "@recipientPhone": {
+    "description": "Field"
+  },
+  "phoneInvalid": "Enter a phone number with 7 to 15 digits, for example +252 63 4000001.",
+  "@phoneInvalid": {
+    "description": "Validation: bad phone number"
+  },
+  "parcelDescription": "What are you sending?",
+  "@parcelDescription": {
+    "description": "Field: parcel description"
+  },
+  "parcelHint": "For example: documents, a small box of clothes",
+  "@parcelHint": {
+    "description": "Example inside the parcel field"
+  },
+  "parcelSize": "Parcel size",
+  "@parcelSize": {
+    "description": "Heading of the size choice"
+  },
+  "sizeSmall": "Small",
+  "@sizeSmall": {
+    "description": "Parcel size"
+  },
+  "sizeSmallHint": "Fits in a bag",
+  "@sizeSmallHint": {
+    "description": "What small means"
+  },
+  "sizeMedium": "Medium",
+  "@sizeMedium": {
+    "description": "Parcel size"
+  },
+  "sizeMediumHint": "A box one person can carry",
+  "@sizeMediumHint": {
+    "description": "What medium means"
+  },
+  "sizeLarge": "Large",
+  "@sizeLarge": {
+    "description": "Parcel size"
+  },
+  "sizeLargeHint": "Needs two people or a vehicle",
+  "@sizeLargeHint": {
+    "description": "What large means"
+  },
+  "sizeRequired": "Choose a parcel size.",
+  "@sizeRequired": {
+    "description": "Validation: no size chosen"
+  },
+  "notesLabel": "Notes for the driver (optional)",
+  "@notesLabel": {
+    "description": "Field"
+  },
+  "tooLong": "Too long: {max} characters at most.",
+  "@tooLong": {
+    "description": "Validation: text too long",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewTitle": "Check your request",
+  "@reviewTitle": {
+    "description": "Review screen title"
+  },
+  "reviewCompany": "Company",
+  "@reviewCompany": {
+    "description": "Review row label"
+  },
+  "reviewRecipient": "Recipient",
+  "@reviewRecipient": {
+    "description": "Review row label"
+  },
+  "reviewParcel": "Parcel",
+  "@reviewParcel": {
+    "description": "Review row label"
+  },
+  "reviewNotes": "Notes",
+  "@reviewNotes": {
+    "description": "Review row label"
+  },
+  "reviewNextUpdate": "The fee from the company and sending your request arrive in the next update.",
+  "@reviewNextUpdate": {
+    "description": "Note on the review screen while sending is not built"
+  },
+  "editRequest": "Back to edit",
+  "@editRequest": {
+    "description": "Button on the review screen"
+  },
+  "roleCustomer": "Customer account",
+  "@roleCustomer": {
+    "description": "Profile: role line for a customer"
+  },
+  "driverContactNote": "To change your name or phone number, ask your company.",
+  "@driverContactNote": {
+    "description": "Profile: drivers' name and phone are managed by their company"
+  },
+  "vehicleTitle": "Vehicle",
+  "@vehicleTitle": {
+    "description": "Profile: driver's vehicle section heading"
+  },
+  "vehicleTypeLabel": "Vehicle type",
+  "@vehicleTypeLabel": {
+    "description": "Field and row label: kind of vehicle"
+  },
+  "vehicleTypeHint": "For example: motorbike or Probox",
+  "@vehicleTypeHint": {
+    "description": "Hint for the vehicle type field"
+  },
+  "plateLabel": "Plate number",
+  "@plateLabel": {
+    "description": "Field and row label: vehicle plate number"
+  },
+  "plateHint": "Leave empty if your vehicle has no plate.",
+  "@plateHint": {
+    "description": "Helper under the plate field"
+  },
+  "plateNotSet": "Not set",
+  "@plateNotSet": {
+    "description": "Shown when the driver has no plate number saved"
+  },
+  "vehicleLoading": "Loading your vehicle…",
+  "@vehicleLoading": {
+    "description": "Profile: vehicle details are loading"
+  },
+  "vehicleLoadFailed": "We couldn't load your vehicle.",
+  "@vehicleLoadFailed": {
+    "description": "Profile: vehicle details failed to load"
+  },
+  "editVehicle": "Edit vehicle",
+  "@editVehicle": {
+    "description": "Button and screen title to edit vehicle details"
+  },
+  "vehicleSaved": "Vehicle details saved.",
+  "@vehicleSaved": {
+    "description": "Snackbar after saving vehicle details"
+  },
+  "tooShort": "Too short: at least {min} characters.",
+  "@tooShort": {
+    "description": "Validation: text too short",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "logOutConfirmTitle": "Log out?",
+  "@logOutConfirmTitle": {
+    "description": "Title of the log-out confirmation dialog"
+  },
+  "logOutConfirmBody": "You will need your phone number and password to log in again.",
+  "@logOutConfirmBody": {
+    "description": "Body of the log-out confirmation dialog"
+  },
+  "navHistory": "History",
+  "@navHistory": {
+    "description": "Driver bottom navigation: delivery history tab"
+  },
+  "historyTitle": "Delivery history",
+  "@historyTitle": {
+    "description": "Driver history screen heading"
+  },
+  "searchLabel": "Search",
+  "@searchLabel": {
+    "description": "Label of the history search field"
+  },
+  "historySearchHint": "Tracking code, place or recipient",
+  "@historySearchHint": {
+    "description": "Hint in the history search field"
+  },
+  "filterAll": "All",
+  "@filterAll": {
+    "description": "Status filter chip showing every status"
+  },
+  "noMatches": "No deliveries match",
+  "@noMatches": {
+    "description": "History: nothing matches the filter or search"
+  },
+  "noMatchesBody": "Try another status or search.",
+  "@noMatchesBody": {
+    "description": "History: help when nothing matches"
+  },
+  "clearFilters": "Clear filters",
+  "@clearFilters": {
+    "description": "Button that removes the status filter and search"
+  },
+  "noDriverHistory": "No deliveries yet",
+  "@noDriverHistory": {
+    "description": "Driver history: empty state title"
+  },
+  "noDriverHistoryBody": "Deliveries assigned to you will be listed here.",
+  "@noDriverHistoryBody": {
+    "description": "Driver history: empty state body"
+  },
+  "historyLoadingMore": "Loading more…",
+  "@historyLoadingMore": {
+    "description": "History: the next page is loading"
+  },
+  "historyMoreFailed": "Couldn't load more deliveries.",
+  "@historyMoreFailed": {
+    "description": "History: the next page failed"
+  },
+  "historyEnd": "That's every delivery.",
+  "@historyEnd": {
+    "description": "History: shown under the last page"
+  },
+  "filterByStatus": "Filter by status",
+  "@filterByStatus": {
+    "description": "Accessibility label of the status filter chips"
+  },
+  "deliveryDetailTitle": "Delivery",
+  "@deliveryDetailTitle": {
+    "description": "Detail screen title"
+  },
+  "demoRecordBanner": "Demo record: sample data for the portfolio, not a real delivery.",
+  "@demoRecordBanner": {
+    "description": "Banner on demonstration deliveries"
+  },
+  "demoBadge": "Demo",
+  "@demoBadge": {
+    "description": "Short badge on demonstration deliveries"
+  },
+  "detailLoadFailed": "We couldn’t load this delivery.",
+  "@detailLoadFailed": {
+    "description": "Detail load error"
+  },
+  "progressTitle": "Progress",
+  "@progressTitle": {
+    "description": "Progress card title"
+  },
+  "deliveryCancelledBody": "This delivery was cancelled.",
+  "@deliveryCancelledBody": {
+    "description": "Shown for a cancelled delivery"
+  },
+  "deliveryFailedBody": "The driver could not deliver: {reason}",
+  "@deliveryFailedBody": {
+    "description": "Shown for a failed delivery",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveredBody": "Delivered. Thank you for using GAARSI.",
+  "@deliveredBody": {
+    "description": "Shown for a delivered delivery"
+  },
+  "driverTitle": "Driver",
+  "@driverTitle": {
+    "description": "Driver card title"
+  },
+  "noDriverYet": "Waiting for the company to assign a driver.",
+  "@noDriverYet": {
+    "description": "No driver yet"
+  },
+  "customerTitle": "Customer",
+  "@customerTitle": {
+    "description": "Customer card title for drivers"
+  },
+  "routeTitle": "Route",
+  "@routeTitle": {
+    "description": "Route card title"
+  },
+  "parcelTitle": "Parcel",
+  "@parcelTitle": {
+    "description": "Parcel card title"
+  },
+  "feeLabel": "Fee",
+  "@feeLabel": {
+    "description": "Fee label"
+  },
+  "cashOnDelivery": "Paid in cash on delivery",
+  "@cashOnDelivery": {
+    "description": "Payment method"
+  },
+  "distanceKm": "{km} km",
+  "@distanceKm": {
+    "description": "Distance",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineTitle": "Timeline",
+  "@timelineTitle": {
+    "description": "Timeline card title"
+  },
+  "timelineBy": "by {name}",
+  "@timelineBy": {
+    "description": "Who made a change",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineSystem": "automatically",
+  "@timelineSystem": {
+    "description": "A change made by GAARSI itself"
+  },
+  "timelineEmpty": "No changes yet.",
+  "@timelineEmpty": {
+    "description": "Empty timeline"
+  },
+  "cancelDelivery": "Cancel delivery",
+  "@cancelDelivery": {
+    "description": "Customer cancel button"
+  },
+  "cancelConfirmTitle": "Cancel this delivery?",
+  "@cancelConfirmTitle": {
+    "description": "Cancel dialog title"
+  },
+  "cancelConfirmBody": "The company and the driver are told straight away. This cannot be undone.",
+  "@cancelConfirmBody": {
+    "description": "Cancel dialog body"
+  },
+  "keepDelivery": "Keep it",
+  "@keepDelivery": {
+    "description": "Cancel dialog: keep"
+  },
+  "deliveryCancelledToast": "Delivery cancelled.",
+  "@deliveryCancelledToast": {
+    "description": "After cancelling"
+  },
+  "acceptJob": "Accept job",
+  "@acceptJob": {
+    "description": "Driver accept button"
+  },
+  "declineJob": "Decline",
+  "@declineJob": {
+    "description": "Driver decline button"
+  },
+  "declineConfirmTitle": "Decline this job?",
+  "@declineConfirmTitle": {
+    "description": "Decline dialog title"
+  },
+  "declineConfirmBody": "It goes back to your company to assign again.",
+  "@declineConfirmBody": {
+    "description": "Decline dialog body"
+  },
+  "markPickedUp": "I have the parcel",
+  "@markPickedUp": {
+    "description": "Driver: picked up"
+  },
+  "markInTransit": "Start the trip",
+  "@markInTransit": {
+    "description": "Driver: in transit"
+  },
+  "markDelivered": "Delivered",
+  "@markDelivered": {
+    "description": "Driver: delivered"
+  },
+  "markFailed": "Could not deliver",
+  "@markFailed": {
+    "description": "Driver: failed"
+  },
+  "receivedByTitle": "Who received the parcel?",
+  "@receivedByTitle": {
+    "description": "Delivered dialog title"
+  },
+  "receivedByLabel": "Name of the person (optional)",
+  "@receivedByLabel": {
+    "description": "Delivered dialog field"
+  },
+  "confirmDelivered": "Confirm delivery",
+  "@confirmDelivered": {
+    "description": "Delivered dialog confirm"
+  },
+  "failReasonTitle": "Why could it not be delivered?",
+  "@failReasonTitle": {
+    "description": "Failed dialog title"
+  },
+  "failReasonLabel": "Reason",
+  "@failReasonLabel": {
+    "description": "Failed dialog field"
+  },
+  "failReasonHint": "For example: nobody at the address",
+  "@failReasonHint": {
+    "description": "Failed dialog hint"
+  },
+  "confirmFailed": "Report failure",
+  "@confirmFailed": {
+    "description": "Failed dialog confirm"
+  },
+  "jobAccepted": "Job accepted. Head to the pickup.",
+  "@jobAccepted": {
+    "description": "After accepting"
+  },
+  "jobDeclined": "Job declined.",
+  "@jobDeclined": {
+    "description": "After declining"
+  },
+  "statusSaved": "Status updated.",
+  "@statusSaved": {
+    "description": "After a status change"
+  },
+  "errorStatusChanged": "This delivery has just changed. It has been refreshed.",
+  "@errorStatusChanged": {
+    "description": "Invalid transition error"
+  },
+  "errorNotFound": "This delivery could not be found.",
+  "@errorNotFound": {
+    "description": "Not found error"
+  },
+  "errorOutsideArea": "One of the places is outside the area GAARSI serves.",
+  "@errorOutsideArea": {
+    "description": "Outside service area"
+  },
+  "errorCompanyUnavailable": "This company is not taking deliveries right now. Choose another.",
+  "@errorCompanyUnavailable": {
+    "description": "Company not available"
+  },
+  "quoteLoading": "Working out the fee…",
+  "@quoteLoading": {
+    "description": "Quote loading"
+  },
+  "quoteFailed": "We couldn’t work out the fee.",
+  "@quoteFailed": {
+    "description": "Quote failed"
+  },
+  "sendRequest": "Send request",
+  "@sendRequest": {
+    "description": "Review: send button"
+  },
+  "requestSent": "Request sent. Tracking code {code}.",
+  "@requestSent": {
+    "description": "After sending",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPaymentNote": "You pay the driver in cash when the parcel arrives. The fee comes from the company’s prices.",
+  "@reviewPaymentNote": {
+    "description": "Review: payment note"
+  },
+  "placePinRequired": "Put a pin on the map or choose a saved place, so the fee can be worked out.",
+  "@placePinRequired": {
+    "description": "Validation: a pin is needed"
+  },
+  "trackingCodeLabel": "Tracking code",
+  "@trackingCodeLabel": {
+    "description": "Tracking code label"
+  },
+  "callLabel": "Phone",
+  "@callLabel": {
+    "description": "Phone label"
+  },
+  "liveUpdating": "Updates automatically",
+  "@liveUpdating": {
+    "description": "Small note that the screen refreshes"
+  },
+  "failReasonTooShort": "Write at least 3 characters.",
+  "@failReasonTooShort": {
+    "description": "Validation: failure reason too short"
+  },
+  "liveBadge": "Live",
+  "@liveBadge": {
+    "description": "Badge on the map while the driver's position is updating live"
+  },
+  "driverSeenAt": "Driver position at {time}",
+  "@driverSeenAt": {
+    "description": "Under the map: when the driver's position was last received",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingForDriverPosition": "Waiting for the driver's position",
+  "@waitingForDriverPosition": {
+    "description": "Under the map before the first driver position arrives"
+  },
+  "liveConnectionLost": "Live connection lost. Checking every 10 seconds.",
+  "@liveConnectionLost": {
+    "description": "Under the map while the socket is down and the app polls"
+  },
+  "driverOnMap": "Driver",
+  "@driverOnMap": {
+    "description": "Accessibility label of the driver's marker on the map"
+  },
+  "sharingOnTitle": "Sharing your location",
+  "@sharingOnTitle": {
+    "description": "Driver home card title while GPS is shared"
+  },
+  "sharingOnBody": "The customer of {code} and your company can see where you are until the delivery ends or you go offline.",
+  "@sharingOnBody": {
+    "description": "Driver home card body while GPS is shared",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingLastSent": "Last sent at {time}",
+  "@sharingLastSent": {
+    "description": "Driver home card: when the last position was sent",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingPermissionTitle": "Allow location to share your trip",
+  "@sharingPermissionTitle": {
+    "description": "Driver home card title when location permission is needed"
+  },
+  "sharingPermissionBody": "GAARSI uses your location only while you are online with an accepted delivery, so the customer and your company can follow it. Sharing stops when the delivery ends or you go offline.",
+  "@sharingPermissionBody": {
+    "description": "Driver home card: why location is needed (PRV-01)"
+  },
+  "allowLocation": "Allow location",
+  "@allowLocation": {
+    "description": "Button: asks for the location permission"
+  },
+  "sharingBlockedBody": "Location is blocked for GAARSI. Turn it on in Settings to share your trip.",
+  "@sharingBlockedBody": {
+    "description": "Driver home card when the permission was denied for good"
+  },
+  "openSettings": "Open settings",
+  "@openSettings": {
+    "description": "Button: opens the system settings"
+  },
+  "sharingServiceOffBody": "Your phone's location is turned off. Turn it on to share your trip.",
+  "@sharingServiceOffBody": {
+    "description": "Driver home card when the phone's location service is off"
+  },
+  "turnOnLocation": "Turn on location",
+  "@turnOnLocation": {
+    "description": "Button: opens the location settings"
+  }
+}

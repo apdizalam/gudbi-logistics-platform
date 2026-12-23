@@ -47,13 +47,14 @@ C:\Program Files\PostgreSQL\16\bin
 node scripts/setup-local-db.mjs
 ```
 
-It asks for the `postgres` password (hidden), creates `gaarsi_owner` with a generated password, creates both databases with PostGIS, and writes `DATABASE_URL` and `TEST_DATABASE_URL` into `.env`. Nothing secret is printed. It is safe to run again (it rotates the `gaarsi_owner` password). Then skip to step 6.
+It asks for the `postgres` password (hidden), creates `gaarsi_owner` (owns the tables, runs migrations) and `gaarsi_app` (the backend's runtime role: owns nothing, cannot change or delete audit entries) with generated passwords, creates both databases with PostGIS, and writes `DATABASE_URL`, `TEST_DATABASE_URL`, `APP_DATABASE_URL` and `TEST_APP_DATABASE_URL` into `.env`. Nothing secret is printed, even on errors. It is safe to run again (it rotates both passwords; restart the backend afterwards). Then skip to step 6.
 
 **Manually:** open **SQL Shell (psql)** or run `psql -U postgres`, then:
 
 ```sql
 -- Owner role used by migrations. Pick your own strong password.
 CREATE ROLE gaarsi_owner WITH LOGIN PASSWORD 'choose-a-strong-password';
+CREATE ROLE gaarsi_app WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD 'another-strong-password';
 
 CREATE DATABASE gaarsi_dev  OWNER gaarsi_owner;
 CREATE DATABASE gaarsi_test OWNER gaarsi_owner;
@@ -65,7 +66,7 @@ CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS postgis;
 ```
 
-PostGIS must be enabled here, as `postgres`: it is not a trusted extension, and `gaarsi_owner` is deliberately not a superuser. The first migration checks for it and stops with a clear message if it is missing. UUIDs use PostgreSQL's built-in `gen_random_uuid()`. The runtime role `gaarsi_app` (not the table owner, used with row-level security) is created by a later migration task.
+PostGIS must be enabled here, as `postgres`: it is not a trusted extension, and `gaarsi_owner` is deliberately not a superuser. The first migration checks for it and stops with a clear message if it is missing. UUIDs use PostgreSQL's built-in `gen_random_uuid()`. The runtime role `gaarsi_app` must exist before `pnpm db:migrate`: migration 004 grants it its privileges and stops with a clear message if it is missing.
 
 ## 5. Point the backend at the database
 

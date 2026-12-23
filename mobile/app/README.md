@@ -24,11 +24,16 @@ test/                       Widget and unit tests
 
 ## Prerequisites
 
-Flutter stable (3.50+), Android SDK at `C:\Android\Sdk`, emulator `gaarsi_pixel`.
+Flutter stable (3.50+), Android SDK at `C:\Android\Sdk`, emulator `gaarsi_galaxy_lite`
+(Android 15 Google APIs x86_64 without Play Store, 720×1560 at 280 dpi, 4 cores, hardware
+GPU). Its settings are in `C:\Android\avd\gaarsi_galaxy_lite.avd\config.ini`; keep
+`hw.gpu.mode = host`, because the `auto` mode picks software rendering on this laptop and
+makes the emulator freeze.
 
 ## Commands (run in `mobile/app`)
 
 ```powershell
+flutter emulators --launch gaarsi_galaxy_lite
 flutter pub get
 flutter analyze
 flutter test

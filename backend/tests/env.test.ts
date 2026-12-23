@@ -6,6 +6,7 @@ const secretB = 'b'.repeat(32);
 const validProd = {
   NODE_ENV: 'production',
   DATABASE_URL: 'postgresql://user:pass@localhost:5432/gaarsi',
+  APP_DATABASE_URL: 'postgresql://app:pass@localhost:5432/gaarsi',
   JWT_ACCESS_SECRET: secretA,
   JWT_REFRESH_SECRET: secretB,
 };
@@ -42,6 +43,14 @@ describe('loadConfig', () => {
     expect(config.LOG_LEVEL).toBeUndefined();
   });
 
+  it('reads TRUST_PROXY as a small whole number, 0 when unset or blank', () => {
+    expect(loadConfig({}).TRUST_PROXY).toBe(0);
+    expect(loadConfig({ TRUST_PROXY: '' }).TRUST_PROXY).toBe(0);
+    expect(loadConfig({ TRUST_PROXY: '1' }).TRUST_PROXY).toBe(1);
+    expect(() => loadConfig({ TRUST_PROXY: 'true' })).toThrow(ConfigError);
+    expect(() => loadConfig({ TRUST_PROXY: '99' })).toThrow(ConfigError);
+  });
+
   it('parses PORT and a comma-separated CORS list', () => {
     const config = loadConfig({
       PORT: '5000',
@@ -60,9 +69,16 @@ describe('loadConfig', () => {
     expect(problems).toEqual(
       expect.arrayContaining([
         'DATABASE_URL: is required in production',
+        'APP_DATABASE_URL: is required in production',
         'JWT_ACCESS_SECRET: is required in production',
         'JWT_REFRESH_SECRET: is required in production',
       ]),
+    );
+  });
+
+  it('refuses to run production as the table owner (RLS would not apply)', () => {
+    expect(problemsOf({ ...validProd, APP_DATABASE_URL: validProd.DATABASE_URL })).toContain(
+      'APP_DATABASE_URL: must use the app role, not the table owner of DATABASE_URL',
     );
   });
 

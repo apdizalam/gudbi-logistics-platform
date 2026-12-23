@@ -1,0 +1,8 @@
+/*
+ * Lets Tailwind CSS v4 find the class names used by @gaarsi/ui. Import it in an app's global
+ * CSS after Tailwind and the tokens:
+ *   @import 'tailwindcss';
+ *   @import '@gaarsi/ui-tokens/theme.css';
+ *   @import '@gaarsi/ui/styles.css';
+ */
+@source './src';
