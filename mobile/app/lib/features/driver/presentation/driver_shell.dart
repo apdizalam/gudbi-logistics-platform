@@ -55,7 +55,8 @@ class _DriverShellState extends ConsumerState<DriverShell> {
       key: const Key('driver-shell'),
       appBar: AppBar(
         title: Text(l10n.driverAppBar),
-        actions: const [LanguageMenuButton()],
+        // One language control per screen: Profile has its own switch.
+        actions: [if (_tab != 2) const LanguageMenuButton()],
       ),
       body: body,
       bottomNavigationBar: GudbiBottomNav(

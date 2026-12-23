@@ -7,6 +7,7 @@ import '../../../core/realtime/driver_position.dart';
 import '../../../core/network/api_errors.dart';
 import '../../auth/domain/auth_models.dart';
 import '../domain/delivery.dart';
+import '../domain/delivery_route.dart';
 
 /// The delivery endpoints shared by customers and drivers (doc 12, "Deliveries"). Every
 /// method throws [ApiException] on a backend or network error.
@@ -116,6 +117,18 @@ class DeliveriesRepository {
           options: bearer(accessToken),
         );
         return DriverPosition.fromJson(res.data?['location']);
+      });
+
+  /// FR-CUS-04: the road route, remaining distance and arrival estimate from the driver's
+  /// latest position, worked out on the server. Null when the answer cannot be read.
+  Future<DeliveryRoute?> route(String accessToken, String id) =>
+      _call(() async {
+        final res = await _dio.get<Map<String, dynamic>>(
+          '/api/v1/deliveries/$id/route',
+          options: bearer(accessToken)
+              .copyWith(receiveTimeout: const Duration(seconds: 10)),
+        );
+        return DeliveryRoute.fromJson(res.data?['route']);
       });
 }
 

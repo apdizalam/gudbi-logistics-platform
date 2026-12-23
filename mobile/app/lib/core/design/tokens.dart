@@ -52,6 +52,20 @@ abstract final class GudbiColors {
 
   /// Orange at low opacity: active-delivery highlights.
   static const orangeSurface = Color(0xFFFFEEDD);
+
+  // Brand scenes (onboarding, customer Home): the night sky of the scene artwork.
+  /// Behind the brand scenes; white text on it is 16.0:1.
+  static const night = Color(0xFF101F48);
+
+  /// Secondary text on [night] or [navy] (10.9:1 on night).
+  static const onNightMuted = Color(0xFFCBD6EC);
+
+  /// Inactive page marks on [night]; decoration only, never text.
+  static const onNightSubtle = Color(0xFF506086);
+
+  /// Hairlines and translucent fills on [night].
+  static const onNightLine = Color(0x33FFFFFF);
+  static const onNightFill = Color(0x18FFFFFF);
 }
 
 /// 4 px base spacing.
@@ -92,4 +106,16 @@ abstract final class GudbiMotion {
   static const fast = Duration(milliseconds: 120);
   static const base = Duration(milliseconds: 180);
   static const slow = Duration(milliseconds: 260);
+
+  /// Moving between onboarding pages and Home cards.
+  static const page = Duration(milliseconds: 360);
+
+  /// The vehicle gliding from one received position to the next.
+  static const vehicle = Duration(milliseconds: 900);
+
+  /// The camera following the vehicle.
+  static const camera = Duration(milliseconds: 700);
+
+  /// The one-time delivered celebration.
+  static const celebrate = Duration(milliseconds: 1550);
 }

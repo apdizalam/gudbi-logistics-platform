@@ -10,11 +10,11 @@ import '../../../core/map/gudbi_map.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/auth_models.dart';
 import '../../auth/presentation/widgets/auth_form.dart' show messageFor;
-import '../../../core/realtime/realtime.dart';
 import '../application/delivery_detail.dart';
-import '../application/live_tracking.dart';
 import '../domain/delivery.dart';
+import 'delivered_receipt.dart';
 import 'delivery_list.dart' show ListMessage;
+import 'live_tracking_map.dart';
 
 /// Money as the backend sends it: "3.50 USD".
 String formatFee(num amount, String currency) =>
@@ -34,6 +34,9 @@ class DeliveryDetailScreen extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
     final isDriver = auth is SignedIn && auth.user.role == AppRole.driver;
     final delivery = detail.value;
+    if (delivery != null && delivery.isActive) {
+      ref.read(deliveryCelebrationsProvider).sawActive(delivery.id);
+    }
     return Scaffold(
       key: const Key('delivery-detail'),
       appBar: AppBar(
@@ -108,9 +111,13 @@ class _Body extends ConsumerWidget {
         if (d.isDemo) ...[_DemoBanner(), gap],
         if (d.pickupPoint != null && d.dropoffPoint != null) ...[
           if (d.isTracked)
-            _LiveRouteMap(delivery: d)
+            LiveTrackingMap(key: ValueKey('live-${d.id}'), delivery: d)
           else
             _RouteMap(pickup: d.pickupPoint!, dropoff: d.dropoffPoint!),
+          gap,
+        ],
+        if (d.status == DeliveryStatus.delivered) ...[
+          _Receipt(key: ValueKey('receipt-${d.id}'), delivery: d),
           gap,
         ],
         _ProgressCard(delivery: d),
@@ -233,20 +240,13 @@ class _DemoBanner extends StatelessWidget {
   );
 }
 
-/// Pickup (navy pin) and destination (orange flag), framed together, with the driver's
-/// live position when there is one (FR-CUS-04).
+/// Pickup (navy pin) and destination (orange flag), framed together, before a driver is on
+/// the way. The dashed line only links the two places; it is not a route.
 class _RouteMap extends StatelessWidget {
-  const _RouteMap({
-    required this.pickup,
-    required this.dropoff,
-    this.driver,
-    this.live = false,
-  });
+  const _RouteMap({required this.pickup, required this.dropoff});
 
   final LatLng pickup;
   final LatLng dropoff;
-  final DriverPosition? driver;
-  final bool live;
 
   static Marker _marker(LatLng p, IconData icon, Color color) => Marker(
     point: p,
@@ -264,150 +264,38 @@ class _RouteMap extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) {
-    final driver = this.driver;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(GudbiRadius.lg),
-      child: SizedBox(
-        key: const Key('route-map'),
-        height: 240,
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: GudbiMap(
-                options: MapOptions(
-                  initialCameraFit: CameraFit.bounds(
-                    bounds: LatLngBounds.fromPoints([
-                      pickup,
-                      dropoff,
-                      ?driver?.point,
-                    ]),
-                    padding: const EdgeInsets.all(GudbiSpacing.xxxl),
-                    maxZoom: 16,
-                  ),
-                  interactionOptions: const InteractionOptions(
-                    flags: InteractiveFlag.drag | InteractiveFlag.pinchZoom,
-                  ),
-                ),
-                children: [
-                  PolylineLayer(
-                    polylines: [
-                      Polyline(
-                        points: [pickup, dropoff],
-                        color: GudbiColors.navy,
-                        strokeWidth: 3,
-                        pattern: StrokePattern.dashed(segments: const [10, 8]),
-                      ),
-                    ],
-                  ),
-                  MarkerLayer(
-                    markers: [
-                      _marker(pickup, LucideIcons.mapPin, GudbiColors.navy),
-                      _marker(
-                        dropoff,
-                        LucideIcons.flag,
-                        GudbiColors.orangeText,
-                      ),
-                    ],
-                  ),
-                  if (driver != null)
-                    // The marker glides to each new position instead of jumping.
-                    TweenAnimationBuilder<LatLng>(
-                      tween: _LatLngTween(end: driver.point),
-                      duration: const Duration(milliseconds: 900),
-                      curve: Curves.easeInOut,
-                      builder: (context, point, _) => MarkerLayer(
-                        markers: [
-                          Marker(
-                            key: const Key('driver-marker'),
-                            point: point,
-                            width: 44,
-                            height: 44,
-                            child: Semantics(
-                              label: context.l10n.driverOnMap,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: GudbiColors.navy,
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: GudbiColors.orange,
-                                    width: 3,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: GudbiColors.slate900.withValues(
-                                        alpha: 0.2,
-                                      ),
-                                      blurRadius: 6,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: const Icon(
-                                  LucideIcons.bike,
-                                  color: GudbiColors.white,
-                                  size: GudbiSizes.iconMedium,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            if (live)
-              Positioned(
-                top: GudbiSpacing.sm,
-                left: GudbiSpacing.sm,
-                child: _LiveBadge(key: const Key('live-badge')),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _LatLngTween extends Tween<LatLng> {
-  _LatLngTween({required LatLng end}) : super(begin: end, end: end);
-
-  @override
-  LatLng lerp(double t) => LatLng(
-    begin!.latitude + (end!.latitude - begin!.latitude) * t,
-    begin!.longitude + (end!.longitude - begin!.longitude) * t,
-  );
-}
-
-class _LiveBadge extends StatelessWidget {
-  const _LiveBadge({super.key});
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: GudbiColors.navy,
-      borderRadius: BorderRadius.circular(GudbiRadius.full),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: GudbiSpacing.sm,
-        vertical: GudbiSpacing.xs,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              color: GudbiColors.orange,
-              shape: BoxShape.circle,
-            ),
-            child: SizedBox(width: 8, height: 8),
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(GudbiRadius.lg),
+    child: SizedBox(
+      key: const Key('route-map'),
+      height: 240,
+      child: GudbiMap(
+        options: MapOptions(
+          initialCameraFit: CameraFit.bounds(
+            bounds: LatLngBounds.fromPoints([pickup, dropoff]),
+            padding: const EdgeInsets.all(GudbiSpacing.xxxl),
+            maxZoom: 16,
           ),
-          const SizedBox(width: GudbiSpacing.xs),
-          Text(
-            context.l10n.liveBadge,
-            style: GudbiTypography.caption.copyWith(color: GudbiColors.white),
+          interactionOptions: const InteractionOptions(
+            flags: InteractiveFlag.drag | InteractiveFlag.pinchZoom,
+          ),
+        ),
+        children: [
+          PolylineLayer(
+            polylines: [
+              Polyline(
+                points: [pickup, dropoff],
+                color: GudbiColors.navy,
+                strokeWidth: 3,
+                pattern: StrokePattern.dashed(segments: const [10, 8]),
+              ),
+            ],
+          ),
+          MarkerLayer(
+            markers: [
+              _marker(pickup, LucideIcons.mapPin, GudbiColors.navy),
+              _marker(dropoff, LucideIcons.flag, GudbiColors.orangeText),
+            ],
           ),
         ],
       ),
@@ -415,61 +303,27 @@ class _LiveBadge extends StatelessWidget {
   );
 }
 
-/// The route with the driver following it live, and a line on how fresh the position is.
-class _LiveRouteMap extends ConsumerWidget {
-  const _LiveRouteMap({required this.delivery});
+/// The delivered receipt. It celebrates only if this session saw the delivery active and the
+/// server then confirmed it delivered; reopened later, it is still.
+class _Receipt extends ConsumerStatefulWidget {
+  const _Receipt({super.key, required this.delivery});
 
   final Delivery delivery;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final position = ref.watch(liveTrackingProvider(delivery.id));
-    final connected = ref.watch(realtimeConnectedProvider).value ?? false;
-    final String caption;
-    if (!connected) {
-      caption = l10n.liveConnectionLost;
-    } else if (position == null) {
-      caption = l10n.waitingForDriverPosition;
-    } else {
-      caption = l10n.driverSeenAt(
-        MaterialLocalizations.of(context).formatTimeOfDay(
-          TimeOfDay.fromDateTime(position.recordedAt.toLocal()),
-        ),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _RouteMap(
-          pickup: delivery.pickupPoint!,
-          dropoff: delivery.dropoffPoint!,
-          driver: position,
-          live: connected && position != null,
-        ),
-        const SizedBox(height: GudbiSpacing.xs),
-        Row(
-          key: const Key('live-caption'),
-          children: [
-            Icon(
-              connected ? LucideIcons.radio : LucideIcons.wifiOff,
-              size: GudbiSizes.iconSmall,
-              color: connected ? GudbiColors.orangeText : GudbiColors.slate600,
-            ),
-            const SizedBox(width: GudbiSpacing.xs),
-            Expanded(
-              child: Text(
-                caption,
-                style: GudbiTypography.bodySmall.copyWith(
-                  color: GudbiColors.slate600,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
+  ConsumerState<_Receipt> createState() => _ReceiptState();
+}
+
+class _ReceiptState extends ConsumerState<_Receipt> {
+  late final bool _celebrate = ref
+      .read(deliveryCelebrationsProvider)
+      .shouldCelebrate(widget.delivery.id);
+
+  @override
+  Widget build(BuildContext context) => DeliveredReceipt(
+    destination: widget.delivery.dropoffText,
+    celebrate: _celebrate,
+  );
 }
 
 /// The status pill and a six-step bar (BR-01), or what ended the delivery.

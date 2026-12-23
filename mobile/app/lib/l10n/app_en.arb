@@ -506,10 +506,6 @@
   "@landmarkHint": {
     "description": "Example inside the landmark field"
   },
-  "placeRequired": "Pick a spot on the map, choose a saved place or describe the place.",
-  "@placeRequired": {
-    "description": "Validation: no pin and no description"
-  },
   "landmarkTooShort": "Describe the place in a few more words.",
   "@landmarkTooShort": {
     "description": "Validation: description too short"
@@ -656,10 +652,6 @@
   "reviewNotes": "Notes",
   "@reviewNotes": {
     "description": "Review row label"
-  },
-  "reviewNextUpdate": "The fee from the company and sending your request arrive in the next update.",
-  "@reviewNextUpdate": {
-    "description": "Note on the review screen while sending is not built"
   },
   "editRequest": "Back to edit",
   "@editRequest": {
@@ -925,7 +917,7 @@
   "@markInTransit": {
     "description": "Driver: in transit"
   },
-  "markDelivered": "Delivered",
+  "markDelivered": "Mark as delivered",
   "@markDelivered": {
     "description": "Driver: delivered"
   },
@@ -1018,14 +1010,6 @@
   "@placePinRequired": {
     "description": "Validation: a pin is needed"
   },
-  "trackingCodeLabel": "Tracking code",
-  "@trackingCodeLabel": {
-    "description": "Tracking code label"
-  },
-  "callLabel": "Phone",
-  "@callLabel": {
-    "description": "Phone label"
-  },
   "liveUpdating": "Updates automatically",
   "@liveUpdating": {
     "description": "Small note that the screen refreshes"
@@ -1047,11 +1031,11 @@
       }
     }
   },
-  "waitingForDriverPosition": "Waiting for the driver's position",
+  "waitingForDriverPosition": "Waiting for the driver’s first position",
   "@waitingForDriverPosition": {
     "description": "Under the map before the first driver position arrives"
   },
-  "liveConnectionLost": "Live connection lost. Checking every 10 seconds.",
+  "liveConnectionLost": "Live connection lost. Checking for updates every 10 seconds.",
   "@liveConnectionLost": {
     "description": "Under the map while the socket is down and the app polls"
   },
@@ -1108,5 +1092,238 @@
   "turnOnLocation": "Turn on location",
   "@turnOnLocation": {
     "description": "Button: opens the location settings"
+  },
+  "aboutGudbi": "About GUDBI",
+  "@aboutGudbi": {
+    "description": "Accessible name of the wordmark on onboarding, which opens the about sheet"
+  },
+  "aboutBody": "GUDBI is a delivery and logistics platform: customers request deliveries from registered delivery companies, and the companies’ drivers carry them out.",
+  "@aboutBody": {
+    "description": "What GUDBI is, in the about sheet on onboarding"
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Skips to the last onboarding page"
+  },
+  "onboardingSendTitle": "Request a delivery",
+  "@onboardingSendTitle": {
+    "description": "Onboarding page 1 title"
+  },
+  "onboardingSendBody": "Choose a delivery company, mark the pickup and the destination on the map, and send your request.",
+  "@onboardingSendBody": {
+    "description": "Onboarding page 1 text: what requesting involves"
+  },
+  "onboardingTrackTitle": "Follow it on the map",
+  "@onboardingTrackTitle": {
+    "description": "Onboarding page 2 title"
+  },
+  "onboardingTrackBody": "Once a driver accepts, see where they are whenever their location is shared, with the road distance left and an estimated arrival time.",
+  "@onboardingTrackBody": {
+    "description": "Onboarding page 2 text: live tracking, only while the driver shares their location"
+  },
+  "onboardingArrivalTitle": "Know when it’s delivered",
+  "@onboardingArrivalTitle": {
+    "description": "Onboarding page 3 title"
+  },
+  "onboardingArrivalBody": "When the driver confirms the handover in the app, your delivery shows as Delivered straight away.",
+  "@onboardingArrivalBody": {
+    "description": "Onboarding page 3 text: the delivered status is confirmed by the driver (no PIN or signature)"
+  },
+  "welcomeHaveAccount": "Already have an account?",
+  "@welcomeHaveAccount": {
+    "description": "Before the Log in link on onboarding; drivers log in with the account their company created"
+  },
+  "pageOf": "Page {current} of {total}",
+  "@pageOf": {
+    "description": "Screen-reader text for the page dots",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "greetingNoName": "Hello",
+  "@greetingNoName": {
+    "description": "Customer home greeting when the name is unknown"
+  },
+  "sendParcel": "Send a parcel",
+  "@sendParcel": {
+    "description": "Main action on the customer home: starts a delivery request"
+  },
+  "viewAll": "View all",
+  "@viewAll": {
+    "description": "Opens the Deliveries tab from the customer home"
+  },
+  "trackParcel": "Track parcel",
+  "@trackParcel": {
+    "description": "Action on a home card when the driver position can be followed"
+  },
+  "viewDetails": "View details",
+  "@viewDetails": {
+    "description": "Action on a home card before tracking starts"
+  },
+  "nextAssigned": "Assigned to a driver. Waiting for them to accept.",
+  "@nextAssigned": {
+    "description": "What happens next, status Assigned"
+  },
+  "nextAccepted": "The driver accepted and is heading to the pickup.",
+  "@nextAccepted": {
+    "description": "What happens next, status Accepted"
+  },
+  "nextPickedUp": "The driver has collected your parcel.",
+  "@nextPickedUp": {
+    "description": "What happens next, status Picked up"
+  },
+  "nextInTransit": "Your parcel is on its way to the recipient.",
+  "@nextInTransit": {
+    "description": "What happens next, status In transit"
+  },
+  "legToPickup": "Driver heading to the pickup",
+  "@legToPickup": {
+    "description": "Tracking panel heading before the parcel is collected"
+  },
+  "legToRecipient": "Parcel on its way to the recipient",
+  "@legToRecipient": {
+    "description": "Tracking panel heading after the parcel is collected"
+  },
+  "etaUnderMinute": "Under a minute",
+  "@etaUnderMinute": {
+    "description": "Estimated time left, less than one minute"
+  },
+  "etaMinutes": "{minutes} min",
+  "@etaMinutes": {
+    "description": "Estimated time left in minutes",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "etaHoursMinutes": "{hours} h {minutes} min",
+  "@etaHoursMinutes": {
+    "description": "Estimated time left over an hour",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remainingKm": "{km} km left by road",
+  "@remainingKm": {
+    "description": "Road distance left, kilometres with one decimal",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingM": "{metres} m left by road",
+  "@remainingM": {
+    "description": "Road distance left under 1 km",
+    "placeholders": {
+      "metres": {
+        "type": "int"
+      }
+    }
+  },
+  "arrivesAround": "Estimated arrival {time}",
+  "@arrivesAround": {
+    "description": "Clock time the driver should reach the stop",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "estimateNote": "Estimated from the road distance and typical speeds. Traffic and stops can change it.",
+  "@estimateNote": {
+    "description": "Explains that the arrival time is an estimate"
+  },
+  "legProgress": "{percent}% of this leg driven",
+  "@legProgress": {
+    "description": "Screen-reader text for the progress bar of the current leg",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updatedJustNow": "Driver position updated just now",
+  "@updatedJustNow": {
+    "description": "Freshness of the driver position, under 10 seconds"
+  },
+  "updatedSecondsAgo": "Driver position updated {seconds} s ago",
+  "@updatedSecondsAgo": {
+    "description": "Freshness of the driver position, in seconds",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "updatedMinutesAgo": "Driver position updated {minutes} min ago",
+  "@updatedMinutesAgo": {
+    "description": "Freshness of the driver position, in minutes",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "staleTitle": "No recent update from the driver",
+  "@staleTitle": {
+    "description": "Shown when the last position is over two minutes old"
+  },
+  "staleBody": "Last known position at {time}. The estimate returns when a new position arrives.",
+  "@staleBody": {
+    "description": "Explains that no estimate is shown from an old position",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "routingUnavailable": "An arrival estimate is not available right now. The driver’s position is still shown.",
+  "@routingUnavailable": {
+    "description": "Road routing is not available on the server"
+  },
+  "noRoadRoute": "No road route was found from the driver’s position, so there is no estimate.",
+  "@noRoadRoute": {
+    "description": "The driver or the stop is off the mapped roads"
+  },
+  "rerouted": "The driver took a different road. Route updated.",
+  "@rerouted": {
+    "description": "The route was recalculated after the driver left it"
+  },
+  "estimateRefreshFailed": "Could not refresh the estimate. Showing the last one.",
+  "@estimateRefreshFailed": {
+    "description": "A refresh of the estimate failed"
+  },
+  "cameraFollow": "Follow the driver",
+  "@cameraFollow": {
+    "description": "Map button: keep the driver in the centre"
+  },
+  "cameraOverview": "Show the whole route",
+  "@cameraOverview": {
+    "description": "Map button: fit the driver, the route and the stop"
+  },
+  "parcelDelivered": "Parcel delivered",
+  "@parcelDelivered": {
+    "description": "Title of the delivered receipt"
+  },
+  "deliveredTo": "Delivered to {place}",
+  "@deliveredTo": {
+    "description": "Delivered receipt: the destination",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -5,6 +5,7 @@ import { caller, callerOf } from '../deliveries/deliveries.routes.js';
 import { deliveryIdSchema } from '../deliveries/deliveries.schemas.js';
 import type { DeliveriesService } from '../deliveries/deliveries.service.js';
 import type { AuthService } from '../auth/auth.service.js';
+import type { DeliveryRouteService } from '../routing/delivery-route.js';
 import { locationSchema } from './tracking.schemas.js';
 import type { TrackingService } from './tracking.service.js';
 
@@ -16,6 +17,7 @@ export function createTrackingRouter(
   auth: AuthService,
   tracking: TrackingService,
   deliveries: DeliveriesService,
+  routes?: DeliveryRouteService,
 ): Router {
   const router = Router();
 
@@ -51,6 +53,28 @@ export function createTrackingRouter(
       );
     },
   );
+
+  // FR-CUS-04: the road route, remaining distance and arrival estimate from the driver's latest
+  // position to the next stop. Same access rules as the position itself.
+  if (routes)
+    router.get(
+      '/deliveries/:id/route',
+      requireAuth(auth),
+      caller('COMPANY_ADMIN', 'COMPANY_STAFF', 'DRIVER'),
+      async (req, res) => {
+        const id = validate(deliveryIdSchema, req.params.id);
+        const who = callerOf(req);
+        const delivery = await deliveries.get(who, id);
+        const latest = await tracking.latest(
+          who.kind === 'company'
+            ? { companyId: who.companyId, userId: who.userId }
+            : { userId: who.userId },
+          id,
+        );
+        res.set('cache-control', 'no-store');
+        res.json({ route: await routes.forDelivery(delivery, latest) });
+      },
+    );
 
   // FR-CMP-06: the company's live map.
   router.get(
