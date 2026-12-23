@@ -30,6 +30,8 @@ import {
   createPartnerRouter,
 } from './modules/integrations/integrations.routes.js';
 import type { IntegrationsService } from './modules/integrations/integrations.service.js';
+import { createGeocodingRouter } from './modules/geocoding/geocoding.routes.js';
+import type { GeocodingService } from './modules/geocoding/geocoding.service.js';
 import { createTrackingRouter } from './modules/tracking/tracking.routes.js';
 import type { TrackingService } from './modules/tracking/tracking.service.js';
 import type { DeliveryRouteService } from './modules/routing/delivery-route.js';
@@ -56,6 +58,8 @@ export interface AppDeps {
   tracking?: TrackingService;
   /** Road routes and arrival estimates for active deliveries (pgRouting). */
   routes?: DeliveryRouteService;
+  /** Address and landmark search with a cache (task 135). */
+  geocoding?: GeocodingService;
   /** Public company applications. */
   onboarding?: OnboardingService;
   /** Database pool for the Super Admin API (read-only platform queries). */
@@ -134,6 +138,8 @@ export function createApp(deps: AppDeps = {}): Express {
     if (deps.company && deps.drivers) {
       app.use('/api/v1/company', createCompanyRouter(deps.auth, deps.company, deps.drivers));
     }
+    if (deps.geocoding)
+      app.use('/api/v1/geocode', createGeocodingRouter(deps.auth, deps.geocoding, limits.geocode));
     if (deps.tracking && deps.deliveries)
       app.use(
         '/api/v1',

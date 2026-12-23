@@ -204,15 +204,15 @@ Priority: **M** = MVP must-have, **V2** = Version 2, **F** = future.
 
 ## 12. Privacy requirements
 
-| ID     | Requirement                                                                                                                     |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| PRV-01 | Location is collected only from drivers during active deliveries, with clear in-app explanation and OS permission               |
-| PRV-02 | Customers see only the driver location for their own active delivery; access ends when the delivery ends                        |
-| PRV-03 | Raw location points are kept for 30 days, then reduced to the delivery summary                                                  |
-| PRV-04 | Recipient phone numbers are visible only to the assigned driver and company staff                                               |
-| PRV-05 | No personal data (names, phone numbers) is sent to the AI provider; delivery context is passed as minimal, redacted facts       |
-| PRV-06 | Users can request account deletion; personal fields are anonymized while delivery records needed for company reporting are kept |
-| PRV-07 | A plain-language privacy notice in Somali and English                                                                           |
+| ID     | Requirement                                                                                                                                                               |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PRV-01 | Location is collected only from drivers during active deliveries, with clear in-app explanation and OS permission                                                         |
+| PRV-02 | Customers see only the driver location for their own active delivery; access ends when the delivery ends                                                                  |
+| PRV-03 | Raw location points are kept for 30 days at most, then reduced to the delivery summary. Demo: one history point a minute, kept 24 h (`LOCATION_RETENTION_HOURS`, 1–720 h) |
+| PRV-04 | Recipient phone numbers are visible only to the assigned driver and company staff                                                                                         |
+| PRV-05 | No personal data (names, phone numbers) is sent to the AI provider; delivery context is passed as minimal, redacted facts                                                 |
+| PRV-06 | Users can request account deletion; personal fields are anonymized while delivery records needed for company reporting are kept                                           |
+| PRV-07 | A plain-language privacy notice in Somali and English                                                                                                                     |
 
 ## 13. Performance requirements
 

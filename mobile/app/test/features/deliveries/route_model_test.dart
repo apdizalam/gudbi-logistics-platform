@@ -1,6 +1,6 @@
-import 'dart:math' as math;
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gudbi/core/map/route_geometry.dart';
+import 'package:gudbi/core/map/vehicle_kind.dart';
 import 'package:gudbi/core/realtime/driver_position.dart';
 import 'package:gudbi/features/deliveries/domain/delivery_route.dart';
 import 'package:gudbi/features/deliveries/presentation/live_tracking_map.dart';
@@ -130,20 +130,68 @@ void main() {
     });
   });
 
-  group('the van turns to the heading the phone reported', () {
-    test('north is up, east is right', () {
-      expect(headingToAngle(90), closeTo(0, 1e-9));
-      expect(headingToAngle(0), closeTo(-math.pi / 2, 1e-9));
-      expect(headingToAngle(180), closeTo(math.pi / 2, 1e-9));
+  group('the vehicle turns to the road and the heading', () {
+    test('bearings are clockwise from north', () {
+      const here = LatLng(9.94, 43.18);
+      expect(bearingDegrees(here, const LatLng(9.95, 43.18)), closeTo(0, .5));
+      expect(bearingDegrees(here, const LatLng(9.94, 43.19)), closeTo(90, .5));
+      expect(bearingDegrees(here, const LatLng(9.93, 43.18)), closeTo(180, .5));
+      expect(bearingDegrees(here, const LatLng(9.94, 43.17)), closeTo(270, .5));
     });
 
     test('distances between fixes decide glide or snap', () {
-      final m = metresBetween(
+      final near = metresBetween(
         const LatLng(9.94, 43.18),
         const LatLng(9.94, 43.182),
       );
-      expect(m, closeTo(219, 2));
-      expect(m > snapBeyondMetres, isTrue);
+      expect(near, closeTo(219, 2));
+      expect(near > snapBeyondMetres, isFalse);
+      final far = metresBetween(
+        const LatLng(9.94, 43.18),
+        const LatLng(9.94, 43.185),
+      );
+      expect(far > snapBeyondMetres, isTrue);
+    });
+
+    test('a road path places points on the road and trims what was driven', () {
+      final road = RoadPath(const [
+        LatLng(9.940, 43.180),
+        LatLng(9.940, 43.190),
+        LatLng(9.950, 43.190),
+      ]);
+      expect(road.length, closeTo(1097 + 1113, 10));
+      final fix = road.locate(const LatLng(9.9401, 43.185));
+      expect(fix.offset, closeTo(11, 2));
+      expect(fix.along, closeTo(548, 5));
+      expect(road.bearingAt(100), closeTo(90, .5));
+      expect(road.bearingAt(1500), closeTo(0, .5));
+      final ahead = road.remainingFrom(fix.along);
+      expect(ahead.first.longitude, closeTo(43.185, 1e-4));
+      expect(ahead.skip(1), road.points.skip(1));
+    });
+  });
+
+  group('the marker matches the vehicle on the driver profile', () {
+    test('free-text vehicle types in English and Somali', () {
+      expect(VehicleKind.fromLabel('Motorbike'), VehicleKind.motorcycle);
+      expect(VehicleKind.fromLabel('Mooto'), VehicleKind.motorcycle);
+      expect(
+        VehicleKind.fromLabel('Bajaj boxer motorcycle'),
+        VehicleKind.motorcycle,
+      );
+      expect(VehicleKind.fromLabel('Bicycle'), VehicleKind.bicycle);
+      expect(VehicleKind.fromLabel('Baaskiil'), VehicleKind.bicycle);
+      expect(VehicleKind.fromLabel('Toyota Vitz'), VehicleKind.car);
+      expect(VehicleKind.fromLabel('Car'), VehicleKind.car);
+      expect(VehicleKind.fromLabel('Toyota Hiace van'), VehicleKind.van);
+      expect(VehicleKind.fromLabel('Pickup truck'), VehicleKind.truck);
+      expect(VehicleKind.fromLabel('Isuzu lorry'), VehicleKind.truck);
+    });
+
+    test('anything unknown is not guessed', () {
+      expect(VehicleKind.fromLabel(null), VehicleKind.other);
+      expect(VehicleKind.fromLabel(''), VehicleKind.other);
+      expect(VehicleKind.fromLabel('Camel'), VehicleKind.other);
     });
   });
 

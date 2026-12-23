@@ -87,7 +87,7 @@ describe.skipIf(!url)('road routing (integration)', () => {
     }
 
     routing = createRoutingService(appPool);
-    tracking = createTrackingService(appPool, () => now);
+    tracking = createTrackingService(appPool, { clock: () => now });
     const deliveries = createDeliveriesService(appPool);
     app = createApp({
       auth: createAuthService(appPool, tokens),

@@ -32,18 +32,24 @@ describe.skipIf(!url)('database (integration, gudbi_test)', () => {
       (r) => r.name,
     );
 
-  it('applies all migrations, rolls them back, and re-applies them', async () => {
-    const up = await migrate(url!, 'up');
-    expect(up).toContain('1797292800000_enable-postgis');
-    expect(await applied()).toContain('1797292800000_enable-postgis');
+  // Runs every migration up, down and up again (DDL with a commit each): 3-4 s on an idle
+  // Windows laptop, over 5 s while an Android emulator loads the CPU. Measured 2026-12-20.
+  it(
+    'applies all migrations, rolls them back, and re-applies them',
+    { timeout: 30_000 },
+    async () => {
+      const up = await migrate(url!, 'up');
+      expect(up).toContain('1797292800000_enable-postgis');
+      expect(await applied()).toContain('1797292800000_enable-postgis');
 
-    const down = await migrate(url!, 'down', Infinity);
-    expect(down).toEqual([...up].reverse());
-    expect(await applied()).toEqual([]);
+      const down = await migrate(url!, 'down', Infinity);
+      expect(down).toEqual([...up].reverse());
+      expect(await applied()).toEqual([]);
 
-    expect(await migrate(url!, 'up')).toEqual(up);
-    expect(await migrate(url!, 'up')).toEqual([]); // idempotent: nothing left to run
-  });
+      expect(await migrate(url!, 'up')).toEqual(up);
+      expect(await migrate(url!, 'up')).toEqual([]); // idempotent: nothing left to run
+    },
+  );
 
   it('has PostGIS working with SRID 4326 geography', async () => {
     const { rows } = await pool.query<{ meters: number }>(

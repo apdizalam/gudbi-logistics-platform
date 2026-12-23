@@ -1,5 +1,9 @@
 // Live tracking (Phase 07): driver location ingest (BR-07, PRV-01, PERF-03), what customers and
-// companies may see of it (FR-CUS-04, FR-CMP-06, PRV-02) and the 30-day retention (PRV-03).
+// companies may see of it (FR-CUS-04, FR-CMP-06, PRV-02) and the retention (PRV-03).
+//
+// Storage (task 135): every accepted fix updates the driver's single latest record and goes
+// out live; location_points keeps at most one history point per interval, removed by purge()
+// after the retention period.
 import { EventEmitter } from 'node:events';
 import type pg from 'pg';
 import { withScope } from '../../db/scope.js';
@@ -60,7 +64,18 @@ export interface LiveDelivery {
 const tooFrequent = () =>
   new AppError(429, 'LOCATION_TOO_FREQUENT', 'Location updates are coming too fast');
 
-export function createTrackingService(pool: pg.Pool, clock: () => number = Date.now) {
+export interface TrackingOptions {
+  clock?: () => number;
+  /** At most one history point per delivery in this many seconds (default 60). */
+  historyIntervalS?: number;
+  /** History points older than this are removed by purge() (default 24, at most 720). */
+  retentionHours?: number;
+}
+
+export function createTrackingService(pool: pg.Pool, options: TrackingOptions = {}) {
+  const clock = options.clock ?? Date.now;
+  const historyIntervalS = options.historyIntervalS ?? 60;
+  const retentionHours = options.retentionHours ?? 24;
   const bus = new EventEmitter();
   bus.setMaxListeners(50);
   const lastAccepted = new Map<string, number>();
@@ -92,8 +107,11 @@ export function createTrackingService(pool: pg.Pool, clock: () => number = Date.
           driver_id: string;
           availability: string;
           status: string;
+          last_at: Date | null;
+          last_delivery: string | null;
         }>(
-          `SELECT dr.id AS driver_id, dr.availability, d.status
+          `SELECT dr.id AS driver_id, dr.availability, d.status,
+                  dr.last_location_at AS last_at, dr.last_location_delivery_id AS last_delivery
              FROM drivers dr
              JOIN company_members m ON m.company_id = dr.company_id AND m.user_id = dr.user_id
              LEFT JOIN deliveries d ON d.id = $2 AND d.driver_id = dr.id
@@ -111,21 +129,43 @@ export function createTrackingService(pool: pg.Pool, clock: () => number = Date.
           );
         const last = lastAccepted.get(row.driver_id);
         if (last !== undefined && now - last < MIN_INTERVAL_MS) throw tooFrequent();
-        // A fix older than one already stored for this delivery arrived late: it would move the
-        // driver backwards, so it is refused.
-        const newest = await db.query<{ at: Date | null }>(
-          `SELECT max(recorded_at) AS at FROM location_points WHERE delivery_id = $1 AND driver_id = $2`,
-          [input.deliveryId, row.driver_id],
-        );
-        const newestAt = newest.rows[0]?.at;
-        if (newestAt && recorded <= newestAt.getTime())
+        // A fix older than the one already stored for this delivery arrived late: it would move
+        // the driver backwards, so it is refused.
+        if (
+          row.last_delivery === input.deliveryId &&
+          row.last_at &&
+          recorded <= row.last_at.getTime()
+        )
           throw new AppError(409, 'LOCATION_OUT_OF_ORDER', 'A newer position is already stored');
         lastAccepted.set(row.driver_id, now);
         const at = new Date(recorded).toISOString();
+        // The driver's one latest record: read by the customer, the fleet map and assignment.
+        await db.query(
+          `UPDATE drivers
+              SET last_location = ST_SetSRID(ST_MakePoint($2, $1), 4326)::geography,
+                  last_location_at = $3, last_location_delivery_id = $4,
+                  last_heading = $5, last_speed = $6, last_accuracy_m = $7
+            WHERE id = $8 AND (last_location_at IS NULL OR last_location_at <= $3)`,
+          [
+            input.lat,
+            input.lng,
+            at,
+            input.deliveryId,
+            input.heading ?? null,
+            input.speed ?? null,
+            input.accuracy ?? null,
+            row.driver_id,
+          ],
+        );
+        // History: at most one point per interval for this delivery.
         await db.query(
           `INSERT INTO location_points (delivery_id, driver_id, company_id, point, accuracy_m, speed,
                                         heading, recorded_at)
-           VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($5, $4), 4326)::geography, $6, $7, $8, $9)`,
+           SELECT $1, $2, $3, ST_SetSRID(ST_MakePoint($5, $4), 4326)::geography, $6, $7, $8, $9
+            WHERE NOT EXISTS (
+              SELECT 1 FROM location_points
+               WHERE delivery_id = $1
+                 AND recorded_at > $9::timestamptz - make_interval(secs => $10))`,
           [
             input.deliveryId,
             row.driver_id,
@@ -136,15 +176,8 @@ export function createTrackingService(pool: pg.Pool, clock: () => number = Date.
             input.speed ?? null,
             input.heading ?? null,
             at,
+            historyIntervalS,
           ],
-        );
-        // The fleet map reads the latest position from the driver record.
-        await db.query(
-          `UPDATE drivers
-              SET last_location = ST_SetSRID(ST_MakePoint($2, $1), 4326)::geography,
-                  last_location_at = $3
-            WHERE id = $4 AND (last_location_at IS NULL OR last_location_at <= $3)`,
-          [input.lat, input.lng, at, row.driver_id],
         );
         return {
           deliveryId: input.deliveryId,
@@ -281,9 +314,12 @@ export function createTrackingService(pool: pg.Pool, clock: () => number = Date.
       });
     },
 
-    /** PRV-03: removes raw points older than 30 days. */
+    /** PRV-03: removes history points older than the retention period. */
     async purge(): Promise<number> {
-      const { rows } = await pool.query<{ n: number }>(`SELECT gudbi_purge_location_points() AS n`);
+      const { rows } = await pool.query<{ n: number }>(
+        `SELECT gudbi_purge_location_points(make_interval(hours => $1)) AS n`,
+        [retentionHours],
+      );
       return rows[0]?.n ?? 0;
     },
 

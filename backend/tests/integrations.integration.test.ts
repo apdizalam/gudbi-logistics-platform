@@ -94,6 +94,7 @@ describe.skipIf(!url)('company integrations (integration)', () => {
   let appPool: pg.Pool;
   let app: Express;
   let integrations: IntegrationsService;
+  const listening = new Set<Promise<unknown>>();
   let receiver: Server;
   let receiverUrl: string;
   /** What the receiver answers next, and what it got. */
@@ -108,7 +109,12 @@ describe.skipIf(!url)('company integrations (integration)', () => {
     appPool = createPool(testAppDatabaseUrl());
     const deliveries = createDeliveriesService(appPool);
     integrations = createIntegrationsService(appPool, { secretBox: box });
-    deliveries.onChange((c) => void integrations.onDeliveryChange(c));
+    // The listener queues after the commit, outside the request; tests wait for it to finish
+    // instead of guessing a delay (a fixed 100 ms was too short on a busy machine).
+    deliveries.onChange((c) => {
+      const queuing = integrations.onDeliveryChange(c).finally(() => listening.delete(queuing));
+      listening.add(queuing);
+    });
     app = createApp({
       auth: createAuthService(appPool, tokens),
       deliveries,
@@ -346,8 +352,7 @@ describe.skipIf(!url)('company integrations (integration)', () => {
         .set('Authorization', await bearer(c.staff))
         .send(order);
       expect(res.status).toBe(201);
-      // The listener queues after the commit, outside the request.
-      await new Promise((r) => setTimeout(r, 100));
+      await Promise.all([...listening]);
       return res.body.delivery as { id: string; trackingCode: string };
     }
 

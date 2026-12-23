@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gudbi/core/network/api_client.dart';
 import 'package:gudbi/features/auth/application/auth_controller.dart';
 import 'package:gudbi/features/auth/data/auth_repository.dart';
 import 'package:gudbi/features/auth/data/token_store.dart';
@@ -89,6 +90,48 @@ void main() {
     await auth.signOut();
 
     await tester.pump(const Duration(minutes: 30));
+    expect(app.repo.refreshCalls, 0);
+    expect(app.container.read(authControllerProvider), isA<SignedOut>());
+  });
+
+  // Found in the two-phone demo: the PC slept for hours, the renewal timer slept with it,
+  // and every live-tracking request came back 401 until the app was restarted.
+  testWidgets('a refused request renews the token at once, once per burst', (
+    tester,
+  ) async {
+    final app = signedInApp();
+    app.container.read(authControllerProvider);
+    await tester.pump();
+    await app.container
+        .read(authControllerProvider.notifier)
+        .signIn(customer().phone, password);
+    final signal = app.container.read(unauthorizedSignalProvider);
+    signal
+      ..ring()
+      ..ring()
+      ..ring();
+    await tester.pump();
+    expect(app.repo.refreshCalls, 1);
+    expect(app.container.read(authControllerProvider), isA<SignedIn>());
+
+    // Late refusals of requests sent with the old token do not renew again.
+    signal.ring();
+    await tester.pump();
+    expect(app.repo.refreshCalls, 1);
+
+    // The timer is reset from the new token: nothing more for another 13 minutes.
+    await tester.pump(const Duration(minutes: 12));
+    expect(app.repo.refreshCalls, 1);
+    await tester.pump(const Duration(minutes: 1, seconds: 1));
+    expect(app.repo.refreshCalls, 2);
+  });
+
+  testWidgets('a refusal while signed out does nothing', (tester) async {
+    final app = signedInApp();
+    app.container.read(authControllerProvider);
+    await tester.pump();
+    app.container.read(unauthorizedSignalProvider).ring();
+    await tester.pump();
     expect(app.repo.refreshCalls, 0);
     expect(app.container.read(authControllerProvider), isA<SignedOut>());
   });

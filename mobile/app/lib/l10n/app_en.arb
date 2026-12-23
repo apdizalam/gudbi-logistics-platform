@@ -1325,5 +1325,93 @@
         "type": "String"
       }
     }
+  },
+  "vehicleMotorcycle": "Motorcycle",
+  "@vehicleMotorcycle": {
+    "description": "Vehicle kind"
+  },
+  "vehicleBicycle": "Bicycle",
+  "@vehicleBicycle": {
+    "description": "Vehicle kind"
+  },
+  "vehicleCar": "Car",
+  "@vehicleCar": {
+    "description": "Vehicle kind"
+  },
+  "vehicleVan": "Van",
+  "@vehicleVan": {
+    "description": "Vehicle kind"
+  },
+  "vehicleTruck": "Truck",
+  "@vehicleTruck": {
+    "description": "Vehicle kind"
+  },
+  "vehicleOther": "Vehicle",
+  "@vehicleOther": {
+    "description": "Vehicle kind the app does not recognise"
+  },
+  "mapLoading": "Loading map…",
+  "@mapLoading": {
+    "description": "Note on the map while the first tiles load"
+  },
+  "mapTilesFailed": "The map could not load. Check the internet connection.",
+  "@mapTilesFailed": {
+    "description": "Map tiles failed and none loaded"
+  },
+  "mapTilesPartial": "Part of the map did not load",
+  "@mapTilesPartial": {
+    "description": "Some map tiles failed"
+  },
+  "mapZoomIn": "Zoom in",
+  "@mapZoomIn": {
+    "description": "Map button"
+  },
+  "mapZoomOut": "Zoom out",
+  "@mapZoomOut": {
+    "description": "Map button"
+  },
+  "mapFullScreen": "Full-screen map",
+  "@mapFullScreen": {
+    "description": "Map button: open the map full screen"
+  },
+  "mapCloseFullScreen": "Close the full-screen map",
+  "@mapCloseFullScreen": {
+    "description": "Map button: leave full screen"
+  },
+  "cameraFollowMe": "Follow my position",
+  "@cameraFollowMe": {
+    "description": "Map button on the driver's map: keep me in the centre"
+  },
+  "callAction": "Call",
+  "@callAction": {
+    "description": "Button: phone the driver or customer"
+  },
+  "messageAction": "Message",
+  "@messageAction": {
+    "description": "Button: text the driver or customer"
+  },
+  "contactFailed": "This phone cannot open calls or messages.",
+  "@contactFailed": {
+    "description": "The dialer or messages app could not open"
+  },
+  "sheetHandle": "Drag up for details",
+  "@sheetHandle": {
+    "description": "Accessibility label of the tracking sheet's handle"
+  },
+  "stepReassigned": "Assigned again to a driver",
+  "@stepReassigned": {
+    "description": "Timeline note: the delivery went back to pending and was assigned again"
+  },
+  "stepNotReached": "Not reached",
+  "@stepNotReached": {
+    "description": "Timeline: a step the delivery never reached because it ended"
+  },
+  "noTurnGuidance": "Follow the highlighted road. Turn-by-turn directions are not available yet.",
+  "@noTurnGuidance": {
+    "description": "Driver map: GUDBI does not have turn instructions"
+  },
+  "timelineAllEvents": "Full history",
+  "@timelineAllEvents": {
+    "description": "Expandable list of every recorded event of the delivery"
   }
 }

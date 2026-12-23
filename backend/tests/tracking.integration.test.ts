@@ -57,7 +57,7 @@ describe.skipIf(!url)('live tracking (integration)', () => {
     appPool = createPool(testAppDatabaseUrl());
     const auth = createAuthService(appPool, tokens);
     const deliveries = createDeliveriesService(appPool);
-    tracking = createTrackingService(appPool, () => now);
+    tracking = createTrackingService(appPool, { clock: () => now });
     app = createApp({
       auth,
       deliveries,
@@ -293,21 +293,110 @@ describe.skipIf(!url)('live tracking (integration)', () => {
       expect((await as(customer).get('/api/v1/company/live')).status).toBe(403);
     });
 
-    it('raw points older than 30 days are removed (PRV-03)', async () => {
+    it('keeps one latest record per driver and one history point a minute (task 135)', async () => {
+      const id = await assigned(fleet, customer);
+      const driver = as(fleet.driver.userId);
+      const history = async () =>
+        (
+          await pool.query(
+            `SELECT count(*)::int AS n FROM location_points WHERE delivery_id = $1`,
+            [id],
+          )
+        ).rows[0].n as number;
+      // Three fixes 5 s apart: all accepted and shown live, one history point.
+      for (let i = 0; i < 3; i++) {
+        if (i) now += 5_000;
+        const res = await driver.post('/api/v1/driver/location', fix(id, { lat: 9.94 + i / 1000 }));
+        expect(res.status).toBe(201);
+      }
+      expect(await history()).toBe(1);
+      const seen = await as(customer).get(`/api/v1/deliveries/${id}/location`);
+      expect(seen.body.location).toMatchObject({
+        lat: 9.942,
+        recordedAt: new Date(now).toISOString(),
+      });
+      const { rows } = await pool.query(
+        `SELECT last_location_delivery_id AS d, last_heading AS h, last_speed AS s,
+                last_accuracy_m AS a, last_location_at AS at
+           FROM drivers WHERE id = $1`,
+        [fleet.driver.id],
+      );
+      expect(rows[0]).toMatchObject({ d: id, h: 45, s: 6.5, a: 8 });
+      expect(rows[0].at.toISOString()).toBe(new Date(now).toISOString());
+      // A minute after the stored point, the next fix is kept as history.
+      now += 50_000;
+      expect((await driver.post('/api/v1/driver/location', fix(id))).status).toBe(201);
+      expect(await history()).toBe(2);
+      // A late fix older than the latest record is still refused.
+      now += 5_000;
+      const late = await driver.post(
+        '/api/v1/driver/location',
+        fix(id, { recordedAt: new Date(now - 30_000).toISOString() }),
+      );
+      expect(late.status).toBe(409);
+      expect(late.body.error.code).toBe('LOCATION_OUT_OF_ORDER');
+    });
+
+    it('history older than the retention period is removed; the delivery stays (PRV-03)', async () => {
       const id = await assigned(fleet, customer);
       await as(fleet.driver.userId).post('/api/v1/driver/location', fix(id));
-      await pool.query(
-        `INSERT INTO location_points (delivery_id, driver_id, company_id, point, recorded_at, created_at)
-         VALUES ($1, $2, $3, ST_MakePoint(43.18, 9.93)::geography, now() - interval '31 days',
-                 now() - interval '31 days')`,
-        [id, fleet.driver.id, fleet.id],
-      );
+      const old = async (hours: number) =>
+        pool.query(
+          `INSERT INTO location_points (delivery_id, driver_id, company_id, point, recorded_at, created_at)
+           VALUES ($1, $2, $3, ST_MakePoint(43.18, 9.93)::geography,
+                   now() - make_interval(hours => $4), now() - make_interval(hours => $4))`,
+          [id, fleet.driver.id, fleet.id, hours],
+        );
+      await old(25); // past the 24-hour default
+      await old(23); // still inside it
       expect(await tracking.purge()).toBeGreaterThanOrEqual(1);
       const { rows } = await pool.query(
         `SELECT count(*)::int AS n FROM location_points WHERE delivery_id = $1`,
         [id],
       );
-      expect(rows[0].n).toBe(1);
+      expect(rows[0].n).toBe(2);
+      // The delivery, its timeline and the driver's latest record are untouched.
+      expect((await pool.query(`SELECT 1 FROM deliveries WHERE id = $1`, [id])).rowCount).toBe(1);
+      expect(
+        (
+          await pool.query(
+            `SELECT count(*)::int AS n FROM delivery_events WHERE delivery_id = $1`,
+            [id],
+          )
+        ).rows[0].n,
+      ).toBeGreaterThan(0);
+      expect(
+        (await pool.query(`SELECT last_location_at FROM drivers WHERE id = $1`, [fleet.driver.id]))
+          .rows[0].last_location_at,
+      ).not.toBeNull();
+      // The retention is bounded: under 1 hour or over 30 days is refused by the database.
+      for (const bad of ['30 minutes', '31 days'])
+        await expect(
+          pool.query(`SELECT gudbi_purge_location_points($1::interval)`, [bad]),
+        ).rejects.toMatchObject({ code: '22023' });
+    });
+
+    it('the retention setting is configurable (LOCATION_RETENTION_HOURS)', async () => {
+      const id = await assigned(fleet, customer);
+      await as(fleet.driver.userId).post('/api/v1/driver/location', fix(id));
+      await pool.query(
+        `INSERT INTO location_points (delivery_id, driver_id, company_id, point, recorded_at, created_at)
+         VALUES ($1, $2, $3, ST_MakePoint(43.18, 9.93)::geography, now() - interval '3 days',
+                 now() - interval '3 days')`,
+        [id, fleet.driver.id, fleet.id],
+      );
+      const week = createTrackingService(appPool, { retentionHours: 7 * 24 });
+      await week.purge();
+      const count = async () =>
+        (
+          await pool.query(
+            `SELECT count(*)::int AS n FROM location_points WHERE delivery_id = $1`,
+            [id],
+          )
+        ).rows[0].n;
+      expect(await count()).toBe(2); // 3 days old, kept for a 7-day retention
+      await createTrackingService(appPool, { retentionHours: 48 }).purge();
+      expect(await count()).toBe(1);
     });
 
     it('the app role reads only its own company points (RLS)', async () => {

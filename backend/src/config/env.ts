@@ -53,9 +53,49 @@ const schema = z
     // Number of proxies in front of the API (0 = direct). Rate limits need the real client IP.
     TRUST_PROXY: z.preprocess(blankAsUnset, z.coerce.number().int().min(0).max(10).default(0)),
     GEMINI_API_KEY: optionalString,
+    // Road routing for estimates (task 135): self-hosted pgRouting (default), a self-hosted OSRM
+    // server, or none. The public OSRM demo server is refused: it would receive driver positions.
+    ROUTING_PROVIDER: z.preprocess(
+      blankAsUnset,
+      z.enum(['pgrouting', 'osrm', 'none']).default('pgrouting'),
+    ),
+    ROUTING_OSRM_URL: optionalString.pipe(
+      z
+        .url({ protocol: /^https?$/ })
+        .refine((u) => !/router\.project-osrm\.org/i.test(u), 'must be your own OSRM server')
+        .optional(),
+    ),
+    // Address and landmark search (task 135). Off by default: the app then asks for a map pin.
+    // Nominatim's usage policy requires an identifying User-Agent and at most 1 request a second.
+    GEOCODER: z.preprocess(blankAsUnset, z.enum(['nominatim', 'none']).default('none')),
+    GEOCODER_URL: optionalString.pipe(z.url({ protocol: /^https?$/ }).optional()),
+    GEOCODER_USER_AGENT: optionalString.pipe(z.string().min(8).max(200).optional()),
     WEBHOOK_ENCRYPTION_KEY: optionalString.pipe(secret.optional()),
+    // GPS storage (task 135). Live positions (every 5 s) always reach Socket.IO and the
+    // driver's latest record; the history keeps at most one point per interval and is removed
+    // after the retention period. Demo defaults: 60 s and 24 hours. PRV-03 caps it at 30 days.
+    LOCATION_HISTORY_INTERVAL_S: z.preprocess(
+      blankAsUnset,
+      z.coerce.number().int().min(5).max(3600).default(60),
+    ),
+    LOCATION_RETENTION_HOURS: z.preprocess(
+      blankAsUnset,
+      z.coerce.number().int().min(1).max(720).default(24),
+    ),
   })
   .superRefine((env, ctx) => {
+    if (env.ROUTING_PROVIDER === 'osrm' && !env.ROUTING_OSRM_URL)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['ROUTING_OSRM_URL'],
+        message: 'is required when ROUTING_PROVIDER is osrm',
+      });
+    if (env.GEOCODER === 'nominatim' && !env.GEOCODER_USER_AGENT)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['GEOCODER_USER_AGENT'],
+        message: 'is required when GEOCODER is nominatim (Nominatim usage policy)',
+      });
     // Production cannot start without a database or auth secrets.
     if (env.NODE_ENV !== 'production') return;
     for (const key of [

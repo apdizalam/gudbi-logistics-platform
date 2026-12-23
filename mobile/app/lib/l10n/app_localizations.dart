@@ -1822,6 +1822,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delivered to {place}'**
   String deliveredTo(String place);
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Motorcycle'**
+  String get vehicleMotorcycle;
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Bicycle'**
+  String get vehicleBicycle;
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Car'**
+  String get vehicleCar;
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Van'**
+  String get vehicleVan;
+
+  /// Vehicle kind
+  ///
+  /// In en, this message translates to:
+  /// **'Truck'**
+  String get vehicleTruck;
+
+  /// Vehicle kind the app does not recognise
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicleOther;
+
+  /// Note on the map while the first tiles load
+  ///
+  /// In en, this message translates to:
+  /// **'Loading map…'**
+  String get mapLoading;
+
+  /// Map tiles failed and none loaded
+  ///
+  /// In en, this message translates to:
+  /// **'The map could not load. Check the internet connection.'**
+  String get mapTilesFailed;
+
+  /// Some map tiles failed
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the map did not load'**
+  String get mapTilesPartial;
+
+  /// Map button
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomIn;
+
+  /// Map button
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOut;
+
+  /// Map button: open the map full screen
+  ///
+  /// In en, this message translates to:
+  /// **'Full-screen map'**
+  String get mapFullScreen;
+
+  /// Map button: leave full screen
+  ///
+  /// In en, this message translates to:
+  /// **'Close the full-screen map'**
+  String get mapCloseFullScreen;
+
+  /// Map button on the driver's map: keep me in the centre
+  ///
+  /// In en, this message translates to:
+  /// **'Follow my position'**
+  String get cameraFollowMe;
+
+  /// Button: phone the driver or customer
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callAction;
+
+  /// Button: text the driver or customer
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get messageAction;
+
+  /// The dialer or messages app could not open
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot open calls or messages.'**
+  String get contactFailed;
+
+  /// Accessibility label of the tracking sheet's handle
+  ///
+  /// In en, this message translates to:
+  /// **'Drag up for details'**
+  String get sheetHandle;
+
+  /// Timeline note: the delivery went back to pending and was assigned again
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned again to a driver'**
+  String get stepReassigned;
+
+  /// Timeline: a step the delivery never reached because it ended
+  ///
+  /// In en, this message translates to:
+  /// **'Not reached'**
+  String get stepNotReached;
+
+  /// Driver map: GUDBI does not have turn instructions
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the highlighted road. Turn-by-turn directions are not available yet.'**
+  String get noTurnGuidance;
+
+  /// Expandable list of every recorded event of the delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Full history'**
+  String get timelineAllEvents;
 }
 
 class _AppLocalizationsDelegate

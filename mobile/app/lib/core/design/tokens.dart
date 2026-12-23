@@ -66,6 +66,17 @@ abstract final class GudbiColors {
   /// Hairlines and translucent fills on [night].
   static const onNightLine = Color(0x33FFFFFF);
   static const onNightFill = Color(0x18FFFFFF);
+
+  // Maps
+  /// Behind the map tiles while they load: the land colour of the OSM style, so a tile
+  /// still on its way reads as quiet land rather than a broken grid.
+  static const mapLand = Color(0xFFF2EFE9);
+
+  /// The road already driven on a live map.
+  static const routeDriven = Color(0xFF94A3B8);
+
+  /// Soft shadow under map markers.
+  static const markerShadow = Color(0x330F172A);
 }
 
 /// 4 px base spacing.
@@ -110,8 +121,14 @@ abstract final class GudbiMotion {
   /// Moving between onboarding pages and Home cards.
   static const page = Duration(milliseconds: 360);
 
-  /// The vehicle gliding from one received position to the next.
+  /// The vehicle gliding from one received position to the next when the time between
+  /// them is unknown. Otherwise it glides for as long as the positions were apart (up to
+  /// [vehicleMax]), so it moves steadily instead of jumping and waiting.
   static const vehicle = Duration(milliseconds: 900);
+  static const vehicleMax = Duration(milliseconds: 6000);
+
+  /// One breath of a pulsing map marker or the current timeline step.
+  static const pulse = Duration(milliseconds: 1600);
 
   /// The camera following the vehicle.
   static const camera = Duration(milliseconds: 700);

@@ -14,6 +14,8 @@ export interface RateLimits {
   authPerIp: number;
   /** Every /api request per IP, per minute. */
   apiPerIp: number;
+  /** Address searches per signed-in user, per minute (task 135; the provider allows 1/s). */
+  geocodePerUser: number;
 }
 
 export const DEFAULT_RATE_LIMITS: RateLimits = {
@@ -22,6 +24,7 @@ export const DEFAULT_RATE_LIMITS: RateLimits = {
   registerPerIp: 20,
   authPerIp: 60,
   apiPerIp: 300,
+  geocodePerUser: 20,
 };
 
 const MINUTE = 60_000;
@@ -62,6 +65,8 @@ export function createRateLimiters(overrides: Partial<RateLimits> = {}) {
     ],
     register: limiter(l.registerPerIp, 60 * MINUTE, ipKey),
     auth: limiter(l.authPerIp, MINUTE, ipKey),
+    // After requireAuth: keyed by account so one user cannot use up the shared search budget.
+    geocode: limiter(l.geocodePerUser, MINUTE, (req) => req.auth?.userId ?? ipKey(req)),
   };
 }
 
