@@ -1,6 +1,10 @@
 # 14 · Testing & Quality Assurance
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Added test requirements: role tests proving customers cannot create deliveries; PIN brute-force and override audit tests; track-by-code second-factor and rate-limit tests; messaging room authorization; report metric fixtures and export content tests; payload tests proving no personal data reaches geocoders or external AI; AI fixture sets in Somali and English with measured accuracy; Playwright role-access matrix for the unified web app; smoke checklist on the hosted demo including Render cold start and socket reconnect; install test of the distributed APK on a real Android phone.
 
 > Rule: test evidence is recorded from actual runs (command, date, pass/fail counts, coverage). Results are never assumed or invented. A failing test keeps the task in Testing or Blocked.
 

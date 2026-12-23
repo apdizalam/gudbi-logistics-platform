@@ -1,6 +1,17 @@
 # 15 · Deployment Plan
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+Chosen demo hosting (nothing deployed yet). Replaces the "Demo hosting candidates" table below.
+
+- **Web:** one Vercel Hobby project for the unified Next.js app. Without a domain, path routing: /login, /register, /company, /admin, /download. With an owner-approved domain later: gudbi.example, admin., company., auth., download. through hostname middleware. Centralized auth; the backend enforces every permission, so opening another area's path or subdomain never grants access. No domain purchase without owner approval.
+- **Backend:** Render free web service (Node/Express/TS, REST, Socket.IO) with HTTPS/WSS, secrets in Render env vars, a health check, client reconnection and a visible "waking up" state for cold starts.
+- **Database:** Supabase Free (PostgreSQL + PostGIS), existing node-pg-migrate migrations, owner and runtime roles, RLS tenant isolation, append-only audit log, pg_dump backups with a tested restore. Local development stays on native Windows PostgreSQL.
+- **Mobile:** signed release APK through Firebase App Distribution (tester invite link) and GitHub Releases, Android install instructions on /download, isolated demo accounts with fictional data; Flutter Web evaluated. The Android release signing key is created only in this phase, after separate owner approval.
+- **Owner decisions (2026-12-20):** one Vercel project for all web areas; no domain or paid service; zero-cost MVP.
+- **Rules:** verify free-tier limits and commercial-use terms on the deploy date; no paid services, subscriptions, mapping APIs, SMS or automatic billing; no Docker or WSL. Limits and free alternatives: [18 Cost Planning](18-cost-planning.md). Tasks: 138, 107, 149.
 
 > Free-first. No paid plan is used without your approval. Free tiers change often, so provider limits are checked at deployment time (Phase 10) and recorded here with the date, not assumed now.
 

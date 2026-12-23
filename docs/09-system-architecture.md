@@ -1,6 +1,10 @@
 # 09 · System Architecture
 
-> Source of truth: Notion. Exported 2026-12-14.
+> Source of truth: Notion. Exported 2026-12-14; planning update 2026-12-20.
+
+## Update 2026-12-20
+
+(1) The Company and Super Admin dashboards become one Next.js application with shared auth and design system; sections by path now (/login, /register, /company, /admin, /download), hostname routing later if a domain is approved. The backend remains the only authority for roles and company isolation. (2) New backend services: geocoding proxy and routing provider interface; delivery verification (PIN, confirmation, proof storage); messaging over Socket.IO rooms per delivery; reports computed in PostgreSQL with PDF/Excel export; AI provider interface (Gemini free / Ollama) used only by the two AI features. (3) Delivery creation is a company-side operation only. (4) Demo deployment: Vercel (web), Render (API + WSS), Supabase (DB); see [15 Deployment Plan](15-deployment-plan.md).
 
 ## High-level architecture
 
