@@ -4,17 +4,15 @@
 
 ### Smart Deliveries. Real-Time Tracking.
 
-A multi-company delivery management and live GPS tracking platform, built first for **Borama, Somalia**.
+An **AI-powered logistics platform** combining intelligent delivery agents, centralized dispatch and live GPS tracking, built first for **Borama, Somaliland**.
 
-[![Backend CI](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/backend.yml/badge.svg?branch=main)](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/backend.yml)
-[![Web CI](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/web.yml)
-[![Mobile CI](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/mobile.yml/badge.svg?branch=main)](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/mobile.yml)
 
 ![Flutter](https://img.shields.io/badge/Flutter-mobile-172554?style=flat-square&logo=flutter&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-dashboards-172554?style=flat-square&logo=nextdotjs&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js%20%2B%20TypeScript-API-172554?style=flat-square&logo=nodedotjs&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL%20%2B%20PostGIS-database-172554?style=flat-square&logo=postgresql&logoColor=white)
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-real--time-172554?style=flat-square&logo=socketdotio&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-AI-172554?style=flat-square&logo=googlegemini&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in%20active%20development-FF8A24?style=flat-square)
 
 [Overview](#project-overview) · [Showcase](#application-showcase) · [Features](#core-features) · [Architecture](#system-architecture) · [Getting started](#getting-started) · [Status](#development-status)
@@ -24,6 +22,8 @@ A multi-company delivery management and live GPS tracking platform, built first 
 ---
 
 ## Project Overview
+
+GUDBI is an AI-powered multi-company logistics platform designed for businesses in Borama, Somaliland. Its core differentiator is the integration of specialized AI agents into delivery operations, combining intelligent address interpretation and automated delivery preparation with real-time GPS tracking and centralized dispatch.
 
 GUDBI is a delivery management and real-time tracking platform for businesses. It is **not a marketplace**: GUDBI does not sell products or take orders. A shop or delivery company receives an order through its usual channels (in person, by phone, WhatsApp or its own website) and uses GUDBI to run the delivery from dispatch to hand-over.
 
@@ -37,8 +37,6 @@ The platform has four kinds of user:
 | **Super Admin**         | Super Admin Dashboard (separate web) | Approves and suspends companies, manages platform users and configuration    |
 
 Every client talks to one Node.js backend that owns identity, roles and company isolation, and stores everything in PostgreSQL with PostGIS. Live positions travel over Socket.IO, and road routes and ETAs are computed by pgRouting on an OpenStreetMap road network of Borama.
-
-GUDBI is an AI-powered multi-company logistics platform designed for businesses in Borama, Somalia. Its core differentiator is the integration of specialized AI agents into delivery operations, combining intelligent address interpretation and automated delivery preparation with real-time GPS tracking and centralized dispatch.
 
 The project is a software engineering portfolio project, started in December 2026. It is planned and tracked in Notion, with requirements, architecture and decisions exported to [`docs/`](docs/).
 
