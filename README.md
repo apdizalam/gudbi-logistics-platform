@@ -221,41 +221,41 @@ All services are chosen to keep development and the demo at zero monthly cost. T
 ## System Architecture
 
 ```mermaid
-flowchart LR
-  subgraph Clients
-    APP["Flutter app<br/>Customer + Driver"]
-    CD["Company Dashboard<br/>Next.js"]
-    SAD["Super Admin Dashboard<br/>Next.js"]
-    PS["Partner system<br/>API key"]
-  end
+flowchart TB
+  APP["Flutter app<br/>Customer + Driver"]
+  CD["Company Dashboard<br/>Next.js"]
+  SAD["Super Admin Dashboard<br/>Next.js"]
+  PS["Partner system<br/>company API key"]
+
   subgraph API["Backend · Node.js + Express + TypeScript"]
-    HTTP["HTTP layer<br/>Helmet · CORS · rate limits"]
-    AUTH["Auth, roles and<br/>company context"]
+    HTTP["REST API<br/>auth · roles · company context"]
+    RT["Socket.IO<br/>delivery and company rooms"]
     MOD["Domain modules<br/>deliveries · drivers · companies<br/>reports · integrations · audit"]
-    RT["Socket.IO server"]
-    GEO["Routing and geocoding<br/>provider interfaces"]
-    AI["AI service<br/>(planned)"]
+    GEO["Routing and geocoding"]
+    AI["AI service (planned)"]
   end
+
   DB[("PostgreSQL<br/>PostGIS · pgRouting")]
-  OSM["OpenStreetMap tiles"]
   NOM["Nominatim"]
-  LLM["LLM provider<br/>(planned)"]
+  LLM["LLM provider (planned)"]
+  OSM["OpenStreetMap tiles"]
+
   APP -- REST --> HTTP
   CD -- REST --> HTTP
   SAD -- REST --> HTTP
   PS -- REST --> HTTP
-  HTTP --> AUTH --> MOD
-  APP <-. WebSocket .-> RT
-  CD <-. WebSocket .-> RT
-  RT --> AUTH
+  APP <-- live GPS --> RT
+  CD <-- fleet map --> RT
+  HTTP --> MOD
+  RT --> MOD
   MOD --> DB
-  RT --> DB
-  MOD --> GEO --> DB
+  MOD --> GEO
+  GEO --> DB
   GEO --> NOM
   MOD -. signed webhooks .-> PS
   MOD -.-> AI -.-> LLM
-  APP --> OSM
-  CD --> OSM
+  APP -. tiles .-> OSM
+  CD -. tiles .-> OSM
 ```
 
 - **The backend is the only authority.** Every REST request and socket event is authenticated, and the user's role and company membership are loaded from the database; company IDs sent by a client are never trusted. The API connects as a restricted database role, so PostgreSQL row-level security enforces company isolation as a second layer.
