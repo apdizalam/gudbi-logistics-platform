@@ -38,6 +38,8 @@ The platform has four kinds of user:
 
 Every client talks to one Node.js backend that owns identity, roles and company isolation, and stores everything in PostgreSQL with PostGIS. Live positions travel over Socket.IO, and road routes and ETAs are computed by pgRouting on an OpenStreetMap road network of Borama.
 
+GUDBI also plans to integrate AI to solve two local delivery challenges: understanding informal Somali landmark-based addresses and turning customer order messages into structured delivery drafts, reducing manual work and address errors.
+
 The project is a software engineering portfolio project, started in December 2026. It is planned and tracked in Notion, with requirements, architecture and decisions exported to [`docs/`](docs/).
 
 ## Problem Statement
@@ -65,6 +67,8 @@ GUDBI connects everyone involved in a delivery through one secure, multi-tenant 
 6. **The Super Admin** approves companies before they can operate and oversees the platform.
 
 The backend validates every status change against a strict lifecycle (`PENDING → ASSIGNED → ACCEPTED → PICKED_UP → IN_TRANSIT → DELIVERED`, with `FAILED` and `CANCELLED`), records it as an event and pushes it to everyone authorized to see it.
+
+**Planned AI integration.** The Smart Address Assistant will interpret Somali landmark-based directions and suggest a location for human confirmation. The AI Delivery Creation Agent will convert pasted customer order messages into structured delivery drafts for staff review, reducing repetitive data entry and mistakes. Both features are planned; manual workflows remain available.
 
 > **Business model update (2026-12-20).** The official model is now company-created deliveries only. The current mobile app still contains the earlier customer delivery-request flow; moving creation entirely to companies is planned (task 136). See [Development Status](#development-status).
 
