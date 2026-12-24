@@ -1,0 +1,50 @@
+name: App screens preview
+
+# Test-preview renders of the mobile app screens (headless flutter_test, no emulator).
+# Runs only on the preview/app-screens branch; this branch is not meant to be merged.
+on:
+  push:
+    branches: [preview/app-screens]
+    paths-ignore: ['mobile/app/test/screenshots/shots/**']
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: mobile/app
+
+jobs:
+  screens:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Road line for the preview (OSRM public demo, one request)
+        continue-on-error: true
+        run: >
+          curl -fsS -m 20 -A "GUDBI-screens-preview/1.0 (github.com/apdizalam/gudbi-logistics-platform)"
+          "https://router.project-osrm.org/route/v1/driving/43.1828,9.9361;43.2020,9.9530?overview=full&geometries=geojson"
+          -o test/screenshots/route.json
+      - name: Render screens
+        run: flutter test --update-goldens --tags screenshots test/screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-screens
+          path: mobile/app/test/screenshots/shots
+          retention-days: 14
+      - name: Commit the renders to this preview branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f test/screenshots/shots
+          git commit -m "chore(preview): app screen test renders" || echo "no changes"
+          git push
