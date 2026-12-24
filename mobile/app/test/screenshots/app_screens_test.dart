@@ -156,7 +156,10 @@ Future<void> _launch(
 }
 
 Future<void> _tap(WidgetTester tester, String key, {int rounds = 5}) async {
-  await tester.tap(find.byKey(Key(key)).first);
+  final target = find.byKey(Key(key)).first;
+  await tester.ensureVisible(target);
+  await tester.pump(const Duration(milliseconds: 400));
+  await tester.tap(target);
   await _settle(tester, rounds: rounds);
 }
 
@@ -286,6 +289,15 @@ FakeDeliveriesRepository _store(String status) {
 }
 
 void main() {
+  setUp(() {
+    // flutter_map's tile cache asks for a cache folder; give it a temporary one.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (call) async => Directory.systemTemp.createTempSync('gudbi').path,
+        );
+  });
+
   setUpAll(() async {
     _readRoad();
     const dir = 'test/screenshots/fonts';
