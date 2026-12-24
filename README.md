@@ -38,6 +38,8 @@ The platform has four kinds of user:
 
 Every client talks to one Node.js backend that owns identity, roles and company isolation, and stores everything in PostgreSQL with PostGIS. Live positions travel over Socket.IO, and road routes and ETAs are computed by pgRouting on an OpenStreetMap road network of Borama.
 
+GUDBI plans to integrate Google Gemini to help interpret informal Somali addresses and convert customer messages into structured delivery drafts, reducing manual entry and address errors.
+
 The project is a software engineering portfolio project, started in December 2026. It is planned and tracked in Notion, with requirements, architecture and decisions exported to [`docs/`](docs/).
 
 ## Problem Statement
@@ -65,6 +67,8 @@ GUDBI connects everyone involved in a delivery through one secure, multi-tenant 
 6. **The Super Admin** approves companies before they can operate and oversees the platform.
 
 The backend validates every status change against a strict lifecycle (`PENDING → ASSIGNED → ACCEPTED → PICKED_UP → IN_TRANSIT → DELIVERED`, with `FAILED` and `CANCELLED`), records it as an event and pushes it to everyone authorized to see it.
+
+**Planned AI integration:** A Gemini-based Smart Address Assistant will suggest locations from Somali landmark descriptions for human confirmation. The AI Delivery Creation Agent will prepare delivery drafts from customer messages for staff review, reducing repetitive work and errors.
 
 > **Business model update (2026-12-20).** The official model is now company-created deliveries only. The current mobile app still contains the earlier customer delivery-request flow; moving creation entirely to companies is planned (task 136). See [Development Status](#development-status).
 
@@ -201,7 +205,7 @@ GUDBI's MVP includes exactly two AI features, each aimed at a specific source of
 
 **02 · AI Delivery Creation Agent.** Company staff often receive orders as WhatsApp messages. "Create with AI" in the Company Dashboard will read pasted text first, and later voice notes and invoice or receipt images, and fill in the delivery form. Nothing is created until a staff member reviews and confirms the form.
 
-Design rules for both: AI runs only on the backend behind a replaceable provider interface (Gemini free tier and a local Ollama model are being evaluated), API keys never reach a client, personal data is not sent to the model, the AI never invents statuses, locations or amounts, and every failure falls back to the manual flow. A dedicated AI safety test suite is planned.
+Design rules for both: AI runs only on the backend behind a replaceable provider interface (Google Gemini is the selected planned provider; a local Ollama model remains an alternative under evaluation), API keys never reach a client, personal data is not sent to the model, the AI never invents statuses, locations or amounts, and every failure falls back to the manual flow. A dedicated AI safety test suite is planned.
 
 ## Technology Stack
 
@@ -213,7 +217,7 @@ Design rules for both: AI runs only on the backend behind a replaceable provider
 | **Database and geospatial** | PostgreSQL 16, PostGIS 3, pgRouting, node-pg-migrate (plain SQL migrations), row-level security                                                                             |
 | **Real-time communication** | Socket.IO with authorized rooms per company and per delivery; REST polling as fallback                                                                                      |
 | **Maps and routing**        | OpenStreetMap tiles and data, pgRouting road routing (default), optional self-hosted OSRM adapter, Nominatim geocoding via a backend proxy                                  |
-| **AI and LLM integration**  | Planned: backend AI provider interface; Gemini (free tier) and Ollama under evaluation                                                                                      |
+| **AI and LLM integration**  | Planned: backend AI provider interface; Google Gemini (planned); Ollama under evaluation                                                                                      |
 | **Testing and deployment**  | Vitest, Supertest, flutter_test, Playwright, ESLint, Prettier, `flutter analyze`, GitHub Actions; planned free hosting: Vercel, Render, Supabase, Firebase App Distribution |
 
 All services are chosen to keep development and the demo at zero monthly cost. The project does not use Docker; PostgreSQL runs natively.
