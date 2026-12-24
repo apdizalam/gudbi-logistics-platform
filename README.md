@@ -70,7 +70,7 @@ The backend validates every status change against a strict lifecycle (`PENDING â
 
 ## Application Showcase
 
-> **About these images.** The five images below are **design concept mockups** of the GUDBI mobile app, prepared for presentation. They are not screenshots of the running app and use fictional demo data. They show the intended look and journey; a few elements in them (in-app chat, social sign-in, the notification bell) are not implemented, as noted under each image.
+> The following design previews illustrate the intended GUDBI experience using sample data. They are not live production screenshots. Planned features are identified below.
 
 ### 1. Brand and launch screen
 
@@ -78,7 +78,7 @@ The backend validates every status change against a strict lifecycle (`PENDING â
   <img src="docs/assets/screenshots/01-splash-screen-concept.png" alt="GUDBI launch screen concept: the white GUDBI wordmark on a navy background, underlined by an orange route line that ends in a location pin, shown on a phone" width="360">
 </p>
 
-The launch screen introduces GUDBI's visual identity: a navy base, the white wordmark and an orange route line running from a starting point to a destination pin. The same line, a journey from pickup to drop-off, is the brand's core idea, and it returns throughout the app in routes, progress bars and markers. Navy (`#172554`) and orange (`#FF8A24`) are the official brand colours, defined once as design tokens and shared by the Flutter app and both web dashboards.
+GUDBI's launch screen introduces its navy and orange identity. The route and location pin represent the journey from pickup to delivery.
 
 ### 2. Onboarding in Somali
 
@@ -86,7 +86,7 @@ The launch screen introduces GUDBI's visual identity: a navy base, the white wor
   <img src="docs/assets/screenshots/02-onboarding-somali-concept.jpg" alt="Four phone screens in Somali: the GUDBI splash screen, then three onboarding pages titled Dir xirmadaada, La soco safarka and Hubi inay gaadhay, each with an illustration and an orange button" width="100%">
 </p>
 
-First-time users see three short onboarding pages that explain the whole service before they sign in: **send** a parcel (_Dir xirmadaada_), **follow** its journey on the map (_La soco safarka_) and **confirm** it arrived (_Hubi inay gaadhay_). The screens are shown in Somali, the first language of GUDBI's users; every string in the app is available in Somali and English, and the language can be changed at any time from the top bar or the profile. Users can skip onboarding or go straight to log in.
+Three Somali onboarding screens introduce sending, tracking and confirming a parcel. The app supports Somali and English.
 
 ### 3. From onboarding to the customer home
 
@@ -94,7 +94,7 @@ First-time users see three short onboarding pages that explain the whole service
   <img src="docs/assets/screenshots/03-onboarding-to-home-concept.jpg" alt="Five phone screens showing the full first-run sequence in Somali, ending on the customer home screen with the greeting Salaan, Aamina, a new delivery button and an active delivery card" width="100%">
 </p>
 
-This sequence continues the first-run experience to the place customers return to every day: the home screen. After signing in, the customer is greeted by name and sees their active deliveries as cards with the tracking code, company, pickup, destination and current status, plus a button to open live tracking. The bottom navigation gives one-tap access to Home, Deliveries (full history with search and status filters) and Profile.
+The first-run journey leads to the customer home, where active deliveries, tracking codes and delivery status are accessible.
 
 ### 4. Home and live tracking
 
@@ -102,9 +102,9 @@ This sequence continues the first-run experience to the place customers return t
   <img src="docs/assets/screenshots/04-home-and-live-tracking-concept.png" alt="Two phone screens: the customer home with an in-transit delivery from Borama Regional Hospital to Sheikh Abdirahman School, and the live tracking map with a motorbike on an orange road route, 10 minutes and 5.3 km left, estimated arrival 8:10 AM" width="100%">
 </p>
 
-Live tracking is the centre of GUDBI. Opening an in-transit delivery shows a map-first screen built on OpenStreetMap: the driver's motorbike marker turns with its heading, the road route ahead is drawn from the backend's pgRouting answer (never a straight line), and the pickup becomes a green check once the parcel is collected. The sheet below gives the time left, the remaining road distance, the estimated arrival time and how recently the driver's position was updated, so a stale position is never presented as live. Map controls zoom, re-centre on the driver, fit the whole route or open a full-screen map.
+The tracking experience combines live GPS, road-based routing, remaining distance, estimated arrival and delivery progress. The illustrated dark map is a design concept; the app uses OpenStreetMap data.
 
-_Not yet implemented in this mockup:_ the Chat tab (in-app messaging is planned, task 145) and the notification bell.
+Chat and notifications shown in this concept are not yet implemented.
 
 ### 5. The complete customer and driver journey
 
@@ -112,12 +112,9 @@ _Not yet implemented in this mockup:_ the Chat tab (in-app messaging is planned,
   <img src="docs/assets/screenshots/05-customer-and-driver-journey-concept.png" alt="Overview board of sixteen numbered GUDBI screens: the customer flow from splash, onboarding, login and registration to home, choosing a company, pickup and destination, delivery details, live tracking, delivery status and chat, and the driver flow from company account login to the driver dashboard and profile" width="100%">
 </p>
 
-This overview places every main screen on one board. The **customer flow** runs from opening the app through onboarding, registration or login, to following a delivery live and seeing its completed timeline. The **driver flow** shows that drivers sign in with an account issued by their company, see their assignments, pick up the parcel, update its status and complete the delivery.
+The complete design journey connects onboarding, authentication, delivery tracking and driver assignments. Drivers sign in using company-issued accounts; they cannot register independently.
 
-How this board relates to the current product:
-
-- Screens 08â€“10 (choose a company, pickup and destination, delivery details) show the customer delivery request, which exists in the app today but is being replaced by company-created deliveries (task 136).
-- Screen 13 (chat) is planned (task 145). The Google and Apple buttons on the login screen are a design idea, not a planned feature; login uses phone number and password.
+The customer delivery-request screens represent the earlier workflow. Company-only creation, chat and call functionality are planned. Google and Apple sign-in are not implemented.
 
 ## Core Features
 
@@ -207,14 +204,14 @@ Design rules for both: AI runs only on the backend behind a replaceable provider
 
 | Category                    | Technologies                                                                                                                                                                |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Mobile application**      | Flutter (stable 3.50), Dart, Riverpod, GoRouter, Dio, flutter_map, Geolocator, socket_io_client, flutter_secure_storage, Lucide icons                                       |
-| **Web dashboards**          | Next.js 16, React 19, TypeScript, Tailwind CSS 4, Leaflet, shared `@gudbi/ui` component and `@gudbi/ui-tokens` design-token packages                                        |
-| **Backend and APIs**        | Node.js (20+), Express 5, TypeScript (strict), Zod, JWT access and refresh tokens (jose), Argon2 password hashing, Pino logging, Helmet, express-rate-limit                 |
-| **Database and geospatial** | PostgreSQL 16, PostGIS 3, pgRouting, node-pg-migrate (plain SQL migrations), row-level security                                                                             |
-| **Real-time communication** | Socket.IO with authorized rooms per company and per delivery; REST polling as fallback                                                                                      |
-| **Maps and routing**        | OpenStreetMap tiles and data, pgRouting road routing (default), optional self-hosted OSRM adapter, Nominatim geocoding via a backend proxy                                  |
-| **AI and LLM integration**  | Planned: backend AI provider interface; Gemini (free tier) and Ollama under evaluation                                                                                      |
-| **Testing and deployment**  | Vitest, Supertest, flutter_test, Playwright, ESLint, Prettier, `flutter analyze`, GitHub Actions; planned free hosting: Vercel, Render, Supabase, Firebase App Distribution |
+| **Mobile** | Flutter, Dart, Riverpod |
+| **Web** | Next.js, React, TypeScript, Tailwind CSS |
+| **Backend** | Node.js, Express, TypeScript |
+| **Database** | PostgreSQL, PostGIS, pgRouting |
+| **Real-time** | Socket.IO |
+| **Maps** | OpenStreetMap, Nominatim |
+| **AI integration (planned)** | Smart Address Assistant, AI Delivery Creation Agent; Gemini and Ollama under evaluation |
+| **Testing and CI** | Vitest, Flutter tests, Playwright, GitHub Actions |
 
 All services are chosen to keep development and the demo at zero monthly cost. The project does not use Docker; PostgreSQL runs natively.
 
