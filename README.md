@@ -4,7 +4,7 @@
 
 ### Smart Deliveries. Real-Time Tracking.
 
-A multi-company delivery management and live GPS tracking platform, built first for **Borama, Somaliland**.
+A multi-company delivery management and live GPS tracking platform, built first for **Borama, Somalia**.
 
 [![Backend CI](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/backend.yml/badge.svg?branch=main)](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/backend.yml)
 [![Web CI](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/apdizalam/gudbi-logistics-platform/actions/workflows/web.yml)
@@ -38,7 +38,7 @@ The platform has four kinds of user:
 
 Every client talks to one Node.js backend that owns identity, roles and company isolation, and stores everything in PostgreSQL with PostGIS. Live positions travel over Socket.IO, and road routes and ETAs are computed by pgRouting on an OpenStreetMap road network of Borama.
 
-GUDBI uses Google Gemini as its AI technology to help interpret informal Somali addresses and convert customer messages into structured delivery drafts, reducing manual entry and address errors.
+GUDBI is an AI-powered multi-company logistics platform designed for businesses in Borama, Somalia. Its core differentiator is the integration of specialized AI agents into delivery operations, combining intelligent address interpretation and automated delivery preparation with real-time GPS tracking and centralized dispatch.
 
 The project is a software engineering portfolio project, started in December 2026. It is planned and tracked in Notion, with requirements, architecture and decisions exported to [`docs/`](docs/).
 
@@ -68,7 +68,7 @@ GUDBI connects everyone involved in a delivery through one secure, multi-tenant 
 
 The backend validates every status change against a strict lifecycle (`PENDING → ASSIGNED → ACCEPTED → PICKED_UP → IN_TRANSIT → DELIVERED`, with `FAILED` and `CANCELLED`), records it as an event and pushes it to everyone authorized to see it.
 
-**AI integration — Google Gemini:** The Smart Address Assistant is designed to interpret Somali landmark descriptions and suggest locations for confirmation. The AI Delivery Creation Agent is designed to prepare structured delivery drafts from customer messages, reducing repetitive work and errors.
+**AI-powered logistics — core differentiator:** The Smart Address Assistant is designed to interpret Somali landmark descriptions and suggest locations for confirmation. The AI Delivery Creation Agent is designed to prepare structured delivery drafts from customer messages, reducing repetitive work and errors.
 
 > **Business model update (2026-12-20).** The official model is now company-created deliveries only. The current mobile app still contains the earlier customer delivery-request flow; moving creation entirely to companies is planned (task 136). See [Development Status](#development-status).
 
