@@ -15,7 +15,9 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -136,6 +138,8 @@ Future<void> _launch(
 }) async {
   // Real network for map tiles (flutter_test blocks it by default).
   HttpOverrides.global = null;
+  // Real shadows: flutter_test draws elevation as solid black outlines by default.
+  debugDisableShadows = false;
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 2.75;
   addTearDown(tester.view.reset);
@@ -163,9 +167,28 @@ Future<void> _tap(WidgetTester tester, String key, {int rounds = 5}) async {
   await _settle(tester, rounds: rounds);
 }
 
+/// Saves the whole screen at the phone's pixel ratio (1080 x 2340).
 Future<void> _shot(WidgetTester tester, String name) async {
   await _settle(tester, rounds: 2);
-  await expectLater(find.byKey(_root), matchesGoldenFile('shots/$name.png'));
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(_root),
+  );
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(
+      pixelRatio: tester.view.devicePixelRatio,
+    );
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    File('test/screenshots/shots/$name.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(bytes!.buffer.asUint8List());
+  });
+}
+
+/// Unmounts the app and lets idle HTTP connections time out, so no timer is left pending.
+Future<void> _finish(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.pump(const Duration(seconds: 20));
+  debugDisableShadows = true;
 }
 
 Delivery _full(String id, String status, {String code = 'GK7M2P9QX4TB'}) =>
@@ -304,6 +327,9 @@ void main() {
     await _loadFont('Inter', [
       for (final w in [400, 500, 600, 700]) '$dir/inter-latin-$w-normal.ttf',
     ]);
+    await _loadFont('JetBrains Mono', [
+      '$dir/jetbrains-mono-latin-500-normal.ttf',
+    ]);
     await _loadFont('Plus Jakarta Sans', [
       for (final w in [700, 800])
         '$dir/plus-jakarta-sans-latin-$w-normal.ttf',
@@ -334,6 +360,7 @@ void main() {
     await _shot(tester, '01-welcome');
     await _tap(tester, 'welcome-login');
     await _shot(tester, '02-login');
+    await _finish(tester);
   });
 
   testWidgets('03 customer home and 04 new delivery', (tester) async {
@@ -341,14 +368,16 @@ void main() {
     await _shot(tester, '03-customer-home');
     await _tap(tester, 'new-delivery', rounds: 8);
     await _shot(tester, '04-new-delivery');
+    await _finish(tester);
   });
 
   testWidgets('05 live tracking and 06 full-screen map (EN)', (tester) async {
     await _launch(tester, user: customer(), deliveries: _store('IN_TRANSIT'));
-    await _tap(tester, 'delivery-d-1', rounds: 14);
+    await _tap(tester, 'delivery-d-1', rounds: 24);
     await _shot(tester, '05-live-tracking-customer');
-    await _tap(tester, 'map-full-screen', rounds: 12);
+    await _tap(tester, 'map-full-screen', rounds: 20);
     await _shot(tester, '06-full-screen-map');
+    await _finish(tester);
   });
 
   testWidgets('07 live tracking in Somali', (tester) async {
@@ -358,14 +387,23 @@ void main() {
       deliveries: _store('IN_TRANSIT'),
       language: 'so',
     );
-    await _tap(tester, 'delivery-d-1', rounds: 14);
+    await _tap(tester, 'delivery-d-1', rounds: 24);
     await _shot(tester, '07-live-tracking-somali');
+    await _finish(tester);
   });
 
   testWidgets('08 delivered', (tester) async {
-    await _launch(tester, user: customer(), deliveries: _store('DELIVERED'));
-    await _tap(tester, 'delivery-d-1', rounds: 10);
+    final store = _store('DELIVERED');
+    await _launch(
+      tester,
+      user: customer(),
+      deliveries: store,
+      history: FakeHistoryRepository([...store.next as List<Delivery>]),
+    );
+    await _tap(tester, 'nav-deliveries');
+    await _tap(tester, 'delivery-d-1', rounds: 16);
     await _shot(tester, '08-delivered');
+    await _finish(tester);
   });
 
   testWidgets('09 driver home and 10 driver delivery', (tester) async {
@@ -377,8 +415,9 @@ void main() {
       driverRepo: FakeDriverRepository([store.byId['d-1']!]),
     );
     await _shot(tester, '09-driver-home');
-    await _tap(tester, 'delivery-d-1', rounds: 14);
+    await _tap(tester, 'delivery-d-1', rounds: 24);
     await _shot(tester, '10-driver-delivery');
+    await _finish(tester);
   });
 
   testWidgets('11 history and 12 profile', (tester) async {
@@ -393,5 +432,6 @@ void main() {
     await _shot(tester, '11-history');
     await _tap(tester, 'nav-profile');
     await _shot(tester, '12-profile');
+    await _finish(tester);
   });
 }
